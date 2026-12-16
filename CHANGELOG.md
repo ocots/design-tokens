@@ -6,6 +6,10 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ## Unreleased
 
+### Changed
+
+- **VitePress theme**: links between the personal sites open in the same tab, and same-site absolute links use the router (the three sites behave as one).
+
 ---
 
 ## v0.3.0 — 2026-12-16
