@@ -6,17 +6,18 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ## Unreleased
 
+---
+
+## v0.4.0 — 2026-12-16
+
 ### Added
 
 - **`--ocots-hero-image-size`**: size of the hero portrait (192px; the VitePress default, 320px, was too large) and the hero text takes 80% of the width (`!important`, the theme styles are scoped), with `object-fit: cover` so non-square portraits keep their proportions (it was about half with an image, two-thirds without).
 
 ### Changed
 
-- **VitePress theme**: no external-link icon in the navigation bar and the feature cards (the personal sites behave as one); the icons remain in the page bodies.
-
-### Changed
-
 - **VitePress theme**: links between the personal sites open in the same tab, and same-site absolute links use the router (the three sites behave as one).
+- **VitePress theme**: no external-link icon in the navigation bar and the feature cards; the icons remain in the page bodies.
 
 ---
 
