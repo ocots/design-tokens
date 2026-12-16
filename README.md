@@ -93,6 +93,7 @@ import { nav } from '../../ocots-style/vitepress/nav'
 ```
 
 - `vitepress/theme/` imports the default theme, the generated tokens and `custom.css` (hero, cards, hover), which only use `var(--vp-*)`.
+- `vitepress/theme/index.ts` also makes the personal sites behave as one: links to sister sites open in the same tab, and absolute links inside the same site use the router.
 - `vitepress/nav.ts`: `nav(lang, self)` with `lang` in `'en' | 'fr'` and `self` in `'home' | 'courses' | 'research'`: the bar of ocots.github.io, ocourses.github.io and oresearchlab.github.io, with absolute links between the sites and relative links inside the current one.
 
 A site that needs more imports the default theme itself and the generated `ocots-tokens.css` after it.
