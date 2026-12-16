@@ -8,6 +8,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## v0.4.2 — 2026-12-16
+
+### Fixed
+
+- **Hero**: the block is back to the page width (container 1152px, as the feature cards below; 1400px made it wider than the rest). Split text/image is 80/20 with a portrait and 100/0 without.
+
+---
+
 ## v0.4.1 — 2026-12-16
 
 ### Changed
