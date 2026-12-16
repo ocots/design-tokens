@@ -1,7 +1,7 @@
 :root {
   --ocots-hero-image-size: 192px;      /* portrait in the hero, VitePress default is 320 */
 }
-.VPImage.image-src { border-radius: 50%; }
+.VPImage.image-src { border-radius: 50%; object-fit: cover; }
 @media (min-width: 640px) {
   .VPHero .image-container { width: var(--ocots-hero-image-size); height: var(--ocots-hero-image-size); }
   .VPHero .image-src, .VPHero .image-bg { width: var(--ocots-hero-image-size); height: var(--ocots-hero-image-size); }
