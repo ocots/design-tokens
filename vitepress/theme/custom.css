@@ -3,8 +3,14 @@
 }
 .VPImage.image-src { border-radius: 50%; }
 @media (min-width: 640px) {
-  .image-src, .image-bg { width: var(--ocots-hero-image-size); height: var(--ocots-hero-image-size); }
-  .image-src { max-width: var(--ocots-hero-image-size); max-height: var(--ocots-hero-image-size); }
+  .VPHero .image-container { width: var(--ocots-hero-image-size); height: var(--ocots-hero-image-size); }
+  .VPHero .image-src, .VPHero .image-bg { width: var(--ocots-hero-image-size); height: var(--ocots-hero-image-size); }
+  .VPHero .image-src { max-width: var(--ocots-hero-image-size); max-height: var(--ocots-hero-image-size); }
+}
+@media (min-width: 960px) {
+  .VPHero .image-container { transform: none; }
+  .VPHero .main { width: 80%; }
+  .VPHero.has-image .main { max-width: none; }
 }
 
 /* Between the personal sites: no external-link icon (they behave as one site). */
