@@ -1,0 +1,138 @@
+<script>
+// The bar at the top of the site, as on the documentations of control-toolbox.org
+// (DocumenterVitepress): Quarto writes the title, the search, the tools (GitHub) and the
+// light/dark switch; this script adds
+//   - on the left, a button that folds the menu on the left (key "ocots-sidebar");
+//   - before the switch, the settings of the page: the width of the text (normal, wide,
+//     full; key "ocots-layout") and the form of the boxes (key "ocots-boxes");
+//   - before the settings, the versions of the site, when it is published in versions.
+// The settings are on <html> (data-ocots-*), set before the first paint by
+// color-scheme.html; the CSS (ocots-site.scss) reads them.
+//
+// Versions: the site of a version is in its folder of gh-pages (v0.1.0/, stable/, dev/...),
+// and the root holds versions.js, as Documenter writes it: `var DOC_VERSIONS = [...]`, the
+// names of the folders, newest first. Without it (a local build), there is no menu.
+(function () {
+  var root = document.documentElement;
+  var store = function (key, value) {
+    try { value ? localStorage.setItem(key, value) : localStorage.removeItem(key); } catch (e) {}
+  };
+  var set = function (attr, key, value) {
+    if (value) root.dataset[attr] = value; else delete root.dataset[attr];
+    store(key, value);
+  };
+  var icon = function (path) {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '"/></svg>';
+  };
+  var button = function (cls, title, svg) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "ocots-nav-button " + cls;
+    b.title = title; b.setAttribute("aria-label", title); b.innerHTML = svg;
+    return b;
+  };
+  var container = document.querySelector("#quarto-header .navbar-container");
+  var tools = document.querySelector("#quarto-header .quarto-navbar-tools");
+  if (!container) return;
+  // Quarto marks the bar dark when its background is the brand colour; here it is the page's
+  container.closest(".navbar").removeAttribute("data-bs-theme");
+
+  // --- the menu on the left: fold or unfold
+  if (document.getElementById("quarto-sidebar")) {
+    var fold = button("ocots-sidebar-button", "Fold or unfold the menu",
+      icon("M3 5h18M3 12h18M3 19h18"));
+    fold.addEventListener("click", function () {
+      set("ocotsSidebar", "ocots-sidebar", root.dataset.ocotsSidebar === "hidden" ? null : "hidden");
+    });
+    container.insertBefore(fold, container.firstChild);
+  }
+  if (!tools) return;
+  var toggle = tools.querySelector(".quarto-color-scheme-toggle");
+  var place = function (el) { tools.insertBefore(el, toggle || null); };
+
+  // --- a menu of the bar: a button and its panel, closed by a click elsewhere or Escape
+  var menu = function (cls, title, label) {
+    var wrap = document.createElement("div");
+    wrap.className = "ocots-nav-menu " + cls;
+    var b = button("", title, label);
+    var panel = document.createElement("div");
+    panel.className = "ocots-nav-panel"; panel.hidden = true;
+    b.setAttribute("aria-expanded", "false");
+    b.addEventListener("click", function (e) {
+      e.stopPropagation();
+      panel.hidden = !panel.hidden;
+      b.setAttribute("aria-expanded", String(!panel.hidden));
+    });
+    document.addEventListener("click", function (e) {
+      if (!wrap.contains(e.target)) { panel.hidden = true; b.setAttribute("aria-expanded", "false"); }
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") panel.hidden = true; });
+    wrap.append(b, panel);
+    return { wrap: wrap, panel: panel, button: b };
+  };
+
+  // --- the settings: groups of choices, the current one marked
+  var settings = menu("ocots-settings", "Settings of the page",
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/>' +
+    '<circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>');
+  var group = function (title, attr, key, choices) {
+    var g = document.createElement("div");
+    g.className = "ocots-setting";
+    g.innerHTML = '<div class="ocots-setting-title">' + title + "</div>";
+    var row = document.createElement("div");
+    row.className = "ocots-segmented";
+    choices.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = c[1]; b.title = c[2];
+      b.dataset.value = c[0];
+      b.addEventListener("click", function () {
+        set(attr, key, c[0]);
+        mark();
+      });
+      row.appendChild(b);
+    });
+    var mark = function () {
+      var current = root.dataset[attr] || "";
+      row.querySelectorAll("button").forEach(function (b) {
+        b.classList.toggle("active", b.dataset.value === current);
+      });
+    };
+    mark();
+    g.appendChild(row);
+    settings.panel.appendChild(g);
+  };
+  group("Width of the text", "ocotsLayout", "ocots-layout", [
+    ["", "Normal", "A line of reading length"],
+    ["wide", "Wide", "A wider text, the menus at the edges"],
+    ["full", "Full", "The text takes all the room between the menus"]]);
+  group("Boxes", "ocotsBoxes", "ocots-boxes", [
+    ["", "Default", "The form chosen by the author"],
+    ["bracket", "Bracket", "A rule on the left and below"],
+    ["shaded", "Shaded", "A tinted background"],
+    ["plain", "Plain", "No rule, no tint"]]);
+  group("Menu on the left", "ocotsSidebar", "ocots-sidebar", [
+    ["", "Shown", "The menu on the left is shown"],
+    ["hidden", "Folded", "The menu on the left is folded"]]);
+  place(settings.wrap);
+
+  // --- the versions, from ../versions.js (gh-pages), when the page is in a version folder
+  if (!/^https?:$/.test(location.protocol)) return;
+  var parts = location.pathname.split("/").filter(Boolean);
+  var script = document.createElement("script");
+  script.src = "../versions.js";
+  script.onload = function () {
+    var versions = window.DOC_VERSIONS || [];
+    var current = parts.filter(function (p) { return versions.indexOf(p) >= 0; }).pop();
+    if (!current) return;
+    var v = menu("ocots-versions", "Versions of this document",
+      '<span class="ocots-nav-label">' + current + "</span>" + icon("M7 10l5 5 5-5"));
+    versions.forEach(function (name) {
+      var a = document.createElement("a");
+      a.href = "../" + name + "/"; a.textContent = name;
+      if (name === current) a.className = "active";
+      v.panel.appendChild(a);
+    });
+    tools.insertBefore(v.wrap, settings.wrap);
+  };
+  document.head.appendChild(script);
+})();
+</script>

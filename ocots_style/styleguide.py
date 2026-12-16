@@ -41,6 +41,12 @@ differentiable, see <a class="ocots-ref" href="#">Definition 1.3</a>.</p></div><
 <span class="ocots-box-name">A definition</span></div>
 <div class="ocots-box-body"><p>A <span class="ocots-def">defined term</span> is the
 unique solution of an equation.</p></div></div>
+<div class="ocots-box ocots-proposition"><div class="ocots-box-title"><strong>Proposition 1.5</strong>
+</div><div class="ocots-box-body"><p>A proposition (and a corollary) in pine.</p></div></div>
+<div class="ocots-box ocots-lemma"><div class="ocots-box-title"><strong>Lemma 1.6</strong></div>
+<div class="ocots-box-body"><p>A lemma: a rule on the left only.</p></div></div>
+<div class="ocots-box ocots-example"><div class="ocots-box-title"><strong>Example 1.2</strong></div>
+<div class="ocots-box-body"><p>An example, ruled as well, in teal.</p></div></div>
 <div class="ocots-box ocots-remark"><div class="ocots-box-title"><strong>Remark 1.1</strong>
 <span class="ocots-box-name">A remark</span></div><div class="ocots-box-body"><p>A remark, in
 the neutral colour; <span class="ocots-ref-omitted">Remark 1.2</span> is omitted in this view.</p>
@@ -77,7 +83,8 @@ def page(tok: Tokens, assets: str = "./ocots-style/assets", note: str = "") -> s
     """The page; assets is the URL of this repository's assets/ seen from the page."""
     out = ["---", 'title: "Style"', "---", "", f"<!-- {MARK}: do not edit. -->", "",
            "The design tokens (ocots-style) and the components of the pages, in the light and "
-           "the dark theme. Changing a colour is one line of the tokens." + (" " + note if note else ""),
+           "the dark theme, the boxes in the form " f"`{tok.style['box-form']}` of the project. "
+           "Changing a colour is one line of the tokens." + (" " + note if note else ""),
            ""]
     out += ["## Components", "",
             '<div class="ocots-samples"><div class="ocots-sample ocots-sample-light">'

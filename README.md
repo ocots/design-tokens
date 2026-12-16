@@ -1,6 +1,6 @@
 # ocots-style
 
-The design tokens and the styles shared by the ocots documents: the PDF (with [`ocots-latex-template`](https://github.com/ocots/ocots-latex-template)), the Quarto sites and slides, and their figures, static and interactive. The style follows VitePress, as DocumenterVitepress on [control-toolbox.org](https://control-toolbox.org/OptimalControl.jl/stable/). Every colour, font and size is written once, in [`tokens.toml`](tokens.toml).
+The design tokens and the styles shared by the ocots documents: the PDF (with [`ocots-latex-template`](https://github.com/ocots/ocots-latex-template)), the Quarto sites and slides (articles, courses), the VitePress sites (documentations of code, the home page), and their figures, static and interactive. Two engines, one style: Quarto for what has theorems, references and a PDF from the same source; VitePress for the documentations of Julia code (DocumenterVitepress, as on [control-toolbox.org](https://control-toolbox.org/OptimalControl.jl/stable/)). The pages follow VitePress; the mathematical boxes follow the `ocots` theme of the LaTeX template. Every colour, font and size is written once, in [`tokens.toml`](tokens.toml).
 
 Python 3.11 or later, standard library only.
 
@@ -14,7 +14,19 @@ Three layers, each naming an entry of the layer above:
 | roles | the ideas: what a colour means | `brand = "blue-1"` | `--ocots-c-brand` | `ocots-c-brand` |
 | components | the parts of the pages | `button-bg = "brand"` | `--ocots-button-bg` | `ocots-button-bg` |
 
-The dark theme is only another palette: `[palette.dark]` has the same names. A colour `"#rrggbb/a"` is a tint, drawn over the background. Besides the colours: `[effects.light]` and `[effects.dark]` (non-colour values that depend on the theme), `[fonts]` and `[sizes]`.
+The dark theme is only another palette: `[palette.dark]` has the same names. A colour `"#rrggbb/a"` is a tint, drawn over the background. Besides the colours: `[effects.light]` and `[effects.dark]` (non-colour values that depend on the theme), `[fonts]`, `[sizes]` and `[style]`, the choices of drawing.
+
+### The boxes
+
+Each family of boxes has the key colour of the `ocots` theme of the LaTeX template: definitions indigo, theorems terra, propositions, corollaries and lemmas pine, conjectures plum, exercises and examples teal, solutions ochre, remarks and assumptions grey (roles `definition`, `theorem`…, and their tint `definition-soft`…). `[style] box-form` chooses how they are drawn, as `boxform=` in the template:
+
+| `box-form` | look |
+|---|---|
+| `bracket` (default) | a rule on the left and below, no background; remarks, assumptions, lemmas and examples have the left rule only |
+| `shaded` | a tint, no rule (the custom blocks of VitePress) |
+| `plain` | no rule, no tint, titles in the text colour |
+
+The site, the slides and the PDF (theme `tokens`) follow the same choice; on the site, the reader may choose another in the settings of the page.
 
 - **A shade**: one line of the palette. **The colour of an idea**: one line of `[roles]`. **The colour of one part**: one line of `[components]` (add a role first if no idea fits).
 - **A project's own style**: a file of the same form, passed with `--tokens`, whose entries replace those of the same name (several files apply in order). The base tokens must use every colour and role; an override may leave some unused.
@@ -27,7 +39,7 @@ bin/ocots-style lint [--tokens FILE]... [--root DIR] [--web GLOB]... [--tex GLOB
 bin/ocots-style styleguide OUT [--tokens FILE]... [--assets URL] [--note TEXT]
 ```
 
-- `build` checks the tokens (every fault at once: a theme missing a name, a role outside the palette, a component naming a colour instead of a role, an unused entry, a malformed colour) and writes, when they change, `quarto/_tokens.scss` (mixins `ocots-palette-light`, `ocots-palette-dark`, `ocots-tokens`; Sass maps `$ocots-light`, `$ocots-dark`) and `latex/ocots-tokens.tex` (`\definecolor` and `\colorlet`, light theme, tints mixed over the background). Both are generated in this repository and ignored by git.
+- `build` checks the tokens (every fault at once: a theme missing a name, a role outside the palette, a component naming a colour instead of a role, an unused entry, a malformed colour) and writes, when they change, `quarto/_tokens.scss` (mixins `ocots-palette-light`, `ocots-palette-dark`, `ocots-tokens`; Sass maps `$ocots-light`, `$ocots-dark`) and `latex/ocots-tokens.tex` (`\definecolor` and `\colorlet`, light theme, tints mixed over the background; `\ocotstokenboxform`) and `vitepress/ocots-tokens.css` (the variables of VitePress from the roles, and every token as `--ocots-*`, light and dark). They are generated in this repository and ignored by git.
 - `lint` checks that no colour is written outside the tokens: no `#hex`, `rgb(` or `hsl(` in the web files, no xcolor name in the LaTeX files, and every `--ocots-*` or `ocots-*` colour used is a token. It always checks this repository's files, and the project's files named by the globs (relative to `--root`).
 - `styleguide` writes a Quarto page showing every component in both themes side by side, and every token with its colour in both themes. `--assets` is the URL of `assets/` seen from the page.
 
@@ -51,13 +63,32 @@ format:
       light: [cosmo, ocots-style/quarto/ocots-light.scss, ocots-style/quarto/ocots.scss, ocots-style/quarto/ocots-site.scss]
       dark: [cosmo, ocots-style/quarto/ocots-dark.scss, ocots-style/quarto/ocots.scss, ocots-style/quarto/ocots-site.scss]
     include-in-header: ocots-style/assets/color-scheme.html
-    include-after-body: [ocots-style/assets/fold.html, ocots-style/assets/color-switch.html, ocots-style/assets/ref-preview.html]
+    include-after-body: [ocots-style/assets/fold.html, ocots-style/assets/color-switch.html, ocots-style/assets/ref-preview.html, ocots-style/assets/chrome.html]
   revealjs:
+    width: 1280
+    height: 720
     theme: [default, ocots-style/quarto/ocots-slides.scss, ocots-style/quarto/ocots.scss]
     include-in-header: ocots-style/assets/slides-scheme.html
 ```
 
+With a `website.navbar` (`search: true`, a GitHub tool) and a docked sidebar, `assets/chrome.html` gives the site the bar of the documentations of control-toolbox.org: the title on the left; the search, the versions, the settings, GitHub and light/dark on the right; a button that folds the menu on the left. The settings of the page (width of the text: normal, wide, full; form of the boxes; menu folded) are kept by the browser and applied before the first paint (`color-scheme.html`). The page has three columns: the menu (`sidebar-width`) and the outline (`toc-width`) at the edges, the text centred between them. The versions: published in folders of gh-pages (`v0.1.0/`, `stable/`, `dev/`), with `versions.js` at the root, as Documenter writes it (`var DOC_VERSIONS = [...]`); without it, no menu.
+
+The slides take the sizes of the template's beamer slides: 24px for a slide of 1280×720. The project's filter may write the part or section in small above the title of a slide (`<span class="ocots-slide-crumb">` first in the `h2`).
+
 The styles apply to the HTML of the ocots components, which the project's filters write: boxes `.ocots-box` with a `.ocots-box-title` (`.ocots-box-name`, `.ocots-box-actions`) and a `.ocots-box-body`, a class per kind (`.ocots-theorem`, `.ocots-definition`, `.ocots-remark`…); drawers `details.ocots-fold` (`.ocots-proof`, `.ocots-code`); cross-references `a.ocots-ref`; badges `.ocots-lean-badge`; the review build `.ocots-rv-*`. The style guide shows each of them.
+
+## In a VitePress project
+
+`ocots-style build` writes `vitepress/ocots-tokens.css`; a VitePress site imports it after the default theme:
+
+```ts
+// .vitepress/theme/index.ts
+import DefaultTheme from 'vitepress/theme'
+import './ocots-tokens.css'   // copied from ocots-style/vitepress/ after `ocots-style build`
+export default DefaultTheme
+```
+
+The colours of VitePress (brand, custom blocks, backgrounds, text) and the fonts then come from the tokens, light and dark, and every token is available as `--ocots-*`.
 
 ## Interactive figures
 
@@ -75,7 +106,7 @@ viewof u = range([0, 1], { step: 0.05, value: 0, label: tex`u`, play: true })
 
 ## In LaTeX
 
-`latex/ocots-theme-tokens.sty` is a theme of `ocots-latex-template`, selected with `\usepackage[theme=tokens]{ocots}`: shaded boxes in the colours of the site, statements and definitions never split across pages, proofs with a thin rule. Put `latex/` on `TEXINPUTS`; figures may `\input{ocots-tokens.tex}` and draw with the roles (`ocots-c-series-1`…).
+`latex/ocots-theme-tokens.sty` is a theme of `ocots-latex-template`, selected with `\usepackage[theme=tokens]{ocots}`: the boxes of the site (key colours, form `box-form`), statements and definitions never split across pages, proofs with a thin rule. Put `latex/` on `TEXINPUTS`; figures may `\input{ocots-tokens.tex}` and draw with the roles (`ocots-c-series-1`…).
 
 ## Tests
 
