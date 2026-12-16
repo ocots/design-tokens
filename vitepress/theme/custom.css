@@ -1,4 +1,15 @@
+:root {
+  --ocots-hero-image-size: 192px;      /* portrait in the hero, VitePress default is 320 */
+}
 .VPImage.image-src { border-radius: 50%; }
+@media (min-width: 640px) {
+  .image-src, .image-bg { width: var(--ocots-hero-image-size); height: var(--ocots-hero-image-size); }
+  .image-src { max-width: var(--ocots-hero-image-size); max-height: var(--ocots-hero-image-size); }
+}
+
+/* Between the personal sites: no external-link icon (they behave as one site). */
+.vp-external-link-icon::after { content: none; }
+.VPFeature .vp-external-link-icon::after { content: none; }
 .VPFeature { transition: transform .15s; }
 .VPFeature:hover { transform: translateY(-2px); }
 :root {

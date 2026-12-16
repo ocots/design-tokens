@@ -6,6 +6,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ## Unreleased
 
+### Added
+
+- **`--ocots-hero-image-size`**: size of the hero portrait (192px; the VitePress default, 320px, was too large).
+
+### Changed
+
+- **VitePress theme**: no external-link icon in the navigation bar and the feature cards (the personal sites behave as one); the icons remain in the page bodies.
+
 ### Changed
 
 - **VitePress theme**: links between the personal sites open in the same tab, and same-site absolute links use the router (the three sites behave as one).
