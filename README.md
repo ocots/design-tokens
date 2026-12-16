@@ -79,16 +79,23 @@ The styles apply to the HTML of the ocots components, which the project's filter
 
 ## In a VitePress project
 
-`ocots-style build` writes `vitepress/ocots-tokens.css`; a VitePress site imports it after the default theme:
+`ocots-style build` writes `vitepress/ocots-tokens.css` (the variables of VitePress from the roles, and every token as `--ocots-*`, light and dark). The theme and the navigation bar of the personal sites are here too: as a submodule pinned on a tag, `ocots-style build` before `vitepress dev` and `build`, then
 
 ```ts
-// .vitepress/theme/index.ts
-import DefaultTheme from 'vitepress/theme'
-import './ocots-tokens.css'   // copied from ocots-style/vitepress/ after `ocots-style build`
-export default DefaultTheme
+// docs/.vitepress/theme/index.ts
+export { default } from '../../../ocots-style/vitepress/theme'
 ```
 
-The colours of VitePress (brand, custom blocks, backgrounds, text) and the fonts then come from the tokens, light and dark, and every token is available as `--ocots-*`.
+```ts
+// docs/.vitepress/config.mts
+import { nav } from '../../ocots-style/vitepress/nav'
+// locales: { root: { themeConfig: { nav: nav('en', 'courses') } }, fr: { themeConfig: { nav: nav('fr', 'courses') } } }
+```
+
+- `vitepress/theme/` imports the default theme, the generated tokens and `custom.css` (hero, cards, hover), which only use `var(--vp-*)`.
+- `vitepress/nav.ts`: `nav(lang, self)` with `lang` in `'en' | 'fr'` and `self` in `'home' | 'courses' | 'research'`: the bar of ocots.github.io, ocourses.github.io and oresearchlab.github.io, with absolute links between the sites and relative links inside the current one.
+
+A site that needs more imports the default theme itself and the generated `ocots-tokens.css` after it.
 
 ## Interactive figures
 
