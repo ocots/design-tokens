@@ -6,6 +6,10 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ## Unreleased
 
+---
+
+## v0.3.0 — 2026-12-16
+
 ### Added
 
 - **VitePress theme and navigation bar** (`vitepress/theme/`, `vitepress/nav.ts`), shared by the personal sites instead of being copied in each.
