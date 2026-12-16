@@ -8,11 +8,13 @@
   .VPHero .image-src { max-width: var(--ocots-hero-image-size); max-height: var(--ocots-hero-image-size); }
 }
 @media (min-width: 960px) {
-  /* !important: the theme styles are scoped (data-v-* attributes win on specificity). */
-  .VPHero .container { max-width: 1400px !important; }
+  /* Hero block = same width as the rest of the page (VitePress container, 1152px, same
+     side padding as the feature cards). Text/image split: 80/20 with a portrait, 100/0 without.
+     !important: the theme styles are scoped (data-v-* attributes win on specificity). */
+  .VPHero .container { max-width: 1152px !important; }
   .VPHero .image-container { transform: none !important; }
-  .VPHero .main { width: 80% !important; }
-  .VPHero.has-image .main { max-width: none !important; }
+  .VPHero .main { width: 100% !important; max-width: none !important; }
+  .VPHero.has-image .main { width: 80% !important; }
   .VPHero .name, .VPHero .text, .VPHero .tagline { max-width: none !important; }
   .VPHero .name, .VPHero .text { font-size: 48px !important; line-height: 56px !important; }
 }
