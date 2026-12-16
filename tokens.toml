@@ -118,7 +118,11 @@ box-form = "bracket"
 radius-block = "8px"
 radius-control = "6px"
 radius-pill = "999px"
-content-width = "760px"
+content-width = "760px"         # the text, normal width (the reader may widen it)
+content-width-wide = "1100px"   # the text, wide
+sidebar-width = "300px"         # the menu on the left: long titles of a book
+toc-width = "240px"             # the outline on the right
+navbar-height = "64px"
 
 # ------------------------------------------------------------------ the ideas
 [roles]
@@ -178,6 +182,12 @@ heading = "text-1"
 heading-number = "brand"
 heading-rule = "divider"
 selection-bg = "brand-soft"
+
+navbar-bg = "bg"
+navbar-text = "text-1"
+navbar-border = "divider"
+panel-bg = "bg-elv"
+panel-border = "divider"
 
 sidebar-bg = "bg-alt"
 sidebar-text = "text-2"

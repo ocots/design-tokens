@@ -62,3 +62,68 @@ table.ocots-tokens { font-size: .85rem; td, th { padding: .2rem .6rem; vertical-
 table.ocots-tokens td.ocots-sample-light, table.ocots-tokens td.ocots-sample-dark { background: var(--ocots-page-bg); }
 .ocots-swatch { display: inline-block; width: 3rem; height: 1.2rem; border-radius: 4px;
   border: 1px solid var(--ocots-c-divider); vertical-align: middle; }
+
+// ------------------------------------------------------------------ the bar at the top
+// As VitePress: the page background, a thin rule below, the title in ink; the buttons of
+// assets/chrome.html (fold the menu, versions, settings) and Quarto's tools in a row.
+#quarto-header .navbar { background: var(--ocots-navbar-bg); color: var(--ocots-navbar-text);
+  border-bottom: 1px solid var(--ocots-navbar-border); min-height: var(--ocots-navbar-height);
+  padding-top: 0; padding-bottom: 0; }
+#quarto-header .navbar-title { color: var(--ocots-navbar-text); font-weight: 600; font-size: 1rem; }
+#quarto-header .quarto-navbar-tools { display: flex; align-items: center; gap: .35rem; }
+#quarto-header .quarto-navigation-tool { color: var(--ocots-text-soft); }
+#quarto-header .quarto-navigation-tool:hover { color: var(--ocots-navbar-text); }
+.ocots-nav-button { display: inline-flex; align-items: center; gap: .3rem; height: 36px;
+  min-width: 36px; padding: 0 .45rem; border: 0; border-radius: var(--ocots-radius-control);
+  background: none; color: var(--ocots-text-soft); font-size: .85rem; font-weight: 500;
+  svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8;
+    stroke-linecap: round; stroke-linejoin: round; } }
+.ocots-nav-button:hover, .ocots-nav-button[aria-expanded="true"] { color: var(--ocots-navbar-text);
+  background: var(--ocots-button-bg); }
+.ocots-sidebar-button { margin-right: .5rem; }
+.ocots-nav-menu { position: relative; }
+.ocots-nav-panel { position: absolute; right: 0; top: calc(100% + 8px); z-index: 2000; min-width: 220px;
+  padding: .6rem .7rem; border: 1px solid var(--ocots-panel-border); border-radius: var(--ocots-radius-block);
+  background: var(--ocots-panel-bg); box-shadow: var(--ocots-shadow); font-size: .85rem;
+  a { display: block; padding: .2rem .5rem; border-radius: var(--ocots-radius-control);
+    color: var(--ocots-text-soft); }
+  a:hover { color: var(--ocots-link); text-decoration: none; background: var(--ocots-button-bg); }
+  a.active { color: var(--ocots-link); font-weight: 600; } }
+.ocots-nav-panel[hidden] { display: none; }
+.ocots-setting + .ocots-setting { margin-top: .6rem; }
+.ocots-setting-title { color: var(--ocots-text-muted); font-size: .75rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .04em; margin-bottom: .3rem; }
+.ocots-segmented { display: flex; gap: 2px; padding: 2px; border-radius: var(--ocots-radius-control);
+  background: var(--ocots-button-bg); border: 1px solid var(--ocots-button-border);
+  button { flex: 1; border: 0; border-radius: 4px; padding: .2rem .5rem; background: none;
+    color: var(--ocots-text-soft); font-size: .8rem; white-space: nowrap; }
+  button:hover { color: var(--ocots-navbar-text); }
+  button.active { background: var(--ocots-page-bg); color: var(--ocots-link); font-weight: 600;
+    box-shadow: var(--ocots-shadow); } }
+
+// ------------------------------------------------------------------ the page: three columns
+// On a wide screen, the menu on the left (--ocots-sidebar-width, 0 when folded) and the
+// outline on the right are at the edges; the text, between them, is centred and has the
+// width the reader chose (normal, wide, full). The named lines are Quarto's.
+:root { --layout-text: var(--ocots-content-width); --layout-left: var(--ocots-sidebar-width);
+  --layout-right: var(--ocots-toc-width); }
+html[data-ocots-layout="wide"] { --layout-text: var(--ocots-content-width-wide); }
+html[data-ocots-layout="full"] { --layout-text: 100vw; }
+html[data-ocots-sidebar="hidden"] { --layout-left: 0px; }
+@media (min-width: 992px) {
+  html body.docked .page-columns, html body.docked.fullcontent .page-columns,
+  html body.docked.slimcontent .page-columns, html body.docked.listing .page-columns {
+    grid-template-columns:
+      [screen-start] var(--layout-left)
+      [screen-start-inset page-start page-start-inset body-start-outset body-start] minmax(1.5rem, 1fr)
+      [body-content-start] minmax(0, var(--layout-text))
+      [body-content-end] minmax(1.5rem, 1fr)
+      [body-end body-end-outset] var(--layout-right)
+      [page-end-inset page-end screen-end-inset screen-end];
+  }
+  html body.docked.fullcontent { --layout-right: 0px; }
+  html[data-ocots-sidebar="hidden"] body.docked #quarto-sidebar { display: none; }
+  #quarto-sidebar .sidebar-menu-container { white-space: normal; min-width: 0; }
+  #quarto-margin-sidebar { padding-right: 1rem; }
+}
+@media (max-width: 991.98px) { .ocots-sidebar-button { display: none; } }
