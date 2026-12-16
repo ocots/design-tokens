@@ -33,6 +33,8 @@
   var container = document.querySelector("#quarto-header .navbar-container");
   var tools = document.querySelector("#quarto-header .quarto-navbar-tools");
   if (!container) return;
+  // Quarto marks the bar dark when its background is the brand colour; here it is the page's
+  container.closest(".navbar").removeAttribute("data-bs-theme");
 
   // --- the menu on the left: fold or unfold
   if (document.getElementById("quarto-sidebar")) {
