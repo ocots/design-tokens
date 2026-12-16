@@ -1,0 +1,19 @@
+<script>
+// Light or dark slides, as on the site: the reader's choice made with the switch of the
+// site (key "ocots-color-scheme"), otherwise the system setting, followed when it changes.
+// Set in the header, before the first paint.
+(function () {
+  var media = window.matchMedia("(prefers-color-scheme: dark)");
+  function choice() {
+    try { return localStorage.getItem("ocots-color-scheme"); } catch (e) { return null; }
+  }
+  function apply() {
+    var c = choice();
+    var dark = c ? c === "dark" : media.matches;
+    document.documentElement.classList.toggle("ocots-dark", dark);
+  }
+  apply();
+  media.addEventListener("change", apply);
+  window.addEventListener("storage", apply);  // the switch used in another tab
+})();
+</script>

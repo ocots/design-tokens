@@ -1,0 +1,28 @@
+// The controls of the interactive figures (assets/ocots-interactive.js), as in the course
+// sites: label, slider, field with its step buttons, unit, then play/pause and reset.
+.ocots-control {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .7rem; margin: .4rem 0 .8rem;
+  font-size: .9rem; text-align: left;
+  input[type="range"] { flex: 1 1 10rem; max-width: 18rem; accent-color: var(--ocots-control-accent); }
+}
+.ocots-control-label { min-width: 4rem; color: var(--ocots-text-soft); }
+.ocots-control-unit { color: var(--ocots-text-muted); font-size: .85rem; }
+.ocots-control-number {
+  display: inline-flex; overflow: hidden; border: 1px solid var(--ocots-control-input-border);
+  border-radius: var(--ocots-radius-control); background: var(--ocots-control-input-bg);
+  &:focus-within { border-color: var(--ocots-control-accent); }
+}
+.ocots-control-field { width: 4.6rem; border: 0; outline: none; background: transparent;
+  color: var(--ocots-page-text); font-family: var(--ocots-font-mono); font-size: .85rem;
+  padding: .15rem .4rem; text-align: right; }
+.ocots-control-steps { display: flex; flex-direction: column; width: 1.4rem;
+  border-left: 1px solid var(--ocots-control-input-border);
+  button { flex: 1 1 0; padding: 0; border: 0; line-height: 1; font-size: .6rem;
+    background: var(--ocots-control-step-bg); color: var(--ocots-text-soft); }
+  button + button { border-top: 1px solid var(--ocots-control-input-border); }
+  button:hover { color: var(--ocots-control-accent); } }
+.ocots-control-buttons { display: inline-flex; gap: .35rem; }
+.ocots-control-button { min-width: 2rem; height: 1.8rem; padding: 0 .5rem; line-height: 1;
+  border: 1px solid var(--ocots-button-border); border-radius: var(--ocots-radius-control);
+  background: var(--ocots-button-bg); color: var(--ocots-button-text);
+  &:hover { color: var(--ocots-button-hover-text); border-color: var(--ocots-button-hover-border); } }

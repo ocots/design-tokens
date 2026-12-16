@@ -1,0 +1,30 @@
+<script>
+// Light or dark, as in VitePress: the reader's choice if they made one (key
+// "ocots-color-scheme", written only by the switch), otherwise the system setting.
+//
+// Quarto applies its key "quarto-color-scheme" only at the end of the page, after the
+// content has been painted in light: a white flash on every page in dark. So the dark
+// stylesheets (declared just above by Quarto, as rel="prefetch") are loaded here, in the
+// header, before the first paint. Quarto's own key is set too, so that its script, at the
+// end of the page, keeps the same theme.
+(function () {
+  var dark = false;
+  try {
+    var choice = localStorage.getItem("ocots-color-scheme");
+    dark = choice ? choice === "dark"
+                  : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    localStorage.setItem("quarto-color-scheme", dark ? "alternate" : "default");
+  } catch (e) { /* no storage (file:// or private mode): Quarto's default, light */ }
+  if (dark) {
+    // Links written by the parser (document.write) block the first paint until they are
+    // loaded; changing the rel of Quarto's links would not. They are removed once the
+    // page has loaded, when Quarto's own dark links have taken over (color-switch.html).
+    var out = '<style class="ocots-early-dark">html { color-scheme: dark; }</style>';
+    document.querySelectorAll("link.quarto-color-scheme.quarto-color-alternate")
+      .forEach(function (link) {
+        out += '<link rel="stylesheet" class="ocots-early-dark" href="' + link.href + '">';
+      });
+    document.write(out);
+  }
+})();
+</script>

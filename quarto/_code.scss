@@ -1,0 +1,7 @@
+// Code: blocks on the alternate background, inline code on a soft grey, JuliaMono.
+@import url($ocots-font-mono-url);
+div.sourceCode, pre.sourceCode { background: var(--ocots-code-bg); border: 0;
+  border-radius: var(--ocots-radius-block); }
+pre, code, kbd { font-family: var(--ocots-font-mono); }
+:not(pre) > code { background: var(--ocots-code-inline-bg); color: var(--ocots-code-inline-text);
+  border-radius: 4px; padding: .1em .35em; font-size: .875em; }

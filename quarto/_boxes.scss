@@ -1,0 +1,33 @@
+// Statements, definitions and remarks: soft tinted blocks without borders, as the custom
+// blocks of VitePress. The title line holds the number, the title and, on the right, the
+// actions of the brick (Lean badge, link to the slide).
+.ocots-box {
+  margin: 1.1rem 0; padding: .8rem 1.1rem .2rem; border-radius: var(--ocots-radius-block);
+  background: var(--ocots-box-remark-bg);
+}
+.ocots-box-title {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .45rem;
+  margin-bottom: .35rem; color: var(--ocots-box-remark-title); font-weight: 600;
+}
+.ocots-box-name { font-weight: 600; }
+.ocots-box-actions { margin-left: auto; display: inline-flex; gap: .35rem; align-items: center; }
+.ocots-box-body > :last-child { margin-bottom: .6rem; }
+.ocots-theorem, .ocots-proposition, .ocots-corollary, .ocots-lemma {
+  background: var(--ocots-box-statement-bg);
+  .ocots-box-title { color: var(--ocots-box-statement-title); }
+}
+.ocots-definition {
+  background: var(--ocots-box-definition-bg);
+  .ocots-box-title { color: var(--ocots-box-definition-title); }
+}
+// a folded box: its title is the summary
+.ocots-box-fold > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .45rem;
+  padding-bottom: .55rem; cursor: pointer; font-weight: 600; list-style: none; color: inherit; }
+.ocots-box-fold > summary::-webkit-details-marker { display: none; }
+.ocots-box-fold > summary::before { content: "›"; display: inline-block; width: .8em;
+  transition: transform .2s; }
+.ocots-box-fold[open] > summary::before { transform: rotate(90deg); }
+.ocots-theorem, .ocots-proposition, .ocots-corollary, .ocots-lemma {
+  .ocots-box-fold > summary { color: var(--ocots-box-statement-title); } }
+.ocots-definition .ocots-box-fold > summary { color: var(--ocots-box-definition-title); }
+.ocots-remark .ocots-box-fold > summary { color: var(--ocots-box-remark-title); }

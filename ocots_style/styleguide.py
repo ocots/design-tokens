@@ -1,0 +1,104 @@
+"""The style guide: a Quarto page generated from the tokens.
+
+Every component of the pages, light and dark side by side, then every token (components,
+roles, palette) with its colour in both themes, so that an author can review the whole
+style on one page. The samples reproduce the HTML of the ocots components (quarto/); the
+interactive control is the real one (assets/ocots-interactive.js).
+"""
+
+from __future__ import annotations
+
+import html
+from pathlib import Path
+
+from .tokens import MARK, Tokens
+
+
+def swatch(var: str) -> str:
+    return f'<span class="ocots-swatch" style="background: var({var})"></span>'
+
+
+def table(title: str, rows: list[tuple[str, str, str]]) -> list[str]:
+    """rows: (name, what it refers to, CSS variable)."""
+    out = [f"## {title}", "", '<table class="ocots-tokens">',
+           "<tr><th>token</th><th>refers to</th><th>light</th><th>dark</th></tr>"]
+    for name, ref, var in rows:
+        out.append(f"<tr><td><code>{html.escape(name)}</code></td><td><code>{html.escape(ref)}"
+                   f"</code></td><td class=\"ocots-sample-light\">{swatch(var)}</td>"
+                   f"<td class=\"ocots-sample-dark\">{swatch(var)}</td></tr>")
+    out += ["</table>", ""]
+    return out
+
+
+SAMPLE = """
+<div class="ocots-box ocots-theorem"><div class="ocots-box-title"><strong>Theorem 1.4</strong>
+<span class="ocots-box-name">A statement</span><span class="ocots-box-actions">
+<span class="ocots-lean-badge" title="Formalised in Lean">Lean*</span>
+<a class="ocots-slide-link" href="#">slide</a></span></div>
+<div class="ocots-box-body"><p>Under the assumption above, for every \\(x\\), the function \\(f\\) is
+differentiable, see <a class="ocots-ref" href="#">Definition 1.3</a>.</p></div></div>
+<div class="ocots-box ocots-definition"><div class="ocots-box-title"><strong>Definition 1.3</strong>
+<span class="ocots-box-name">A definition</span></div>
+<div class="ocots-box-body"><p>A <span class="ocots-def">defined term</span> is the
+unique solution of an equation.</p></div></div>
+<div class="ocots-box ocots-remark"><div class="ocots-box-title"><strong>Remark 1.1</strong>
+<span class="ocots-box-name">A remark</span></div><div class="ocots-box-body"><p>A remark, in
+the neutral colour; <span class="ocots-ref-omitted">Remark 1.2</span> is omitted in this view.</p>
+</div></div>
+<div class="ocots-proof-wrap"><details class="ocots-fold ocots-proof" open><summary>Proof</summary>
+<div class="panel-tabset"><ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active"
+href="#">Short</a></li><li class="nav-item"><a class="nav-link" href="#">Complete</a></li></ul>
+<div class="tab-content"><p>By the chain rule, and <code>inline code</code>.</p></div></div>
+</details></div>
+<details class="ocots-fold ocots-code" open><summary>Code</summary>
+<p class="ocots-code-data">Data: <code>data/sample.csv</code></p>
+<div class="sourceCode"><pre class="sourceCode"><code>theorem sample (x : ℝ) : x + 0 = x := by
+  simp</code></pre></div></details>
+<div class="ocots-lean-note"><p>How the formal statement differs: a lean-note.</p></div>
+<div class="ocots-control-host"></div>
+<div class="ocots-toolbar"><button type="button">Expand all</button>
+<button type="button">Collapse all</button></div>
+<p class="ocots-caption"><strong>Figure 1.</strong> A caption, and <a href="#">a link</a>.</p>
+<div class="ocots-rv-bar"><code>thm:sample</code> · Theorem 1.4 · <span class="ocots-rv-view">article</span>
+full · <span class="ocots-rv-view">site</span> full</div>
+<div class="ocots-rv-page"><p><strong>Draft:</strong> not in the public edition.</p></div>
+"""
+
+SCRIPT = """
+<script type="module">
+import { range } from "ASSETS/ocots-interactive.js";
+document.querySelectorAll(".ocots-control-host").forEach((host) =>
+  host.append(range([0, 1], { step: 0.05, value: 0.25, label: "control u", play: true })));
+</script>
+"""
+
+
+def page(tok: Tokens, assets: str = "./ocots-style/assets", note: str = "") -> str:
+    """The page; assets is the URL of this repository's assets/ seen from the page."""
+    out = ["---", 'title: "Style"', "---", "", f"<!-- {MARK}: do not edit. -->", "",
+           "The design tokens (ocots-style) and the components of the pages, in the light and "
+           "the dark theme. Changing a colour is one line of the tokens." + (" " + note if note else ""),
+           ""]
+    out += ["## Components", "",
+            '<div class="ocots-samples"><div class="ocots-sample ocots-sample-light">'
+            + SAMPLE + '</div><div class="ocots-sample ocots-sample-dark">' + SAMPLE
+            + "</div></div>", ""]
+    out += table("Components: the parts of the pages",
+                 [(n, r, f"--ocots-{n}") for n, r in tok.components.items()])
+    out += table("Roles: the ideas", [(n, p, f"--ocots-c-{n}") for n, p in tok.roles.items()])
+    light, dark = tok.palette["light"], tok.palette["dark"]
+    out += table("Palette: the colours",
+                 [(n, f"{light[n]} · {dark[n]}", f"--ocots-p-{n}") for n in light])
+    out += ["## Fonts and sizes", ""]
+    out += [f"- `{n}`: `{v}`" for n, v in [*tok.fonts.items(), *tok.sizes.items()]]
+    out += ["", SCRIPT.replace("ASSETS", assets.rstrip("/"))]
+    return "\n".join(out) + "\n"
+
+
+def write(tok: Tokens, path: Path, assets: str = "./ocots-style/assets", note: str = "") -> bool:
+    """Write the page if it changed; True when written."""
+    text, path = page(tok, assets, note), Path(path)
+    if path.exists() and path.read_text() == text:
+        return False
+    path.write_text(text)
+    return True

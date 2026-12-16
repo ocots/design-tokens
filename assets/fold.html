@@ -1,0 +1,9 @@
+<script>
+// "Expand all" / "Collapse all": open or close every foldable block of the page.
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-ocots-fold]");
+  if (!button) return;
+  const open = button.dataset.ocotsFold === "open";
+  document.querySelectorAll("details.ocots-fold").forEach((d) => { d.open = open; });
+});
+</script>

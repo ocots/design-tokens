@@ -1,0 +1,8 @@
+/*-- scss:defaults --*/
+// The dark theme of the site: the same mapping, the dark palette.
+@import "tokens";
+$ocots-theme: $ocots-dark;
+@import "site-vars";
+
+/*-- scss:rules --*/
+:root { @include ocots-palette-dark; @include ocots-tokens; color-scheme: dark; }

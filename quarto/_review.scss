@@ -1,0 +1,16 @@
+// The review build of the site (./build review): what only the author sees.
+.ocots-rv { margin: 1.4rem 0; }
+.ocots-rv > .ocots-box, .ocots-rv > .ocots-proof-wrap, .ocots-rv > .ocots-figure { margin-top: .2rem; }
+.ocots-rv-bar { font-family: var(--ocots-font-mono); font-size: .72rem; color: var(--ocots-review-bar-text);
+  code { color: var(--ocots-review-label); background: none; padding: 0; } }
+.ocots-rv-view { font-variant: small-caps; color: var(--ocots-review-view); }
+.ocots-rv-omitted { opacity: .45; }
+.ocots-rv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: .8rem;
+  padding: .6rem .8rem; border: 1px dashed var(--ocots-review-grid-border);
+  border-radius: var(--ocots-radius-block); background: var(--ocots-review-grid-bg); }
+.ocots-rv-col { min-width: 0; overflow-x: auto; }
+.ocots-rv-variant { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em;
+  color: var(--ocots-review-label); margin-bottom: .2rem; }
+.ocots-rv-page { background: var(--ocots-review-page-bg); border-left: 3px solid var(--ocots-review-page-rule);
+  border-radius: var(--ocots-radius-block); padding: .6rem 1rem; margin-bottom: 1.5rem; font-size: .9rem;
+  p:last-child, ul:last-child { margin-bottom: 0; } }

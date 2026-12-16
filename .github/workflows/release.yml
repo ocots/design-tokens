@@ -1,0 +1,27 @@
+name: Release
+
+# A pushed tag vX.Y.Z creates the GitHub release, with the section "## vX.Y.Z" of the
+# CHANGELOG as notes. Fails when the section is missing.
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Notes from the CHANGELOG
+        run: |
+          awk -v v="$GITHUB_REF_NAME" '
+            /^## / { on = (index($0, "## " v " ") == 1 || $0 == "## " v) ; next }
+            /^---$/ && on { exit }
+            on { print }' CHANGELOG.md > notes.md
+          test -s notes.md || { echo "no section ## $GITHUB_REF_NAME in CHANGELOG.md" >&2; exit 1; }
+      - run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}

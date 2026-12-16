@@ -1,0 +1,13 @@
+/*-- scss:rules --*/
+/* The components of the publication, shared by the site and the slides. Every colour,
+   font and size is a token (tokens.toml, through _tokens.scss); `ocots-style lint`
+   checks it. One partial per component. */
+@import "boxes";
+@import "drawers";
+@import "tabs";
+@import "code";
+@import "badges";
+@import "figures";
+@import "controls";
+@import "tooltip";
+@import "review";

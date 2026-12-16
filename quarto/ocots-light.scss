@@ -1,0 +1,8 @@
+/*-- scss:defaults --*/
+// The light theme of the site: Bootstrap from the tokens (_site-vars.scss).
+@import "tokens";
+$ocots-theme: $ocots-light;
+@import "site-vars";
+
+/*-- scss:rules --*/
+:root { @include ocots-palette-light; @include ocots-tokens; color-scheme: light; }

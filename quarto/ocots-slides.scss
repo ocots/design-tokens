@@ -1,0 +1,39 @@
+/*-- scss:defaults --*/
+/* The slides (reveal.js), in the style of the site: the same tokens (_tokens.scss) and the
+   same components (ocots.scss, listed after this file). Light or dark as on the site: the
+   reader's choice made with the switch of the site, otherwise the system setting
+   (assets/slides-scheme.html sets html.ocots-dark); the dark theme is only the dark palette. */
+@import "tokens";
+$body-bg: map-get($ocots-light, bg);
+$body-color: map-get($ocots-light, text-1);
+$link-color: map-get($ocots-light, brand);
+$presentation-heading-color: map-get($ocots-light, text-1);
+$font-family-sans-serif: $ocots-font-base;
+$font-family-monospace: $ocots-font-mono;
+$presentation-heading-font: $ocots-font-base;
+$presentation-heading-text-transform: none;
+$presentation-heading-font-weight: 600;
+
+/*-- scss:rules --*/
+@import url($ocots-font-base-url);
+:root { @include ocots-palette-light; @include ocots-tokens; }
+html.ocots-dark { @include ocots-palette-dark; color-scheme: dark; }
+// reveal.js reads these: through the tokens, they follow the theme
+:root {
+  --r-background-color: var(--ocots-page-bg);
+  --r-main-color: var(--ocots-page-text);
+  --r-heading-color: var(--ocots-heading);
+  --r-link-color: var(--ocots-link);
+  --r-link-color-hover: var(--ocots-link-hover);
+  --r-selection-background-color: var(--ocots-selection-bg);
+}
+.reveal-viewport { background: var(--ocots-page-bg); }
+.reveal .slide-number { color: var(--ocots-text-muted); background: transparent; }
+.reveal .progress { color: var(--ocots-link); }
+
+// a slide: its brick, the link back to the site on the right of its title
+.reveal h2 { display: flex; align-items: baseline; gap: .6rem; }
+.reveal h2 .ocots-site-link { margin-left: auto; font-size: .45em; }
+.reveal .ocots-box, .reveal .ocots-figure { margin-top: .6rem; }
+.reveal .ocots-box-title, .reveal .ocots-box-body { text-align: left; }
+.reveal h1 .ocots-secnum { color: var(--ocots-heading-number); margin-right: .4em; }

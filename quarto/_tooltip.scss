@@ -1,0 +1,9 @@
+// The preview of a cross-reference (assets/ref-preview.html), drawn by tippy.
+.tippy-box[data-theme~="ocots"] {
+  background: var(--ocots-tooltip-bg); color: var(--ocots-tooltip-text);
+  border: 1px solid var(--ocots-tooltip-border); border-radius: var(--ocots-radius-block);
+  box-shadow: var(--ocots-shadow); font-size: .9rem; max-width: min(560px, 90vw) !important;
+  .tippy-content { padding: .2rem .3rem; text-align: left; }
+  .ocots-box { margin: .2rem 0; }
+  .tippy-arrow { color: var(--ocots-tooltip-bg); }
+}

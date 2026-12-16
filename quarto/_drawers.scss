@@ -1,0 +1,18 @@
+// Proofs and drawers (code, Lean, all the variants): the details blocks of VitePress.
+.ocots-proof-wrap { margin: .4rem 0 1.2rem; }
+.ocots-proof { padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--ocots-proof-rule);
+  > summary { color: var(--ocots-proof-title); font-weight: 600; font-style: italic; cursor: pointer; } }
+
+details.ocots-fold > summary { cursor: pointer; }
+.ocots-code, .ocots-rv-all {
+  margin: .6rem 0 .8rem; padding: .55rem 1rem; border-radius: var(--ocots-radius-block);
+  background: var(--ocots-drawer-bg); font-size: .92rem; text-align: left;
+  > summary { color: var(--ocots-drawer-title); font-weight: 600; font-size: .9rem; }
+  > summary:hover { color: var(--ocots-drawer-title-hover); }
+  &[open] > summary { margin-bottom: .5rem; }
+  pre { font-size: .8rem; }
+}
+.ocots-code-data { color: var(--ocots-text-soft); font-size: .85rem; }
+.ocots-lean-note { margin: .2rem 0 .7rem; padding: .1rem 0 .1rem .8rem;
+  border-left: 2px solid var(--ocots-lean-note-rule);
+  p:last-child { margin-bottom: 0; } }

@@ -1,0 +1,34 @@
+// Bootstrap and Quarto variables of the site, from the tokens: the same mapping for both
+// themes. Set $ocots-theme ($ocots-light or $ocots-dark, from _tokens.scss) before importing.
+$ocots-c: $ocots-theme;
+
+$primary: map-get($ocots-c, brand);
+$body-bg: map-get($ocots-c, bg);
+$body-color: map-get($ocots-c, text-1);
+$headings-color: map-get($ocots-c, text-1);
+$link-color: map-get($ocots-c, brand);
+$link-hover-color: map-get($ocots-c, brand-hover);
+$border-color: map-get($ocots-c, divider);
+$text-muted: map-get($ocots-c, text-3);
+$code-color: map-get($ocots-c, text-1);
+$code-block-bg: map-get($ocots-c, bg-alt);
+$sidebar-bg: map-get($ocots-c, bg-alt);
+$sidebar-fg: map-get($ocots-c, text-2);
+$sidebar-hl: map-get($ocots-c, brand);
+$toc-color: map-get($ocots-c, text-2);
+$toc-active-border: map-get($ocots-c, brand);
+$nav-tabs-border-color: map-get($ocots-c, divider);
+$nav-tabs-link-active-color: map-get($ocots-c, text-1);
+$nav-tabs-link-active-bg: map-get($ocots-c, bg);
+$nav-tabs-link-active-border-color: transparent;
+$input-bg: map-get($ocots-c, bg);
+$input-color: map-get($ocots-c, text-1);
+$input-border-color: map-get($ocots-c, border);
+
+// Typography: VitePress sizes, the fonts of the tokens (Barlow and JuliaMono).
+$web-font-path: $ocots-font-base-url;
+$font-family-sans-serif: $ocots-font-base;
+$font-family-monospace: $ocots-font-mono;
+$font-size-base: 1rem;
+$line-height-base: 1.7;
+$headings-font-weight: 600;
