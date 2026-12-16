@@ -84,6 +84,15 @@ class TestTokens(unittest.TestCase):
         with self.assertRaisesRegex(TokenError, "unknown choice 'boxes'"):
             self.load(GOOD, '[style]\nboxes = "plain"\n')
 
+    def test_vitepress(self):
+        css = tokens.vitepress(self.load(GOOD))
+        light, dark = css.split(".dark {")
+        self.assertIn("--vp-c-brand-1: #0000ff;", light)       # VitePress, from the roles
+        self.assertIn("--vp-c-brand-1: #8888ff;", dark)
+        self.assertIn("--ocots-link: var(--ocots-c-brand);", light)  # and every token
+        self.assertIn("--ocots-p-blue: #8888ff;", dark)
+        self.assertIn("--vp-font-family-base: serif;", light)
+
     def test_the_dark_theme_is_only_another_palette(self):
         tok = self.load(GOOD)
         self.assertEqual(tok.component_colour("page-bg", "dark"), "#000000")

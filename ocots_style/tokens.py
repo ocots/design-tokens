@@ -1,4 +1,5 @@
-"""Design tokens: tokens.toml -> Sass for Quarto (site, slides), colours for LaTeX.
+"""Design tokens: tokens.toml -> Sass for Quarto (site, slides), colours for LaTeX, CSS for
+VitePress.
 
 The layers and their names (see tokens.toml):
 
@@ -29,6 +30,7 @@ HOME = Path(__file__).resolve().parents[1]
 BASE = HOME / "tokens.toml"
 SCSS = HOME / "quarto/_tokens.scss"
 TEX = HOME / "latex/ocots-tokens.tex"
+VITEPRESS = HOME / "vitepress/ocots-tokens.css"
 
 COLOUR = re.compile(r"^#([0-9a-fA-F]{6})(?:/(0(?:\.\d+)?|1(?:\.0+)?))?$")
 NAME = re.compile(r"^[a-z][a-z0-9-]*$")
@@ -235,11 +237,56 @@ def tex(tok: Tokens) -> str:
     return "\n".join(out) + "\n"
 
 
-def write(tok: Tokens, scss_path: Path = SCSS, tex_path: Path = TEX) -> list[Path]:
+# VitePress (DocumenterVitepress, the home page): its variables, from the roles
+VP = {
+    "--vp-c-bg": "bg", "--vp-c-bg-alt": "bg-alt", "--vp-c-bg-soft": "bg-soft",
+    "--vp-c-bg-elv": "bg-elv", "--vp-c-text-1": "text-1", "--vp-c-text-2": "text-2",
+    "--vp-c-text-3": "text-3", "--vp-c-divider": "divider", "--vp-c-border": "border",
+    "--vp-c-gutter": "divider", "--vp-c-brand-1": "brand", "--vp-c-brand-2": "brand-hover",
+    "--vp-c-brand-3": "brand", "--vp-c-brand-soft": "brand-soft",
+    "--vp-c-default-3": "neutral", "--vp-c-default-soft": "neutral-soft",
+    "--vp-c-tip-1": "brand", "--vp-c-tip-soft": "brand-soft",
+    "--vp-c-note-1": "brand", "--vp-c-note-soft": "brand-soft",
+    "--vp-c-info-soft": "neutral-soft",
+    "--vp-c-success-1": "proposition", "--vp-c-success-soft": "proposition-soft",
+    "--vp-c-warning-1": "review", "--vp-c-warning-soft": "review-soft",
+    "--vp-c-danger-1": "theorem", "--vp-c-danger-soft": "theorem-soft",
+    "--vp-c-important-1": "lean", "--vp-c-important-soft": "lean-soft",
+}
+
+
+def vitepress(tok: Tokens) -> str:
+    """The tokens for a VitePress site: its own variables (--vp-c-*, fonts) from the roles,
+    and every token as a CSS variable (--ocots-*), light on :root, dark on .dark."""
+    out = [f"/* {HEADER} */",
+           "/* For VitePress: import after the default theme (.vitepress/theme/index.ts). */",
+           *(f"@import url('{tok.fonts[k]}');" for k in ("base-url", "mono-url") if k in tok.fonts),
+           ""]
+    for sel, t in ((":root", "light"), (".dark", "dark")):
+        out.append(f"{sel} {{")
+        out += [f"  {v}: {css_colour(tok.role_colour(r, t))};" for v, r in VP.items()
+                if r in tok.roles]
+        out += [f"  --ocots-p-{n}: {css_colour(v)};" for n, v in tok.palette[t].items()]
+        out += [f"  --ocots-{n}: {v};" for n, v in tok.effects[t].items()]
+        if t == "light":
+            out += [f"  --vp-font-family-{k}: {tok.fonts[k]};" for k in ("base", "mono")
+                    if k in tok.fonts]
+            out += [f"  --ocots-c-{n}: var(--ocots-p-{ref});" for n, ref in tok.roles.items()]
+            out += [f"  --ocots-{n}: var(--ocots-c-{ref});" for n, ref in tok.components.items()]
+            out += [f"  --ocots-font-{n}: {v};" for n, v in tok.fonts.items() if not n.endswith("url")]
+            out += [f"  --ocots-{n}: {v};" for n, v in tok.sizes.items()]
+        out += ["}", ""]
+    return "\n".join(out)
+
+
+def write(tok: Tokens, scss_path: Path = SCSS, tex_path: Path = TEX,
+          vitepress_path: Path = VITEPRESS) -> list[Path]:
     """Write the outputs that changed; return them."""
     changed = []
-    for path, text in ((Path(scss_path), scss(tok)), (Path(tex_path), tex(tok))):
+    for path, text in ((Path(scss_path), scss(tok)), (Path(tex_path), tex(tok)),
+                       (Path(vitepress_path), vitepress(tok))):
         if not path.exists() or path.read_text() != text:
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text)
             changed.append(path)
     return changed

@@ -9,6 +9,18 @@ One section per version, the most recent first. The section "Unreleased" collect
 ### Added
 
 - **License**: MIT ([`LICENSE`](LICENSE)).
+- **Families of boxes** with the key colours of the `ocots` theme of the LaTeX template (indigo, terra, pine, plum, teal, ochre; roles `definition`, `theorem`, `proposition`, `conjecture`, `exercise`, `solution`, `remark`, and their tints), and **three forms** (`[style] box-form`: `bracket`, the default, `shaded`, `plain`), followed by the site, the slides and the PDF.
+- **The bar at the top** (`assets/chrome.html`), as on control-toolbox.org: fold the menu on the left, settings of the page (width of the text, form of the boxes, menu folded), versions read from `versions.js` (as Documenter). Page on three columns, menu 300px wide (`sidebar-width`, `toc-width`, `content-width-wide`, `navbar-height`).
+- **Slides at the size of beamer**: 24px for 1280×720, the context above the title (`.ocots-slide-crumb`), the title on a rule in the accent colour (`slide-title`…), the number in a ring.
+- **VitePress output**: `vitepress/ocots-tokens.css`, the variables of VitePress and every token, light and dark.
+
+### Changed
+
+- The boxes are drawn as the `ocots` theme (form `bracket`) instead of soft tinted blocks; the LaTeX theme `tokens` follows the form of the tokens.
+
+### Removed
+
+- Roles `statement`, `statement-soft` and components `box-statement-*`, `box-definition-bg`, `box-definition-title`, `box-remark-bg`, `box-remark-title` (replaced by `box-<family>` and `box-<family>-soft`); palette entries `green-1`, `green-soft`.
 
 ---
 
