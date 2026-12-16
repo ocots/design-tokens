@@ -6,6 +6,10 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ## Unreleased
 
+---
+
+## v0.4.1 — 2026-12-16
+
 ### Changed
 
 - **Hero**: the text (name, tagline) fills the 80% column instead of being capped at 576px; the container goes to 1400px (it was 1152px) and the title is 48px so the subtitle stays on one line.
