@@ -9,9 +9,12 @@
 }
 @media (min-width: 960px) {
   /* !important: the theme styles are scoped (data-v-* attributes win on specificity). */
+  .VPHero .container { max-width: 1400px !important; }
   .VPHero .image-container { transform: none !important; }
   .VPHero .main { width: 80% !important; }
   .VPHero.has-image .main { max-width: none !important; }
+  .VPHero .name, .VPHero .text, .VPHero .tagline { max-width: none !important; }
+  .VPHero .name, .VPHero .text { font-size: 48px !important; line-height: 56px !important; }
 }
 
 /* Between the personal sites: no external-link icon (they behave as one site). */
