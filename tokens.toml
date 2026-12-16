@@ -12,8 +12,10 @@
 # Changing the colour of an idea is one line in [roles]; changing a shade, one line in the
 # palette; the dark theme is only another palette.
 #
-# The style follows VitePress (as DocumenterVitepress, used by control-toolbox.org): soft
-# tinted blocks without borders, neutral greys, one brand colour, Barlow and JuliaMono.
+# The pages follow VitePress (as DocumenterVitepress, used by control-toolbox.org): neutral
+# greys, one brand colour, Barlow and JuliaMono. The mathematical boxes follow the `ocots`
+# theme of the LaTeX template: one key colour per family, of the same density (indigo,
+# terra, pine, plum, teal, ochre), drawn in the form chosen in [style].
 # A colour "#rrggbb/a" has the opacity a (a tint, drawn over the background).
 
 [palette.light]
@@ -31,12 +33,22 @@ gray-soft = "#8e96aa/0.14"
 blue-1 = "#0a7fc6"
 blue-2 = "#0890df"
 blue-soft = "#0890df/0.12"
-green-1 = "#18794e"
-green-soft = "#10b981/0.14"
 purple-1 = "#6f42c1"
 purple-soft = "#9f7aea/0.14"
 yellow-1 = "#915930"
 yellow-soft = "#eab308/0.14"
+indigo = "#2e4272"
+indigo-soft = "#2e4272/0.07"
+terra = "#a03b2c"
+terra-soft = "#a03b2c/0.07"
+pine = "#2c6e58"
+pine-soft = "#2c6e58/0.07"
+plum = "#6b3a6b"
+plum-soft = "#6b3a6b/0.07"
+teal = "#1f6f78"
+teal-soft = "#1f6f78/0.07"
+ochre = "#8a5a17"
+ochre-soft = "#8a5a17/0.08"
 chart-orange = "#c2410c"
 chart-blue = "#1d4ed8"
 chart-green = "#047857"
@@ -58,12 +70,22 @@ gray-soft = "#657585/0.16"
 blue-1 = "#6cc4f5"
 blue-2 = "#8fd3f8"
 blue-soft = "#5fc3f5/0.16"
-green-1 = "#3dd68c"
-green-soft = "#10b981/0.16"
 purple-1 = "#c8abfa"
 purple-soft = "#9f7aea/0.16"
 yellow-1 = "#f9b44e"
 yellow-soft = "#eab308/0.16"
+indigo = "#9db0e8"
+indigo-soft = "#9db0e8/0.12"
+terra = "#f0937f"
+terra-soft = "#f0937f/0.12"
+pine = "#7fcdb0"
+pine-soft = "#7fcdb0/0.12"
+plum = "#d6a6d6"
+plum-soft = "#d6a6d6/0.12"
+teal = "#7cc8d1"
+teal-soft = "#7cc8d1/0.12"
+ochre = "#e3b46c"
+ochre-soft = "#e3b46c/0.12"
 chart-orange = "#fb923c"
 chart-blue = "#60a5fa"
 chart-green = "#34d399"
@@ -84,6 +106,13 @@ base = '"Barlow", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", 
 mono = '"JuliaMono", ui-monospace, Menlo, Monaco, Consolas, monospace'
 base-url = "https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
 mono-url = "https://cdn.jsdelivr.net/gh/cormullion/juliamono@0.061/webfonts/juliamono.css"
+
+# Choices of drawing, not colours.
+[style]
+# the form of the boxes, as boxform= in the LaTeX template: bracket (a rule on the left and
+# below, no background: the `ocots` theme), shaded (a tint, no rule: VitePress custom
+# blocks), plain (no rule, no tint: a sober preprint). The reader may change it on the site.
+box-form = "bracket"
 
 [sizes]
 radius-block = "8px"
@@ -107,11 +136,22 @@ neutral-soft = "gray-soft"
 brand = "blue-1"
 brand-hover = "blue-2"
 brand-soft = "blue-soft"
-statement = "blue-1"            # theorems, propositions, corollaries, lemmas
-statement-soft = "blue-soft"
-definition = "green-1"
-definition-soft = "green-soft"
-remark = "ink-2"
+# the families of boxes: their key colour (rule, title) and its tint (the shaded form),
+# as in the `ocots` theme of the LaTeX template
+definition = "indigo"
+definition-soft = "indigo-soft"
+theorem = "terra"
+theorem-soft = "terra-soft"
+proposition = "pine"            # propositions, corollaries, lemmas
+proposition-soft = "pine-soft"
+conjecture = "plum"
+conjecture-soft = "plum-soft"
+exercise = "teal"               # exercises, examples
+exercise-soft = "teal-soft"
+solution = "ochre"
+solution-soft = "ochre-soft"
+accent = "indigo"               # titles of slides, as slidetitle in the template
+remark = "ink-2"                # remarks, assumptions: a grey rule
 remark-soft = "gray-soft"
 proof = "line"                  # the rule beside a proof
 lean = "purple-1"               # what is formalised in Lean
@@ -144,12 +184,21 @@ sidebar-text = "text-2"
 sidebar-active = "brand"
 sidebar-border = "divider"
 
-box-statement-bg = "statement-soft"
-box-statement-title = "statement"
-box-definition-bg = "definition-soft"
-box-definition-title = "definition"
-box-remark-bg = "remark-soft"
-box-remark-title = "remark"
+# a box: its key colour (rule and title) and its tint (background of the shaded form)
+box-definition = "definition"
+box-definition-soft = "definition-soft"
+box-theorem = "theorem"
+box-theorem-soft = "theorem-soft"
+box-proposition = "proposition"
+box-proposition-soft = "proposition-soft"
+box-conjecture = "conjecture"
+box-conjecture-soft = "conjecture-soft"
+box-exercise = "exercise"
+box-exercise-soft = "exercise-soft"
+box-solution = "solution"
+box-solution-soft = "solution-soft"
+box-remark = "remark"
+box-remark-soft = "remark-soft"
 proof-rule = "proof"
 proof-title = "text-2"
 
@@ -176,6 +225,10 @@ badge-lean-text = "lean"
 badge-lean-bg = "lean-soft"
 lean-note-rule = "lean"
 slide-link-text = "text-3"
+slide-title = "accent"
+slide-title-rule = "accent"
+slide-crumb = "text-3"
+slide-number = "accent"
 slide-link-hover = "brand"
 
 switch-bg = "neutral-soft"

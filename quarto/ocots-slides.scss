@@ -13,6 +13,16 @@ $font-family-monospace: $ocots-font-mono;
 $presentation-heading-font: $ocots-font-base;
 $presentation-heading-text-transform: none;
 $presentation-heading-font-weight: 600;
+// The sizes of the slides of the LaTeX template (beamer, 9pt): the body is a thirtieth of the
+// height of the slide (24px for 720px: set width 1280 and height 720 in the format), titles
+// barely larger. reveal.js would take 40px.
+$presentation-font-size-root: 24px;
+$presentation-h1-font-size: 1.7em;
+$presentation-h2-font-size: 1.2em;
+$presentation-h3-font-size: 1.05em;
+$presentation-h4-font-size: 1em;
+$presentation-line-height: 1.4;
+$presentation-block-margin: 14px;
 
 /*-- scss:rules --*/
 @import url($ocots-font-base-url);
@@ -28,12 +38,24 @@ html.ocots-dark { @include ocots-palette-dark; color-scheme: dark; }
   --r-selection-background-color: var(--ocots-selection-bg);
 }
 .reveal-viewport { background: var(--ocots-page-bg); }
-.reveal .slide-number { color: var(--ocots-text-muted); background: transparent; }
 .reveal .progress { color: var(--ocots-link); }
 
-// a slide: its brick, the link back to the site on the right of its title
-.reveal h2 { display: flex; align-items: baseline; gap: .6rem; }
-.reveal h2 .ocots-site-link { margin-left: auto; font-size: .45em; }
+// a slide, as in the template: the context in small grey above the title (.ocots-slide-crumb,
+// written by the project's filter), the title in the accent colour on a rule, the number in
+// a ring at the top right; its brick below, and the link back to the site on the right of
+// its title
+.reveal .slides { text-align: left; }
+.reveal h2 { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .6rem;
+  color: var(--ocots-slide-title); padding-bottom: .25em; margin-bottom: .7em;
+  border-bottom: 2px solid var(--ocots-slide-title-rule); }
+.reveal h2 .ocots-slide-crumb { flex-basis: 100%; font-size: .6em; font-weight: 400;
+  color: var(--ocots-slide-crumb); margin-bottom: .15em; }
+.reveal h2 .ocots-site-link { margin-left: auto; font-size: .55em; font-weight: 400; }
+.reveal .slide-number { top: 12px; right: 14px; bottom: auto; min-width: 1.9em; height: 1.9em;
+  padding: 0; border-radius: 50%; border: 1.5px solid var(--ocots-slide-number); background: transparent;
+  color: var(--ocots-slide-number); font-size: 13px; line-height: 1.75em; text-align: center; }
+.reveal .slide-number a { color: inherit; }
 .reveal .ocots-box, .reveal .ocots-figure { margin-top: .6rem; }
 .reveal .ocots-box-title, .reveal .ocots-box-body { text-align: left; }
 .reveal h1 .ocots-secnum { color: var(--ocots-heading-number); margin-right: .4em; }
+.reveal h1 { color: var(--ocots-slide-title); }

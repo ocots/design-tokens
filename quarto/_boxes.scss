@@ -1,33 +1,63 @@
-// Statements, definitions and remarks: soft tinted blocks without borders, as the custom
-// blocks of VitePress. The title line holds the number, the title and, on the right, the
-// actions of the brick (Lean badge, link to the slide).
-.ocots-box {
-  margin: 1.1rem 0; padding: .8rem 1.1rem .2rem; border-radius: var(--ocots-radius-block);
-  background: var(--ocots-box-remark-bg);
+// Statements, definitions, remarks: the boxes of the `ocots` theme of the LaTeX template.
+// Each kind takes the key colour of its family (tokens: box-<family>, box-<family>-soft);
+// the form draws it:
+//   bracket  a rule on the left and below, no background (the `ocots` theme, the default);
+//   shaded   a tint, no rule (the custom blocks of VitePress);
+//   plain    neither: a sober preprint, titles in the text colour.
+// Two kinds of boxes, as in the template: the boxed families (definition, theorem,
+// proposition, corollary, conjecture, exercise, solution) and the ruled ones (remark,
+// assumption, lemma, example), which have a rule on the left only.
+// The form of the project is $ocots-box-form (tokens, [style]); the reader may choose another
+// (assets/settings.html), written on <html data-ocots-boxes="...">.
+// The title line holds the number, the title and, on the right, the actions of the brick
+// (Lean badge, link to the slide).
+
+$ocots-box-families: (
+  definition: definition, theorem: theorem, proposition: proposition,
+  corollary: proposition, lemma: proposition, conjecture: conjecture,
+  exercise: exercise, example: exercise, solution: solution,
+  remark: remark, assumption: remark,
+);
+$ocots-ruled: ".ocots-remark, .ocots-assumption, .ocots-lemma, .ocots-example";
+
+@each $kind, $family in $ocots-box-families {
+  .ocots-#{$kind} { --box-key: var(--ocots-box-#{$family}); --box-soft: var(--ocots-box-#{$family}-soft); }
 }
+
+.ocots-box { margin: 1.1rem 0; }
 .ocots-box-title {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .45rem;
-  margin-bottom: .35rem; color: var(--ocots-box-remark-title); font-weight: 600;
+  margin-bottom: .35rem; color: var(--box-key); font-weight: 600;
 }
 .ocots-box-name { font-weight: 600; }
 .ocots-box-actions { margin-left: auto; display: inline-flex; gap: .35rem; align-items: center; }
 .ocots-box-body > :last-child { margin-bottom: .6rem; }
-.ocots-theorem, .ocots-proposition, .ocots-corollary, .ocots-lemma {
-  background: var(--ocots-box-statement-bg);
-  .ocots-box-title { color: var(--ocots-box-statement-title); }
-}
-.ocots-definition {
-  background: var(--ocots-box-definition-bg);
-  .ocots-box-title { color: var(--ocots-box-definition-title); }
-}
+
 // a folded box: its title is the summary
 .ocots-box-fold > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .45rem;
-  padding-bottom: .55rem; cursor: pointer; font-weight: 600; list-style: none; color: inherit; }
+  padding-bottom: .55rem; cursor: pointer; font-weight: 600; list-style: none; color: var(--box-key); }
 .ocots-box-fold > summary::-webkit-details-marker { display: none; }
 .ocots-box-fold > summary::before { content: "›"; display: inline-block; width: .8em;
   transition: transform .2s; }
 .ocots-box-fold[open] > summary::before { transform: rotate(90deg); }
-.ocots-theorem, .ocots-proposition, .ocots-corollary, .ocots-lemma {
-  .ocots-box-fold > summary { color: var(--ocots-box-statement-title); } }
-.ocots-definition .ocots-box-fold > summary { color: var(--ocots-box-definition-title); }
-.ocots-remark .ocots-box-fold > summary { color: var(--ocots-box-remark-title); }
+
+@mixin ocots-box-form($form) {
+  @if $form == bracket {
+    .ocots-box { padding: .7rem 1rem .15rem 1.1rem; background: none; border-radius: 0;
+      border-left: 3px solid var(--box-key); border-bottom: 3px solid var(--box-key); }
+    :is(#{$ocots-ruled}).ocots-box { padding: .1rem 0 .1rem 1.1rem; border-bottom: 0; }
+  } @else if $form == shaded {
+    .ocots-box { padding: .8rem 1.1rem .2rem; background: var(--box-soft); border: 0;
+      border-radius: var(--ocots-radius-block); }
+  } @else if $form == plain {
+    .ocots-box { padding: 0; background: none; border: 0; border-radius: 0; }
+    .ocots-box-title, .ocots-box-fold > summary { color: var(--ocots-page-text); }
+    .ocots-box-title { margin-bottom: .15rem; }
+  }
+}
+
+// the form of the project, unless the reader chose another
+html:not([data-ocots-boxes]) { @include ocots-box-form($ocots-box-form); }
+@each $form in (bracket, shaded, plain) {
+  html[data-ocots-boxes="#{$form}"] { @include ocots-box-form($form); }
+}

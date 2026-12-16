@@ -73,6 +73,17 @@ class TestTokens(unittest.TestCase):
         self.assertIn(r"\definecolor{ocots-p-blue-soft}{HTML}{8080FF}", tex)
         self.assertIn(r"\colorlet{ocots-box-bg}{ocots-c-brand-soft}", tex)
 
+    def test_the_form_of_the_boxes(self):
+        tok = self.load(GOOD)                      # default: the first allowed value
+        self.assertEqual(tok.style["box-form"], "bracket")
+        tok = self.load(GOOD, '[style]\nbox-form = "plain"\n')
+        self.assertIn("$ocots-box-form: plain;", tokens.scss(tok))
+        self.assertIn(r"\def\ocotstokenboxform{plain}", tokens.tex(tok))
+        with self.assertRaisesRegex(TokenError, "box-form = 'round' is not one of"):
+            self.load(GOOD, '[style]\nbox-form = "round"\n')
+        with self.assertRaisesRegex(TokenError, "unknown choice 'boxes'"):
+            self.load(GOOD, '[style]\nboxes = "plain"\n')
+
     def test_the_dark_theme_is_only_another_palette(self):
         tok = self.load(GOOD)
         self.assertEqual(tok.component_colour("page-bg", "dark"), "#000000")
