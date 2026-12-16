@@ -8,7 +8,7 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ### Added
 
-- **`--ocots-hero-image-size`**: size of the hero portrait (192px; the VitePress default, 320px, was too large), and the hero text takes 80% of the width (it was about half with an image, two-thirds without).
+- **`--ocots-hero-image-size`**: size of the hero portrait (192px; the VitePress default, 320px, was too large), and the hero text takes 80% of the width (`!important`, the theme styles are scoped) (it was about half with an image, two-thirds without).
 
 ### Changed
 

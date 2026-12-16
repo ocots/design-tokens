@@ -8,9 +8,10 @@
   .VPHero .image-src { max-width: var(--ocots-hero-image-size); max-height: var(--ocots-hero-image-size); }
 }
 @media (min-width: 960px) {
-  .VPHero .image-container { transform: none; }
-  .VPHero .main { width: 80%; }
-  .VPHero.has-image .main { max-width: none; }
+  /* !important: the theme styles are scoped (data-v-* attributes win on specificity). */
+  .VPHero .image-container { transform: none !important; }
+  .VPHero .main { width: 80% !important; }
+  .VPHero.has-image .main { max-width: none !important; }
 }
 
 /* Between the personal sites: no external-link icon (they behave as one site). */
