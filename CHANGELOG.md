@@ -4,6 +4,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Added
+
+- **License**: MIT ([`LICENSE`](LICENSE)).
+
+---
+
 ## v0.1.0 — 2026-12-16
 
 ### Added
