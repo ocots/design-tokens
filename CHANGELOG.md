@@ -8,6 +8,8 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ### Changed
 
+- **Release workflow**: it calls the shared action `ocots/agent-rules/actions/release@v0.2.0` instead of its own copy of the mechanism. The procedure does not change.
+
 - **Comment**: the course sites kit is now `ocourses/site-kit` (it was `ocourses/ocots-site`).
 
 - **Release workflow**: merging the pull request that turns "Unreleased" into `## vX.Y.Z — date` tags the version and creates its release; no tag pushed by hand.
