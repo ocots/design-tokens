@@ -136,7 +136,7 @@ The CI runs them, then `build` and `lint` on this repository.
 | **minor** | something added; a change of look on purpose |
 | **patch** | a fix that changes no interface |
 
-A project pins a tag. To publish a version: the section "Unreleased" of [`CHANGELOG.md`](CHANGELOG.md) becomes `## vX.Y.Z — date`, in a pull request of its own; merging it tags the version and creates the release with that section as notes (`.github/workflows/release.yml`).
+A project pins a tag. To publish a version: the section "Unreleased" of [`CHANGELOG.md`](CHANGELOG.md) becomes `## vX.Y.Z — date`, in a pull request of its own; merging it tags the version and creates the release with that section as notes (`.github/workflows/release.yml`, which calls the shared action `ocots/agent-rules/actions/release`).
 
 ## License
 
