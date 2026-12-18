@@ -36,7 +36,7 @@ def main(argv=None) -> int:
             p.add_argument("--tex", action="append", default=[])
         if name == "styleguide":
             p.add_argument("out", type=Path)
-            p.add_argument("--assets", default="./ocots-style/assets")
+            p.add_argument("--assets", default=styleguide.ASSETS)
             p.add_argument("--note", default="")
     args = parser.parse_args(argv)
 

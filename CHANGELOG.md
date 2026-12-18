@@ -6,6 +6,11 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ## Unreleased
 
+### Changed
+
+- **Name**: the repository is now `ocots/design-tokens` (it was `ocots/ocots-style`; the old URL redirects). The README uses the new URL and the folder `design-tokens/` in its examples. The command `ocots-style`, the package `ocots_style` and the names `--ocots-*` and `ocots-*` stay (ocots/agent-rules#2).
+- **Folder name**: the default `--assets` of `styleguide` and the paths in the messages of `lint` follow the name of this repository's folder in the project instead of assuming `ocots-style/`: a project may rename its submodule folder without passing new options.
+
 ---
 
 ## v0.4.2 — 2026-12-16
