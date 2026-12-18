@@ -1,27 +1,65 @@
 name: Release
 
-# A pushed tag vX.Y.Z creates the GitHub release, with the section "## vX.Y.Z" of the
-# CHANGELOG as notes. Fails when the section is missing.
+# Tags a version once its pull request is merged. The author releases by merging a pull
+# request that turns "## Unreleased" of the CHANGELOG into "## vX.Y.Z — YYYY-MM-DD". On
+# `main`, when the first version section of the CHANGELOG has no tag yet, the commit of
+# `main` that added it is tagged vX.Y.Z and gets its GitHub release, with that section as
+# notes. Nothing to do otherwise; a rerun after a failure does what is left, never twice.
 
 on:
   push:
-    tags: ["v*.*.*"]
+    branches: [main]
+    paths: [CHANGELOG.md]
+  workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Notes from the CHANGELOG
+        with:
+          fetch-depth: 0
+
+      - name: Plan
+        id: plan
         run: |
-          awk -v v="$GITHUB_REF_NAME" '
-            /^## / { on = (index($0, "## " v " ") == 1 || $0 == "## " v) ; next }
+          heading=$(grep -m1 -E '^## v[0-9]' CHANGELOG.md || true)
+          if [ -z "$heading" ]; then
+            echo "## Release — nothing to do: no version section in CHANGELOG.md" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "$heading" | grep -qE '^## v[0-9]+\.[0-9]+\.[0-9]+ — [0-9]{4}-[0-9]{2}-[0-9]{2}$' \
+            || { echo "malformed heading: '$heading' (expected '## vX.Y.Z — YYYY-MM-DD')" >&2; exit 1; }
+          tag=$(echo "$heading" | cut -d' ' -f2)
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+            echo "## Release — nothing to do: $tag is tagged" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # The commit of main (the merge commit of the release pull request) that added the heading.
+          target=$(git log --first-parent --diff-merges=first-parent --no-patch -1 --format=%H \
+            -G "^## $tag " -- CHANGELOG.md)
+          test -n "$target" || { echo "no commit of main adds '## $tag'" >&2; exit 1; }
+          awk -v v="$tag" '
+            /^## / { on = (index($0, "## " v " ") == 1) ; next }
             /^---$/ && on { exit }
             on { print }' CHANGELOG.md > notes.md
-          test -s notes.md || { echo "no section ## $GITHUB_REF_NAME in CHANGELOG.md" >&2; exit 1; }
-      - run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md
+          test -s notes.md || { echo "the section $tag of CHANGELOG.md is empty" >&2; exit 1; }
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "target=$target" >> "$GITHUB_OUTPUT"
+
+      - name: Tag and release
+        if: steps.plan.outputs.tag != ''
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.plan.outputs.tag }}
+          TARGET: ${{ steps.plan.outputs.target }}
+        run: |
+          gh release create "$TAG" --target "$TARGET" --title "$TAG" --notes-file notes.md --latest
+          echo "## Release — $TAG tagged on $TARGET" >> "$GITHUB_STEP_SUMMARY"

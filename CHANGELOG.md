@@ -1,12 +1,14 @@
 # Changelog
 
-One section per version, the most recent first. The section "Unreleased" collects the changes of the pull requests; it becomes a version when the tag is pushed. Version policy: [README](README.md#versions).
+One section per version, the most recent first. The section "Unreleased" collects the changes of the pull requests; it becomes `## vX.Y.Z — YYYY-MM-DD` in the pull request that releases the version, and merging that pull request tags it. Version policy: [README](README.md#versions).
 
 ---
 
 ## Unreleased
 
 ### Changed
+
+- **Release workflow**: merging the pull request that turns "Unreleased" into `## vX.Y.Z — date` tags the version and creates its release; no tag pushed by hand.
 
 - **Name**: the repository is now `ocots/design-tokens` (it was `ocots/ocots-style`; the old URL redirects). The README uses the new URL and the folder `design-tokens/` in its examples. The command `ocots-style`, the package `ocots_style` and the names `--ocots-*` and `ocots-*` stay (ocots/agent-rules#2).
 - **Folder name**: the default `--assets` of `styleguide` and the paths in the messages of `lint` follow the name of this repository's folder in the project instead of assuming `ocots-style/`: a project may rename its submodule folder without passing new options.
