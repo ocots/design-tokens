@@ -11,7 +11,7 @@ from __future__ import annotations
 import html
 from pathlib import Path
 
-from .tokens import MARK, Tokens
+from .tokens import HOME, MARK, Tokens
 
 
 def swatch(var: str) -> str:
@@ -79,10 +79,15 @@ document.querySelectorAll(".ocots-control-host").forEach((host) =>
 """
 
 
-def page(tok: Tokens, assets: str = "./ocots-style/assets", note: str = "") -> str:
+# the assets seen from a page at the root of the project, which holds this repository as a
+# folder of its own name (design-tokens/, or ocots-style/ before the rename)
+ASSETS = f"./{HOME.name}/assets"
+
+
+def page(tok: Tokens, assets: str = ASSETS, note: str = "") -> str:
     """The page; assets is the URL of this repository's assets/ seen from the page."""
     out = ["---", 'title: "Style"', "---", "", f"<!-- {MARK}: do not edit. -->", "",
-           "The design tokens (ocots-style) and the components of the pages, in the light and "
+           "The design tokens (design-tokens) and the components of the pages, in the light and "
            "the dark theme, the boxes in the form " f"`{tok.style['box-form']}` of the project. "
            "Changing a colour is one line of the tokens." + (" " + note if note else ""),
            ""]
@@ -102,7 +107,7 @@ def page(tok: Tokens, assets: str = "./ocots-style/assets", note: str = "") -> s
     return "\n".join(out) + "\n"
 
 
-def write(tok: Tokens, path: Path, assets: str = "./ocots-style/assets", note: str = "") -> bool:
+def write(tok: Tokens, path: Path, assets: str = ASSETS, note: str = "") -> bool:
     """Write the page if it changed; True when written."""
     text, path = page(tok, assets, note), Path(path)
     if path.exists() and path.read_text() == text:

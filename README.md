@@ -1,6 +1,6 @@
-# ocots-style
+# design-tokens
 
-The design tokens and the styles shared by the ocots documents: the PDF (with [`ocots-latex-template`](https://github.com/ocots/ocots-latex-template)), the Quarto sites and slides (articles, courses), the VitePress sites (documentations of code, the home page), and their figures, static and interactive. Two engines, one style: Quarto for what has theorems, references and a PDF from the same source; VitePress for the documentations of Julia code (DocumenterVitepress, as on [control-toolbox.org](https://control-toolbox.org/OptimalControl.jl/stable/)). The pages follow VitePress; the mathematical boxes follow the `ocots` theme of the LaTeX template. Every colour, font and size is written once, in [`tokens.toml`](tokens.toml).
+The design tokens and the styles shared by the ocots documents: the PDF (with [`latex-template`](https://github.com/ocots/latex-template)), the Quarto sites and slides (articles, courses), the VitePress sites (documentations of code, the home page), and their figures, static and interactive. Two engines, one style: Quarto for what has theorems, references and a PDF from the same source; VitePress for the documentations of Julia code (DocumenterVitepress, as on [control-toolbox.org](https://control-toolbox.org/OptimalControl.jl/stable/)). The pages follow VitePress; the mathematical boxes follow the `ocots` theme of the LaTeX template. Every colour, font and size is written once, in [`tokens.toml`](tokens.toml).
 
 Python 3.11 or later, standard library only.
 
@@ -33,6 +33,8 @@ The site, the slides and the PDF (theme `tokens`) follow the same choice; on the
 
 ## The command
 
+The repository was named `ocots-style` until v0.4.2; the command, the Python package `ocots_style` and the names `--ocots-*` and `ocots-*` keep the prefix `ocots`, which names the style, not the repository.
+
 ```bash
 bin/ocots-style build [--tokens FILE]...
 bin/ocots-style lint [--tokens FILE]... [--root DIR] [--web GLOB]... [--tex GLOB]...
@@ -41,34 +43,34 @@ bin/ocots-style styleguide OUT [--tokens FILE]... [--assets URL] [--note TEXT]
 
 - `build` checks the tokens (every fault at once: a theme missing a name, a role outside the palette, a component naming a colour instead of a role, an unused entry, a malformed colour) and writes, when they change, `quarto/_tokens.scss` (mixins `ocots-palette-light`, `ocots-palette-dark`, `ocots-tokens`; Sass maps `$ocots-light`, `$ocots-dark`) and `latex/ocots-tokens.tex` (`\definecolor` and `\colorlet`, light theme, tints mixed over the background; `\ocotstokenboxform`) and `vitepress/ocots-tokens.css` (the variables of VitePress from the roles, and every token as `--ocots-*`, light and dark). They are generated in this repository and ignored by git.
 - `lint` checks that no colour is written outside the tokens: no `#hex`, `rgb(` or `hsl(` in the web files, no xcolor name in the LaTeX files, and every `--ocots-*` or `ocots-*` colour used is a token. It always checks this repository's files, and the project's files named by the globs (relative to `--root`).
-- `styleguide` writes a Quarto page showing every component in both themes side by side, and every token with its colour in both themes. `--assets` is the URL of `assets/` seen from the page.
+- `styleguide` writes a Quarto page showing every component in both themes side by side, and every token with its colour in both themes. `--assets` is the URL of `assets/` seen from the page; by default `./<folder>/assets`, where `<folder>` is the name of this repository's folder in the project (`design-tokens/`, or `ocots-style/` in a project that has not renamed it).
 
 ## In a Quarto project
 
 As a submodule pinned on a tag, inside the Quarto project so that Quarto serves its assets:
 
 ```bash
-git submodule add https://github.com/ocots/ocots-style render/ocots-style
-git -C render/ocots-style checkout vX.Y.Z
+git submodule add https://github.com/ocots/design-tokens render/design-tokens
+git -C render/design-tokens checkout vX.Y.Z
 ```
 
-The build runs `render/ocots-style/bin/ocots-style build` (and `lint` on the project's files) before rendering. Then, in `_quarto.yml`:
+The build runs `render/design-tokens/bin/ocots-style build` (and `lint` on the project's files) before rendering. Then, in `_quarto.yml`:
 
 ```yaml
 project:
-  resources: [/ocots-style/assets/*.js]
+  resources: [/design-tokens/assets/*.js]
 format:
   html:
     theme:
-      light: [cosmo, ocots-style/quarto/ocots-light.scss, ocots-style/quarto/ocots.scss, ocots-style/quarto/ocots-site.scss]
-      dark: [cosmo, ocots-style/quarto/ocots-dark.scss, ocots-style/quarto/ocots.scss, ocots-style/quarto/ocots-site.scss]
-    include-in-header: ocots-style/assets/color-scheme.html
-    include-after-body: [ocots-style/assets/fold.html, ocots-style/assets/color-switch.html, ocots-style/assets/ref-preview.html, ocots-style/assets/chrome.html]
+      light: [cosmo, design-tokens/quarto/ocots-light.scss, design-tokens/quarto/ocots.scss, design-tokens/quarto/ocots-site.scss]
+      dark: [cosmo, design-tokens/quarto/ocots-dark.scss, design-tokens/quarto/ocots.scss, design-tokens/quarto/ocots-site.scss]
+    include-in-header: design-tokens/assets/color-scheme.html
+    include-after-body: [design-tokens/assets/fold.html, design-tokens/assets/color-switch.html, design-tokens/assets/ref-preview.html, design-tokens/assets/chrome.html]
   revealjs:
     width: 1280
     height: 720
-    theme: [default, ocots-style/quarto/ocots-slides.scss, ocots-style/quarto/ocots.scss]
-    include-in-header: ocots-style/assets/slides-scheme.html
+    theme: [default, design-tokens/quarto/ocots-slides.scss, design-tokens/quarto/ocots.scss]
+    include-in-header: design-tokens/assets/slides-scheme.html
 ```
 
 With a `website.navbar` (`search: true`, a GitHub tool) and a docked sidebar, `assets/chrome.html` gives the site the bar of the documentations of control-toolbox.org: the title on the left; the search, the versions, the settings, GitHub and light/dark on the right; a button that folds the menu on the left. The settings of the page (width of the text: normal, wide, full; form of the boxes; menu folded) are kept by the browser and applied before the first paint (`color-scheme.html`). The page has three columns: the menu (`sidebar-width`) and the outline (`toc-width`) at the edges, the text centred between them. The versions: published in folders of gh-pages (`v0.1.0/`, `stable/`, `dev/`), with `versions.js` at the root, as Documenter writes it (`var DOC_VERSIONS = [...]`); without it, no menu.
@@ -83,12 +85,12 @@ The styles apply to the HTML of the ocots components, which the project's filter
 
 ```ts
 // docs/.vitepress/theme/index.ts
-export { default } from '../../../ocots-style/vitepress/theme'
+export { default } from '../../../design-tokens/vitepress/theme'
 ```
 
 ```ts
 // docs/.vitepress/config.mts
-import { nav } from '../../ocots-style/vitepress/nav'
+import { nav } from '../../design-tokens/vitepress/nav'
 // locales: { root: { themeConfig: { nav: nav('en', 'courses') } }, fr: { themeConfig: { nav: nav('fr', 'courses') } } }
 ```
 
@@ -103,7 +105,7 @@ A site that needs more imports the default theme itself and the generated `ocots
 `assets/ocots-interactive.js`, an ES module for Observable JS:
 
 ```js
-import { range, format, colours, scheme } from "./ocots-style/assets/ocots-interactive.js"
+import { range, format, colours, scheme } from "./design-tokens/assets/ocots-interactive.js"
 viewof u = range([0, 1], { step: 0.05, value: 0, label: tex`u`, play: true })
 ```
 
@@ -114,7 +116,7 @@ viewof u = range([0, 1], { step: 0.05, value: 0, label: tex`u`, play: true })
 
 ## In LaTeX
 
-`latex/ocots-theme-tokens.sty` is a theme of `ocots-latex-template`, selected with `\usepackage[theme=tokens]{ocots}`: the boxes of the site (key colours, form `box-form`), statements and definitions never split across pages, proofs with a thin rule. Put `latex/` on `TEXINPUTS`; figures may `\input{ocots-tokens.tex}` and draw with the roles (`ocots-c-series-1`…).
+`latex/ocots-theme-tokens.sty` is a theme of `latex-template`, selected with `\usepackage[theme=tokens]{ocots}`: the boxes of the site (key colours, form `box-form`), statements and definitions never split across pages, proofs with a thin rule. Put `latex/` on `TEXINPUTS`; figures may `\input{ocots-tokens.tex}` and draw with the roles (`ocots-c-series-1`…).
 
 ## Tests
 

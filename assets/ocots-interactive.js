@@ -4,7 +4,7 @@
 // minus sign. Colours are the tokens of the theme, read again when the reader switches
 // between light and dark.
 //
-//   import { range, format, colours, scheme } from "./ocots-style/assets/ocots-interactive.js"
+//   import { range, format, colours, scheme } from "./design-tokens/assets/ocots-interactive.js"
 //   viewof u = range([0, 1], { step: 0.05, value: 0.5, label: tex`u`, play: true })
 //   theme = scheme()                        // "light" or "dark", and at each change
 //   c = (theme, colours("series-1", "series-ink"))

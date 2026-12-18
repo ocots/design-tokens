@@ -38,7 +38,7 @@ def files(root: Path, patterns: list[str]) -> list[Path]:
 
 
 def _name(path: Path, root: Path) -> str:
-    for base, prefix in ((Path(root), ""), (HOME, "ocots-style/")):
+    for base, prefix in ((Path(root), ""), (HOME, HOME.name + "/")):
         try:
             return prefix + path.relative_to(base.resolve()).as_posix()
         except ValueError:
