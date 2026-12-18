@@ -1,5 +1,5 @@
 // The controls and colours of the interactive figures (Observable JS), in the style of the
-// course sites (ocourses/ocots-site): a slider coupled with a text field and step buttons,
+// course sites (ocourses/site-kit): a slider coupled with a text field and step buttons,
 // play/pause, reset; numbers written with a fixed number of significant digits and a true
 // minus sign. Colours are the tokens of the theme, read again when the reader switches
 // between light and dark.

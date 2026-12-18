@@ -8,6 +8,8 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ### Changed
 
+- **Comment**: the course sites kit is now `ocourses/site-kit` (it was `ocourses/ocots-site`).
+
 - **Release workflow**: merging the pull request that turns "Unreleased" into `## vX.Y.Z — date` tags the version and creates its release; no tag pushed by hand.
 
 - **Name**: the repository is now `ocots/design-tokens` (it was `ocots/ocots-style`; the old URL redirects). The README uses the new URL and the folder `design-tokens/` in its examples. The command `ocots-style`, the package `ocots_style` and the names `--ocots-*` and `ocots-*` stay (ocots/agent-rules#2).
