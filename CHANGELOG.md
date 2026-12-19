@@ -8,13 +8,18 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ### Changed
 
+- **Headings**: the number of a heading has the ink of its title (`heading-number` is `text-1`, it was `brand`), as in the PDF; on the site and the slides. A section heading has one rule, above it (Quarto added one below).
+- **Links**: no underline on hover, only the colour changes; the focus ring shows from the keyboard only (`:focus-visible`), in the colour of the links.
+- **Proofs and drawers**: one marker, a small chevron after the title, for the proofs, the solutions and the code drawers (it was the browser's triangle). A closed proof is its title in italics, without a rule; an open proof or solution has the thin rule of the template (1px, it was 2px), and a proof ends with ∎.
+- **Displayed formulas**: a formula wider than the column scrolls horizontally instead of being cut (on a phone).
+- **The bar at the top** (`assets/chrome.html`): its texts follow the language of the page, French or English (they were in English only). The button that folds the menu has the icon of a panel. The search field (Quarto's `textbox` search) is a soft field after the title, with a placeholder; the formulas of the results are typeset, and the hovered result is tinted instead of filled. On the right: the languages of the page in a menu (the paragraph `p.ocots-lang` written by the filter moves there), one button that expands or collapses every foldable block and says which it will do (the toolbar written in the page is no longer shown), the palette, then the light/dark switch and GitHub last, with thin separators.
+- **The window Appearance**, behind the palette, replaces the panel of settings: the size of the text (new, key `ocots-size`), the width of the text and the form of the boxes, with a note "Kept on this device" and a Reset button. The choice "Menu on the left" leaves it: the button of the bar does it.
+- **Previous and next**: two cards at the bottom of the page, labelled in the language of the page.
+- **Slides, the number**: a ring whose arc is the progress, with the number inside, as in the beamer template (it was a ring around "9 / 18", which overflowed). New tokens `slide-number-track` and `slide-controls`.
+- **Slides, the title page**: as the title page of the beamer template, on the left, with a short rule in the accent colour; the author and the date in grey.
+- **Slides, the controls**: the arrows and the menu button in grey.
 - **The link to the slide**, on the site: a small screen in grey on the right of the title of a brick or of a figure, shown when the pointer is over it (always on a touch screen, and from the keyboard), instead of the word "transparent" on every brick. Its text stays for screen readers.
 - **The preview of a cross-reference**: no badge nor link to the slide; a figure shows its static image only; never taller than 60% of the screen, and placed again once its content is loaded (the preview of a figure went off the top of the screen). "Not found" in the language of the page.
-
-### Added
-
-- **Figures in the lightbox**: a SVG opened in Quarto's lightbox (class `lightbox`) takes the room of the screen instead of its compiled size.
-- **Tests of the preview** (`tests/test_previews.py`).
 
 - **Release workflow**: it calls the shared action `ocots/agent-rules/actions/release@v0.2.0` instead of its own copy of the mechanism. The procedure does not change.
 
@@ -26,6 +31,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 - **Folder name**: the default `--assets` of `styleguide` and the paths in the messages of `lint` follow the name of this repository's folder in the project instead of assuming `ocots-style/`: a project may rename its submodule folder without passing new options.
 
 ### Added
+
+- **Figures in the lightbox**: a SVG opened in Quarto's lightbox (class `lightbox`) takes the room of the screen instead of its compiled size.
+- **Tests of the preview** (`tests/test_previews.py`).
+
+- **Slides, 16:9 or 4:3**: a button at the bottom left (and the key R) switches the format; same slides, same height, so the same size of text. The project's format by default; the reader's choice is kept on the device (key `ocots-slides-ratio`).
+- **Tests of the script of the slides** (`tests/test_slides_assets.py`): the ring reads the progress the script sets, the button is styled, both formats keep the height.
+
+- **Tests of the scripts** (`tests/test_assets.py`): the texts of the bar exist in both languages, and the settings of the window are applied before the first paint.
 
 - **Tests of the command line** (`tests/test_cli.py`): `build`, `lint` and `styleguide` through `main()` and the launcher, and the writing of the outputs (only what changed). `build` writes to a temporary directory in the tests.
 
