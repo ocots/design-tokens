@@ -8,6 +8,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ### Changed
 
+- **The link to the slide**, on the site: a small screen in grey on the right of the title of a brick or of a figure, shown when the pointer is over it (always on a touch screen, and from the keyboard), instead of the word "transparent" on every brick. Its text stays for screen readers.
+- **The preview of a cross-reference**: no badge nor link to the slide; a figure shows its static image only; never taller than 60% of the screen, and placed again once its content is loaded (the preview of a figure went off the top of the screen). "Not found" in the language of the page.
+
+### Added
+
+- **Figures in the lightbox**: a SVG opened in Quarto's lightbox (class `lightbox`) takes the room of the screen instead of its compiled size.
+- **Tests of the preview** (`tests/test_previews.py`).
+
 - **Release workflow**: it calls the shared action `ocots/agent-rules/actions/release@v0.2.0` instead of its own copy of the mechanism. The procedure does not change.
 
 - **Comment**: the course sites kit is now `ocourses/site-kit` (it was `ocourses/ocots-site`).
