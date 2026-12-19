@@ -23,7 +23,9 @@ main h3 { font-size: 1.2rem; }
 .sidebar-navigation .sidebar-item .sidebar-link.active { font-weight: 600; }
 #TOC, nav[role="doc-toc"] { font-size: .85rem; }
 
-// the toolbar of a page: expand or collapse every foldable block
+// the toolbar of a page: expand or collapse every foldable block. The bar at the top has
+// one button for both (assets/chrome.html): the toolbar written in the page is not shown.
+.ocots-toolbar { display: none !important; }
 .ocots-toolbar { display: flex; gap: .5rem; justify-content: flex-end; margin-bottom: .5rem;
   button { font-size: .8rem; font-weight: 500; border: 1px solid var(--ocots-button-border);
     background: var(--ocots-button-bg); color: var(--ocots-button-text);
@@ -70,13 +72,28 @@ table.ocots-tokens td.ocots-sample-light, table.ocots-tokens td.ocots-sample-dar
   border-bottom: 1px solid var(--ocots-navbar-border); min-height: var(--ocots-navbar-height);
   padding-top: 0; padding-bottom: 0; }
 #quarto-header .navbar-title { color: var(--ocots-navbar-text); font-weight: 600; font-size: 1rem; }
-// in a row: [fold] title ............ search, versions, settings, GitHub, light/dark
+// in a row: [fold] title [search] ........ versions, languages, expand, palette | light/dark | GitHub
 #quarto-header .navbar-container { flex-wrap: nowrap; }
 #quarto-header .ocots-sidebar-button { order: 0; }
-#quarto-header .navbar-brand-container { order: 1; margin-left: 0 !important; margin-right: auto !important; }
-#quarto-header #quarto-search { order: 2; margin-left: auto; }
-#quarto-header .quarto-navbar-tools { order: 3; display: flex; align-items: center; gap: .35rem;
+#quarto-header .navbar-brand-container { order: 1; margin-left: 0 !important; margin-right: 1rem !important; }
+#quarto-header #quarto-search { order: 2; margin-right: auto; }
+#quarto-header .quarto-navbar-tools { order: 3; display: flex; align-items: center; gap: .25rem;
   margin-left: .5rem; }
+.ocots-nav-sep { width: 1px; height: 24px; margin: 0 .35rem; background: var(--ocots-navbar-border); }
+// the search field: a soft field with its placeholder (textbox mode of Quarto)
+@media (min-width: 992px) {
+  #quarto-header #quarto-search .aa-Form { width: 280px; height: 36px; border: 1px solid transparent;
+    border-radius: var(--ocots-radius-control); background: var(--ocots-button-bg); box-shadow: none; }
+  #quarto-header #quarto-search .aa-Form:focus-within { border-color: var(--ocots-link); }
+  #quarto-header #quarto-search .aa-Input { font-size: .9rem; color: var(--ocots-navbar-text); }
+  #quarto-header #quarto-search .aa-Input::placeholder { color: var(--ocots-text-muted); }
+}
+// the results: a list under the field, the hovered one tinted, not filled
+.aa-Panel { border: 1px solid var(--ocots-panel-border); border-radius: var(--ocots-radius-block);
+  box-shadow: var(--ocots-shadow); }
+.aa-Panel .aa-Item[aria-selected="true"], .aa-Panel .aa-Item[aria-selected="true"] * {
+  background-color: var(--ocots-selection-bg) !important; color: var(--ocots-page-text) !important; }
+.aa-Panel mark { background: none; color: var(--ocots-link); font-weight: 600; padding: 0; }
 #quarto-header .quarto-navigation-tool { color: var(--ocots-text-soft); }
 #quarto-header .quarto-navigation-tool:hover { color: var(--ocots-navbar-text); }
 .ocots-nav-button { display: inline-flex; align-items: center; gap: .3rem; height: 36px;
@@ -96,7 +113,18 @@ table.ocots-tokens td.ocots-sample-light, table.ocots-tokens td.ocots-sample-dar
   a:hover { color: var(--ocots-link); text-decoration: none; background: var(--ocots-button-bg); }
   a.active { color: var(--ocots-link); font-weight: 600; } }
 .ocots-nav-panel[hidden] { display: none; }
-.ocots-setting + .ocots-setting { margin-top: .6rem; }
+.ocots-setting + .ocots-setting { margin-top: .75rem; }
+// the window Appearance: a title and a close button, the settings, then a note and Reset
+.ocots-appearance .ocots-nav-panel { width: 300px; padding: .8rem .9rem; }
+.ocots-window-head { display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: .6rem; font-weight: 600; font-size: .95rem; color: var(--ocots-navbar-text);
+  .ocots-nav-button { height: 28px; min-width: 28px; } }
+.ocots-window-foot { display: flex; align-items: center; justify-content: space-between;
+  margin-top: .9rem; padding-top: .6rem; border-top: 1px solid var(--ocots-panel-border);
+  color: var(--ocots-text-muted); font-size: .78rem;
+  button { border: 0; background: none; color: var(--ocots-link); font-size: .78rem; padding: 0; } }
+.ocots-segmented button.ocots-size-small { font-size: .7rem; }
+.ocots-segmented button.ocots-size-large { font-size: 1rem; }
 .ocots-setting-title { color: var(--ocots-text-muted); font-size: .75rem; font-weight: 600;
   text-transform: uppercase; letter-spacing: .04em; margin-bottom: .3rem; }
 .ocots-segmented { display: flex; gap: 2px; padding: 2px; border-radius: var(--ocots-radius-control);
@@ -115,6 +143,9 @@ table.ocots-tokens td.ocots-sample-light, table.ocots-tokens td.ocots-sample-dar
   --layout-right: var(--ocots-toc-width); }
 html[data-ocots-layout="wide"] { --layout-text: var(--ocots-content-width-wide); }
 html[data-ocots-layout="full"] { --layout-text: 100vw; }
+// the size of the text: the content of the page, formulas and figures with it
+html[data-ocots-size="small"] #quarto-document-content { zoom: .92; }
+html[data-ocots-size="large"] #quarto-document-content { zoom: 1.1; }
 html[data-ocots-sidebar="hidden"] { --layout-left: 0px; }
 @media (min-width: 992px) {
   html body.docked .page-columns, html body.docked.fullcontent .page-columns,
@@ -133,3 +164,21 @@ html[data-ocots-sidebar="hidden"] { --layout-left: 0px; }
   #quarto-margin-sidebar { padding-right: 1rem; }
 }
 @media (max-width: 991.98px) { .ocots-sidebar-button { display: none; } }
+
+// ------------------------------------------------------------------ previous and next
+// two cards at the bottom of the page, as on control-toolbox.org; their label in the
+// language of the page
+nav.page-navigation { gap: 1rem; margin-top: 3rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--ocots-heading-rule); }
+nav.page-navigation .nav-page { flex: 1 1 0; max-width: 50%; }
+nav.page-navigation .nav-page a { display: flex; flex-direction: column; gap: .1rem; height: 100%;
+  padding: .7rem 1rem; border: 1px solid var(--ocots-button-border); border-radius: var(--ocots-radius-block);
+  color: var(--ocots-link); font-weight: 600; transition: border-color .2s; }
+nav.page-navigation .nav-page a:hover { border-color: var(--ocots-link); }
+nav.page-navigation .nav-page a::before { color: var(--ocots-text-muted); font-size: .78rem; font-weight: 500; }
+nav.page-navigation .nav-page-previous a::before { content: "Previous page"; }
+nav.page-navigation .nav-page-next a { align-items: flex-end; text-align: right; }
+nav.page-navigation .nav-page-next a::before { content: "Next page"; }
+html:lang(fr) nav.page-navigation .nav-page-previous a::before { content: "Précédent"; }
+html:lang(fr) nav.page-navigation .nav-page-next a::before { content: "Suivant"; }
+nav.page-navigation .nav-page i { display: none; }

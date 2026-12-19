@@ -1,19 +1,62 @@
 <script>
 // The bar at the top of the site, as on the documentations of control-toolbox.org
-// (DocumenterVitepress): Quarto writes the title, the search, the tools (GitHub) and the
-// light/dark switch; this script adds
+// (DocumenterVitepress). Quarto writes the title, the search field, the tools (GitHub) and
+// the light/dark switch; this script arranges them and adds
 //   - on the left, a button that folds the menu on the left (key "ocots-sidebar");
-//   - before the switch, the settings of the page: the width of the text (normal, wide,
-//     full; key "ocots-layout") and the form of the boxes (key "ocots-boxes");
-//   - before the settings, the versions of the site, when it is published in versions.
+//   - on the right, in this order: the versions of the site, when it is published in
+//     versions; the languages of the page; one button that expands or collapses every
+//     foldable block; the palette, which opens the window "Appearance" (size and width of
+//     the text, form of the boxes); then the light/dark switch, and GitHub last.
+// Its texts follow the language of the page (<html lang>): OCOTS_STRINGS, French or English.
+//
 // The settings are on <html> (data-ocots-*), set before the first paint by
 // color-scheme.html; the CSS (ocots-site.scss) reads them.
+//
+// The languages: the filter of a multilingual site writes, in the page, a paragraph
+// p.ocots-lang with a link to the same page in each other language; this script moves it
+// into a menu of the bar.
 //
 // Versions: the site of a version is in its folder of gh-pages (v0.1.0/, stable/, dev/...),
 // and the root holds versions.js, as Documenter writes it: `var DOC_VERSIONS = [...]`, the
 // names of the folders, newest first. Without it (a local build), there is no menu.
+var OCOTS_STRINGS = {
+  fr: {
+    sidebar: "Replier ou déplier le menu", search: "Rechercher",
+    language: "Langue de la page", expand: "Tout déplier", collapse: "Tout replier",
+    appearance: "Apparence", close: "Fermer", kept: "Gardé sur cet appareil",
+    reset: "Réinitialiser", versions: "Versions de ce document",
+    size: "Taille du texte", sizeSmall: "Petite", sizeNormal: "Normale", sizeLarge: "Grande",
+    width: "Largeur du texte", widthNormal: "Normale", widthWide: "Large", widthFull: "Pleine",
+    widthNormalHint: "Une ligne de longueur de lecture",
+    widthWideHint: "Un texte plus large, les menus aux bords",
+    widthFullHint: "Le texte prend toute la place entre les menus",
+    boxes: "Encadrés", boxesDefault: "Auteur", boxesBracket: "Filet", boxesShaded: "Teinte",
+    boxesPlain: "Sans", boxesDefaultHint: "La forme choisie par l'auteur",
+    boxesBracketHint: "Un filet à gauche et dessous", boxesShadedHint: "Un fond teinté",
+    boxesPlainHint: "Ni filet ni teinte", names: { fr: "Français", en: "English" }
+  },
+  en: {
+    sidebar: "Fold or unfold the menu", search: "Search",
+    language: "Language of the page", expand: "Expand all", collapse: "Collapse all",
+    appearance: "Appearance", close: "Close", kept: "Kept on this device",
+    reset: "Reset", versions: "Versions of this document",
+    size: "Size of the text", sizeSmall: "Small", sizeNormal: "Normal", sizeLarge: "Large",
+    width: "Width of the text", widthNormal: "Normal", widthWide: "Wide", widthFull: "Full",
+    widthNormalHint: "A line of reading length",
+    widthWideHint: "A wider text, the menus at the edges",
+    widthFullHint: "The text takes all the room between the menus",
+    boxes: "Boxes", boxesDefault: "Author", boxesBracket: "Bracket", boxesShaded: "Shaded",
+    boxesPlain: "Plain", boxesDefaultHint: "The form chosen by the author",
+    boxesBracketHint: "A rule on the left and below", boxesShadedHint: "A tinted background",
+    boxesPlainHint: "No rule, no tint", names: { fr: "Français", en: "English" }
+  }
+};
 (function () {
   var root = document.documentElement;
+  var lang = (root.lang || "en").slice(0, 2).toLowerCase();
+  var T = OCOTS_STRINGS[lang] || OCOTS_STRINGS.en;
+  var KEYS = [["ocotsSize", "ocots-size"], ["ocotsLayout", "ocots-layout"],
+              ["ocotsBoxes", "ocots-boxes"]];  // the settings of the window Appearance
   var store = function (key, value) {
     try { value ? localStorage.setItem(key, value) : localStorage.removeItem(key); } catch (e) {}
   };
@@ -21,9 +64,10 @@
     if (value) root.dataset[attr] = value; else delete root.dataset[attr];
     store(key, value);
   };
-  var icon = function (path) {
-    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '"/></svg>';
+  var icon = function (body) {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true">' + body + "</svg>";
   };
+  var path = function (d) { return icon('<path d="' + d + '"/>'); };
   var button = function (cls, title, svg) {
     var b = document.createElement("button");
     b.type = "button"; b.className = "ocots-nav-button " + cls;
@@ -36,20 +80,40 @@
   // Quarto marks the bar dark when its background is the brand colour; here it is the page's
   container.closest(".navbar").removeAttribute("data-bs-theme");
 
-  // --- the menu on the left: fold or unfold
+  // --- the menu on the left: fold or unfold (the icon of a panel)
   if (document.getElementById("quarto-sidebar")) {
-    var fold = button("ocots-sidebar-button", "Fold or unfold the menu",
-      icon("M3 5h18M3 12h18M3 19h18"));
+    var fold = button("ocots-sidebar-button", T.sidebar,
+      icon('<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/>'));
     fold.addEventListener("click", function () {
       set("ocotsSidebar", "ocots-sidebar", root.dataset.ocotsSidebar === "hidden" ? null : "hidden");
     });
     container.insertBefore(fold, container.firstChild);
   }
+
+  // --- the search field: its placeholder, and the formulas of the results typeset
+  var input = document.querySelector("#quarto-search input.aa-Input");
+  if (input) input.placeholder = T.search;
+  var typesetting = null;
+  new MutationObserver(function () {
+    var panel = document.querySelector(".aa-Panel");
+    if (!panel || !window.MathJax || !MathJax.typesetPromise || typesetting) return;
+    typesetting = setTimeout(function () {
+      typesetting = null;
+      MathJax.typesetPromise([panel]).catch(function () {});
+    }, 150);
+  }).observe(document.body, { childList: true, subtree: true });
+
   if (!tools) return;
   var toggle = tools.querySelector(".quarto-color-scheme-toggle");
   var place = function (el) { tools.insertBefore(el, toggle || null); };
+  var separator = function () {
+    var s = document.createElement("span");
+    s.className = "ocots-nav-sep"; s.setAttribute("aria-hidden", "true");
+    return s;
+  };
 
   // --- a menu of the bar: a button and its panel, closed by a click elsewhere or Escape
+  var menus = [];
   var menu = function (cls, title, label) {
     var wrap = document.createElement("div");
     wrap.className = "ocots-nav-menu " + cls;
@@ -57,23 +121,71 @@
     var panel = document.createElement("div");
     panel.className = "ocots-nav-panel"; panel.hidden = true;
     b.setAttribute("aria-expanded", "false");
+    var show = function (open) {
+      panel.hidden = !open;
+      b.setAttribute("aria-expanded", String(open));
+    };
     b.addEventListener("click", function (e) {
       e.stopPropagation();
-      panel.hidden = !panel.hidden;
-      b.setAttribute("aria-expanded", String(!panel.hidden));
+      var open = panel.hidden;
+      menus.forEach(function (m) { m.show(false); });
+      show(open);
     });
-    document.addEventListener("click", function (e) {
-      if (!wrap.contains(e.target)) { panel.hidden = true; b.setAttribute("aria-expanded", "false"); }
-    });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") panel.hidden = true; });
+    document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) show(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") show(false); });
     wrap.append(b, panel);
-    return { wrap: wrap, panel: panel, button: b };
+    var m = { wrap: wrap, panel: panel, button: b, show: show };
+    menus.push(m);
+    return m;
   };
+  var chevron = path("M7 10l5 5 5-5");
 
-  // --- the settings: groups of choices, the current one marked
-  var settings = menu("ocots-settings", "Settings of the page",
-    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/>' +
-    '<circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>');
+  // --- the languages of the page
+  var langs = document.querySelector("p.ocots-lang");
+  if (langs) {
+    var l = menu("ocots-languages", T.language,
+      path("M4 5h8M8 3v2M6 5c0 4 2.5 7 6 8.5M10 5c0 3-2.5 6.5-6 8M13 21l4-9 4 9M14.5 18h5") +
+      '<span class="ocots-nav-label">' + lang.toUpperCase() + "</span>" + chevron);
+    var current = document.createElement("a");
+    current.className = "active"; current.href = "#";
+    current.textContent = T.names[lang] || lang;
+    current.addEventListener("click", function (e) { e.preventDefault(); l.show(false); });
+    l.panel.appendChild(current);
+    langs.querySelectorAll("a").forEach(function (a) { l.panel.appendChild(a); });
+    langs.remove();
+    place(l.wrap);
+  }
+
+  // --- expand or collapse every foldable block: one button, which says what it will do
+  var foldables = document.querySelectorAll("details.ocots-fold");
+  if (foldables.length) {
+    var all = button("ocots-fold-all", "", "");
+    var update = function () {
+      var closed = Array.prototype.some.call(foldables, function (d) { return !d.open; });
+      all.dataset.ocotsFold = closed ? "open" : "close";
+      all.title = closed ? T.expand : T.collapse;
+      all.setAttribute("aria-label", all.title);
+      all.innerHTML = closed ? path("M7 9l5-5 5 5M7 15l5 5 5-5") : path("M7 4l5 5 5-5M7 20l5-5 5 5");
+    };
+    foldables.forEach(function (d) { d.addEventListener("toggle", update); });
+    update();
+    place(all);  // fold.html opens or closes them (data-ocots-fold)
+  }
+
+  // --- the window Appearance, behind the palette
+  var appearance = menu("ocots-appearance", T.appearance, icon(
+    '<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.9 1.8-1.8 0-1.3-1-1.6-1-2.7 0-1 .8-1.6 ' +
+    '1.8-1.6h2.1a3.8 3.8 0 0 0 3.8-3.8C20.5 6.8 16.7 3.5 12 3.5z"/>' +
+    '<circle cx="7.5" cy="11" r="1.1"/><circle cx="10" cy="7.3" r="1.1"/>' +
+    '<circle cx="14.5" cy="7.3" r="1.1"/>'));
+  var head = document.createElement("div");
+  head.className = "ocots-window-head";
+  head.innerHTML = "<span>" + T.appearance + "</span>";
+  var close = button("ocots-window-close", T.close, path("M6 6l12 12M18 6L6 18"));
+  close.addEventListener("click", function () { appearance.show(false); });
+  head.appendChild(close);
+  appearance.panel.appendChild(head);
+  var marks = [];
   var group = function (title, attr, key, choices) {
     var g = document.createElement("div");
     g.className = "ocots-setting";
@@ -82,12 +194,10 @@
     row.className = "ocots-segmented";
     choices.forEach(function (c) {
       var b = document.createElement("button");
-      b.type = "button"; b.textContent = c[1]; b.title = c[2];
+      b.type = "button"; b.textContent = c[1]; b.title = c[2] || c[1];
       b.dataset.value = c[0];
-      b.addEventListener("click", function () {
-        set(attr, key, c[0]);
-        mark();
-      });
+      if (c[3]) b.className = c[3];
+      b.addEventListener("click", function () { set(attr, key, c[0]); mark(); });
       row.appendChild(b);
     });
     var mark = function () {
@@ -96,23 +206,40 @@
         b.classList.toggle("active", b.dataset.value === current);
       });
     };
+    marks.push(mark);
     mark();
     g.appendChild(row);
-    settings.panel.appendChild(g);
+    appearance.panel.appendChild(g);
   };
-  group("Width of the text", "ocotsLayout", "ocots-layout", [
-    ["", "Normal", "A line of reading length"],
-    ["wide", "Wide", "A wider text, the menus at the edges"],
-    ["full", "Full", "The text takes all the room between the menus"]]);
-  group("Boxes", "ocotsBoxes", "ocots-boxes", [
-    ["", "Default", "The form chosen by the author"],
-    ["bracket", "Bracket", "A rule on the left and below"],
-    ["shaded", "Shaded", "A tinted background"],
-    ["plain", "Plain", "No rule, no tint"]]);
-  group("Menu on the left", "ocotsSidebar", "ocots-sidebar", [
-    ["", "Shown", "The menu on the left is shown"],
-    ["hidden", "Folded", "The menu on the left is folded"]]);
-  place(settings.wrap);
+  group(T.size, "ocotsSize", "ocots-size", [
+    ["small", "A", T.sizeSmall, "ocots-size-small"], ["", "A", T.sizeNormal],
+    ["large", "A", T.sizeLarge, "ocots-size-large"]]);
+  group(T.width, "ocotsLayout", "ocots-layout", [
+    ["", T.widthNormal, T.widthNormalHint], ["wide", T.widthWide, T.widthWideHint],
+    ["full", T.widthFull, T.widthFullHint]]);
+  group(T.boxes, "ocotsBoxes", "ocots-boxes", [
+    ["", T.boxesDefault, T.boxesDefaultHint], ["bracket", T.boxesBracket, T.boxesBracketHint],
+    ["shaded", T.boxesShaded, T.boxesShadedHint], ["plain", T.boxesPlain, T.boxesPlainHint]]);
+  var foot = document.createElement("div");
+  foot.className = "ocots-window-foot";
+  foot.innerHTML = "<span>" + T.kept + "</span>";
+  var reset = document.createElement("button");
+  reset.type = "button"; reset.textContent = T.reset;
+  reset.addEventListener("click", function () {
+    KEYS.forEach(function (k) { set(k[0], k[1], null); });
+    marks.forEach(function (m) { m(); });
+  });
+  foot.appendChild(reset);
+  appearance.panel.appendChild(foot);
+  place(appearance.wrap);
+
+  // --- separators around the switch, and GitHub (Quarto's tools) last
+  if (toggle) {
+    tools.insertBefore(separator(), toggle);
+    var links = tools.querySelectorAll("a.quarto-navigation-tool");
+    if (links.length) tools.appendChild(separator());
+    links.forEach(function (a) { tools.appendChild(a); });
+  }
 
   // --- the versions, from ../versions.js (gh-pages), when the page is in a version folder
   if (!/^https?:$/.test(location.protocol)) return;
@@ -123,15 +250,15 @@
     var versions = window.DOC_VERSIONS || [];
     var current = parts.filter(function (p) { return versions.indexOf(p) >= 0; }).pop();
     if (!current) return;
-    var v = menu("ocots-versions", "Versions of this document",
-      '<span class="ocots-nav-label">' + current + "</span>" + icon("M7 10l5 5 5-5"));
+    var v = menu("ocots-versions", T.versions,
+      '<span class="ocots-nav-label">' + current + "</span>" + chevron);
     versions.forEach(function (name) {
       var a = document.createElement("a");
       a.href = "../" + name + "/"; a.textContent = name;
       if (name === current) a.className = "active";
       v.panel.appendChild(a);
     });
-    tools.insertBefore(v.wrap, settings.wrap);
+    tools.insertBefore(v.wrap, tools.firstChild);
   };
   document.head.appendChild(script);
 })();
