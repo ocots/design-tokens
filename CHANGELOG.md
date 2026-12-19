@@ -12,6 +12,9 @@ One section per version, the most recent first. The section "Unreleased" collect
 - **Links**: no underline on hover, only the colour changes; the focus ring shows from the keyboard only (`:focus-visible`), in the colour of the links.
 - **Proofs and drawers**: one marker, a small chevron after the title, for the proofs, the solutions and the code drawers (it was the browser's triangle). A closed proof is its title in italics, without a rule; an open proof or solution has the thin rule of the template (1px, it was 2px), and a proof ends with ∎.
 - **Displayed formulas**: a formula wider than the column scrolls horizontally instead of being cut (on a phone).
+- **The bar at the top** (`assets/chrome.html`): its texts follow the language of the page, French or English (they were in English only). The button that folds the menu has the icon of a panel. The search field (Quarto's `textbox` search) is a soft field after the title, with a placeholder; the formulas of the results are typeset, and the hovered result is tinted instead of filled. On the right: the languages of the page in a menu (the paragraph `p.ocots-lang` written by the filter moves there), one button that expands or collapses every foldable block and says which it will do (the toolbar written in the page is no longer shown), the palette, then the light/dark switch and GitHub last, with thin separators.
+- **The window Appearance**, behind the palette, replaces the panel of settings: the size of the text (new, key `ocots-size`), the width of the text and the form of the boxes, with a note "Kept on this device" and a Reset button. The choice "Menu on the left" leaves it: the button of the bar does it.
+- **Previous and next**: two cards at the bottom of the page, labelled in the language of the page.
 
 - **Release workflow**: it calls the shared action `ocots/agent-rules/actions/release@v0.2.0` instead of its own copy of the mechanism. The procedure does not change.
 
@@ -23,6 +26,8 @@ One section per version, the most recent first. The section "Unreleased" collect
 - **Folder name**: the default `--assets` of `styleguide` and the paths in the messages of `lint` follow the name of this repository's folder in the project instead of assuming `ocots-style/`: a project may rename its submodule folder without passing new options.
 
 ### Added
+
+- **Tests of the scripts** (`tests/test_assets.py`): the texts of the bar exist in both languages, and the settings of the window are applied before the first paint.
 
 - **Tests of the command line** (`tests/test_cli.py`): `build`, `lint` and `styleguide` through `main()` and the launcher, and the writing of the outputs (only what changed). `build` writes to a temporary directory in the tests.
 

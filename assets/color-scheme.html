@@ -30,14 +30,15 @@
 </script>
 <script>
 // The reader's settings of the page (assets/chrome.html), applied before the first paint:
-// on <html>, data-ocots-layout (normal, wide, full: the width of the text),
+// on <html>, data-ocots-size (small, large: the size of the text),
+// data-ocots-layout (normal, wide, full: the width of the text),
 // data-ocots-sidebar ("hidden": the menu on the left folded) and data-ocots-boxes (the form
-// of the boxes, when the reader chose another than the project's). Keys "ocots-layout",
-// "ocots-sidebar", "ocots-boxes".
+// of the boxes, when the reader chose another than the project's). Keys "ocots-size",
+// "ocots-layout", "ocots-sidebar", "ocots-boxes".
 (function () {
   try {
     var root = document.documentElement;
-    [["ocots-layout", "ocotsLayout"], ["ocots-sidebar", "ocotsSidebar"],
+    [["ocots-size", "ocotsSize"], ["ocots-layout", "ocotsLayout"], ["ocots-sidebar", "ocotsSidebar"],
      ["ocots-boxes", "ocotsBoxes"]].forEach(function (k) {
       var v = localStorage.getItem(k[0]);
       if (v) root.dataset[k[1]] = v;
