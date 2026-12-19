@@ -8,6 +8,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ### Changed
 
+- **The bar at the top** (`assets/chrome.html`): its texts follow the language of the page, French or English (they were in English only). The button that folds the menu has the icon of a panel. The search field (Quarto's `textbox` search) is a soft field after the title, with a placeholder; the formulas of the results are typeset, and the hovered result is tinted instead of filled. On the right: the languages of the page in a menu (the paragraph `p.ocots-lang` written by the filter moves there), one button that expands or collapses every foldable block and says which it will do (the toolbar written in the page is no longer shown), the palette, then the light/dark switch and GitHub last, with thin separators.
+- **The window Appearance**, behind the palette, replaces the panel of settings: the size of the text (new, key `ocots-size`), the width of the text and the form of the boxes, with a note "Kept on this device" and a Reset button. The choice "Menu on the left" leaves it: the button of the bar does it.
+- **Previous and next**: two cards at the bottom of the page, labelled in the language of the page.
+
+### Added
+
+- **Tests of the scripts** (`tests/test_assets.py`): the texts of the bar exist in both languages, and the settings of the window are applied before the first paint.
+
 - **Release workflow**: it calls the shared action `ocots/agent-rules/actions/release@v0.2.0` instead of its own copy of the mechanism. The procedure does not change.
 
 - **Comment**: the course sites kit is now `ocourses/site-kit` (it was `ocourses/ocots-site`).
