@@ -17,7 +17,8 @@
   > summary:hover { color: var(--ocots-link); }
   &[open] { padding: .1rem 0 .1rem 1rem; border-left: 1px solid var(--ocots-proof-rule);
     > summary { @include ocots-chevron-open; margin-bottom: .2rem; }
-    > :last-child::after { content: "∎"; float: right; color: var(--ocots-proof-title); font-style: normal; } }
+    &:not(.ocots-solution) > :last-child::after { content: "∎"; float: right;
+      color: var(--ocots-proof-title); font-style: normal; } }
 }
 
 details.ocots-fold > summary { cursor: pointer; }
