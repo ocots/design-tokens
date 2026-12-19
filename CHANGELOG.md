@@ -18,6 +18,8 @@ One section per version, the most recent first. The section "Unreleased" collect
 - **Slides, the number**: a ring whose arc is the progress, with the number inside, as in the beamer template (it was a ring around "9 / 18", which overflowed). New tokens `slide-number-track` and `slide-controls`.
 - **Slides, the title page**: as the title page of the beamer template, on the left, with a short rule in the accent colour; the author and the date in grey.
 - **Slides, the controls**: the arrows and the menu button in grey.
+- **The link to the slide**, on the site: a small screen in grey on the right of the title of a brick or of a figure, shown when the pointer is over it (always on a touch screen, and from the keyboard), instead of the word "transparent" on every brick. Its text stays for screen readers.
+- **The preview of a cross-reference**: no badge nor link to the slide; a figure shows its static image only; never taller than 60% of the screen, and placed again once its content is loaded (the preview of a figure went off the top of the screen). "Not found" in the language of the page.
 
 - **Release workflow**: it calls the shared action `ocots/agent-rules/actions/release@v0.2.0` instead of its own copy of the mechanism. The procedure does not change.
 
@@ -29,6 +31,9 @@ One section per version, the most recent first. The section "Unreleased" collect
 - **Folder name**: the default `--assets` of `styleguide` and the paths in the messages of `lint` follow the name of this repository's folder in the project instead of assuming `ocots-style/`: a project may rename its submodule folder without passing new options.
 
 ### Added
+
+- **Figures in the lightbox**: a SVG opened in Quarto's lightbox (class `lightbox`) takes the room of the screen instead of its compiled size.
+- **Tests of the preview** (`tests/test_previews.py`).
 
 - **Slides, 16:9 or 4:3**: a button at the bottom left (and the key R) switches the format; same slides, same height, so the same size of text. The project's format by default; the reader's choice is kept on the device (key `ocots-slides-ratio`).
 - **Tests of the script of the slides** (`tests/test_slides_assets.py`): the ring reads the progress the script sets, the button is styled, both formats keep the height.

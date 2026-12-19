@@ -1,7 +1,7 @@
 <script>
 // Preview of a cross-reference: hovering "Theorem 1.4" shows the statement in a tooltip
 // (tippy, loaded by Quarto), with its mathematics. The target is taken from this page, or
-// fetched once from its page; drawers, proofs and actions are left out.
+// fetched once from its page; drawers, proofs, actions and badges are left out.
 (function () {
   if (!window.tippy) return;
   var pages = {};
@@ -16,8 +16,14 @@
   function preview(node) {
     var copy = node.cloneNode(true);
     copy.removeAttribute("id");
-    copy.querySelectorAll("details, .ocots-box-actions, .ocots-toolbar, [id]").forEach(function (el) {
-      if (el.matches("details, .ocots-box-actions, .ocots-toolbar")) el.remove();
+    // a figure with its interactive and static views: the static image only
+    copy.querySelectorAll(".panel-tabset").forEach(function (tabs) {
+      var img = tabs.querySelector("img.ocots-figure-img");
+      if (img) tabs.replaceWith(img);
+    });
+    var drop = "details, .ocots-box-actions, .ocots-toolbar, .ocots-slide-link, .ocots-lean-badge";
+    copy.querySelectorAll(drop + ", [id]").forEach(function (el) {
+      if (el.matches(drop)) el.remove();
       else el.removeAttribute("id");
     });
     return copy;
@@ -37,7 +43,10 @@
         var found = url === "" ? Promise.resolve(document) : page(url);
         found.then(function (doc) {
           var target = doc.getElementById(id);
-          if (!target) { instance.setContent("Not found."); return; }
+          if (!target) {
+            instance.setContent(/^fr/i.test(document.documentElement.lang) ? "Introuvable." : "Not found.");
+            return;
+          }
           // a section: its heading and first paragraph
           var node = target.matches("section") ? target.querySelector("h1, h2, h3") : target;
           var box = document.createElement("div");
@@ -47,7 +56,13 @@
             if (p) box.appendChild(preview(p));
           }
           instance.setContent(box);
-          if (url !== "" && window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([box]);
+          // placed again once its content is known: on the side with room for it
+          var place = function () { if (instance.popperInstance) instance.popperInstance.update(); };
+          if (url !== "" && window.MathJax && MathJax.typesetPromise) {
+            MathJax.typesetPromise([box]).then(place);
+          }
+          box.querySelectorAll("img").forEach(function (img) { img.addEventListener("load", place); });
+          place();
         });
       },
     });

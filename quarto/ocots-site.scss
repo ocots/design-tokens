@@ -197,3 +197,8 @@ nav.page-navigation .nav-page-next a::before { content: "Next page"; }
 html:lang(fr) nav.page-navigation .nav-page-previous a::before { content: "Précédent"; }
 html:lang(fr) nav.page-navigation .nav-page-next a::before { content: "Suivant"; }
 nav.page-navigation .nav-page i { display: none; }
+
+// a figure opened in the lightbox of Quarto (class "lightbox"): a SVG has no size of its
+// own beyond the one it was compiled at, so it is given the room of the screen
+.gslide-image img[src$=".svg"] { width: min(92vw, 1100px) !important; height: auto !important;
+  max-height: 86vh !important; object-fit: contain; background: var(--ocots-page-bg); }
