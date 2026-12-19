@@ -179,7 +179,7 @@ text-muted = "text-3"
 link = "brand"
 link-hover = "brand-hover"
 heading = "text-1"
-heading-number = "brand"
+heading-number = "text-1"       # the ink of the title, as in the PDF
 heading-rule = "divider"
 selection-bg = "brand-soft"
 
