@@ -6,6 +6,16 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ## Unreleased
 
+### Added
+
+- **The pages of a course** (`ocots-site.scss`), for the classes written by the engine of the courses (ocourses):
+  - the menu in groups: the title of a group in ink and bold, always open (no chevron, the title does not fold it; the title of a part keeps its link), a thin rule between groups;
+  - the trail above the title (Quarto's breadcrumbs) hidden on a wide screen, where the menu says it;
+  - the title of a page in two steps: `.ocots-kicker` (« Chapitre 1 » in small, muted) above `h1.ocots-page-title`;
+  - the home page: `.ocots-actions` and `.ocots-button` (pill buttons, the filled one in the colour of the links), `.ocots-also`, `.ocots-cards` and `.ocots-card` (bordered, the border in the colour of the links on hover), `.ocots-card-title`, `.ocots-card-links`;
+  - the buttons of a practical work, `.ocots-tp-links`.
+- **Tests** (`tests/test_course_pages.py`): every class of the engine has a rule; a group of the menu stays open; the trail is hidden over Bootstrap's `d-lg-block`; the buttons take the colours of the tokens.
+
 ---
 
 ## v0.5.0 — 2026-12-19
