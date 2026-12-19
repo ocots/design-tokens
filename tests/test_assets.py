@@ -1,7 +1,10 @@
 """Tests of the scripts of the site (assets/): the texts of the bar in each language, and
 the settings of the window Appearance applied before the first paint."""
 
+import json
 import re
+import shutil
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -53,6 +56,40 @@ class TestChrome(unittest.TestCase):
         self.assertEqual(keys, {"ocots-size", "ocots-layout", "ocots-boxes"})
         for key in keys:
             self.assertIn(f'"{key}"', early)
+
+
+def function(script: str, name: str) -> str:
+    """The source of a top-level function of a script, up to its closing brace."""
+    start = script.index(f"function {name}(")
+    return script[start:script.index("\n}\n", start) + 2]
+
+
+@unittest.skipUnless(shutil.which("node"), "node is not installed")
+class TestMonogram(unittest.TestCase):
+    """The monogram of a site without a logo (ocotsMonogram, chrome.html), run by node."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.source = function((ASSETS / "chrome.html").read_text(), "ocotsMonogram")
+
+    def monogram(self, title: str) -> str:
+        code = self.source + f"\nprocess.stdout.write(ocotsMonogram({json.dumps(title)}));"
+        return subprocess.run(["node", "-e", code], capture_output=True, text=True,
+                              check=True).stdout
+
+    def test_the_initials_of_the_first_two_long_words(self):
+        self.assertEqual(self.monogram("Suites réelles"), "SR")
+        self.assertEqual(self.monogram("Real sequences"), "RS")
+        self.assertEqual(self.monogram("Calcul différentiel et intégral"), "CD")
+        self.assertEqual(self.monogram("Les équations de la chaleur"), "ÉC")
+
+    def test_short_words_when_there_is_no_long_one(self):
+        self.assertEqual(self.monogram("Les EDO"), "LE")
+        self.assertEqual(self.monogram("Algèbre"), "A")
+
+    def test_no_title_no_monogram(self):
+        self.assertEqual(self.monogram(""), "")
+        self.assertEqual(self.monogram(" · 2 "), "")
 
 
 if __name__ == "__main__":
