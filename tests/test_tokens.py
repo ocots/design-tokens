@@ -128,6 +128,13 @@ class TestTokens(unittest.TestCase):
     def test_the_repository_tokens_are_valid(self):
         load()
 
+    def test_a_section_number_has_the_ink_of_its_title(self):
+        # as in the PDF: the number of a heading was blue and its title black
+        tok = load()
+        for theme in ("light", "dark"):
+            self.assertEqual(tok.component_colour("heading-number", theme),
+                             tok.component_colour("heading", theme))
+
 
 class TestLint(unittest.TestCase):
     def test_the_repository_follows_the_tokens(self):

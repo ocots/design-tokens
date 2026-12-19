@@ -1,13 +1,32 @@
 // Proofs and drawers (code, Lean, all the variants): the details blocks of VitePress.
+
+// the marker of a drawer: a small chevron after its title, pointing down when open
+@mixin ocots-chevron {
+  list-style: none; cursor: pointer;
+  &::-webkit-details-marker { display: none; }
+  &::after { content: ""; display: inline-block; width: .42em; height: .42em; margin-left: .45em;
+    border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor;
+    transform: translateY(-.1em) rotate(-45deg); opacity: .75; transition: transform .2s; }
+}
+@mixin ocots-chevron-open { &::after { transform: translateY(-.25em) rotate(45deg); } }
+
+// a proof: closed, its title only, in italics; open, the thin rule of the template and the QED
 .ocots-proof-wrap { margin: .4rem 0 1.2rem; }
-.ocots-proof { padding: .1rem 0 .1rem 1rem; border-left: 2px solid var(--ocots-proof-rule);
-  > summary { color: var(--ocots-proof-title); font-weight: 600; font-style: italic; cursor: pointer; } }
+.ocots-proof {
+  > summary { @include ocots-chevron; color: var(--ocots-proof-title); font-weight: 500; font-style: italic; }
+  > summary:hover { color: var(--ocots-link); }
+  &[open] { padding: .1rem 0 .1rem 1rem; border-left: 1px solid var(--ocots-proof-rule);
+    > summary { @include ocots-chevron-open; margin-bottom: .2rem; }
+    &:not(.ocots-solution) > :last-child::after { content: "∎"; float: right;
+      color: var(--ocots-proof-title); font-style: normal; } }
+}
 
 details.ocots-fold > summary { cursor: pointer; }
 .ocots-code, .ocots-rv-all {
   margin: .6rem 0 .8rem; padding: .55rem 1rem; border-radius: var(--ocots-radius-block);
   background: var(--ocots-drawer-bg); font-size: .92rem; text-align: left;
-  > summary { color: var(--ocots-drawer-title); font-weight: 600; font-size: .9rem; }
+  > summary { @include ocots-chevron; color: var(--ocots-drawer-title); font-weight: 600; font-size: .9rem; }
+  &[open] > summary { @include ocots-chevron-open; }
   > summary:hover { color: var(--ocots-drawer-title-hover); }
   &[open] > summary { margin-bottom: .5rem; }
   pre { font-size: .8rem; }
