@@ -6,6 +6,10 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ## Unreleased
 
+---
+
+## v0.5.0 — 2026-12-19
+
 ### Changed
 
 - **Headings**: the number of a heading has the ink of its title (`heading-number` is `text-1`, it was `brand`), as in the PDF; on the site and the slides. A section heading has one rule, above it (Quarto added one below).
