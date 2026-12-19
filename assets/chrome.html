@@ -90,11 +90,12 @@ var OCOTS_STRINGS = {
     container.insertBefore(fold, container.firstChild);
   }
 
-  // --- the search field: its placeholder, and the formulas of the results typeset
-  var input = document.querySelector("#quarto-search input.aa-Input");
-  if (input) input.placeholder = T.search;
+  // --- the search field: its placeholder, and the formulas of the results typeset. Quarto
+  // creates the field once the page has loaded: both are done when the page changes.
   var typesetting = null;
   new MutationObserver(function () {
+    var input = document.querySelector("#quarto-search input.aa-Input");
+    if (input && input.placeholder !== T.search) input.placeholder = T.search;
     var panel = document.querySelector(".aa-Panel");
     if (!panel || !window.MathJax || !MathJax.typesetPromise || typesetting) return;
     typesetting = setTimeout(function () {
