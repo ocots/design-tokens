@@ -221,7 +221,8 @@ nav.page-navigation .nav-page i { display: none; }
   border-top: 1px solid var(--ocots-sidebar-border); }
 
 // the trail above the title (Quarto's breadcrumbs): the menu says it on a wide screen
-@media (min-width: 992px) { #title-block-header .quarto-page-breadcrumbs { display: none; } }
+// (Quarto gives it d-lg-block, which is !important)
+@media (min-width: 992px) { #title-block-header .quarto-page-breadcrumbs { display: none !important; } }
 
 // the title of a page in two steps, as in the PDF: « Chapitre 1 » in small, then the title
 .ocots-kicker { color: var(--ocots-text-muted); font-size: .9rem; font-weight: 500;
