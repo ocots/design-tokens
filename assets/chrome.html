@@ -9,6 +9,11 @@
 //     the text, form of the boxes); then the light/dark switch, and GitHub last.
 // Its texts follow the language of the page (<html lang>): OCOTS_STRINGS, French or English.
 //
+// The brand (the title of the site, and its logo when it has one) goes to the top of the
+// menu on the left, as on control-toolbox.org; a site without a logo gets a monogram, the
+// initials of its title (ocotsMonogram). The bar keeps the brand on a phone, and when the
+// menu is folded (ocots-site.scss).
+//
 // The settings are on <html> (data-ocots-*), set before the first paint by
 // color-scheme.html; the CSS (ocots-site.scss) reads them.
 //
@@ -51,6 +56,17 @@ var OCOTS_STRINGS = {
     boxesPlainHint: "No rule, no tint", names: { fr: "Français", en: "English" }
   }
 };
+// The monogram of a site without a logo: the initials of the first two words of its title
+// longer than three letters (or of its first two words, when none is), in capitals.
+// "Suites réelles" gives "SR", "Calcul différentiel et intégral" gives "CD".
+function ocotsMonogram(title) {
+  var letters = function (w) { return w.replace(/[^\p{L}]/gu, ""); };
+  var words = (title || "").split(/\s+/).filter(function (w) { return letters(w).length > 0; });
+  var long = words.filter(function (w) { return letters(w).length > 3; });
+  return (long.length ? long : words).slice(0, 2).map(function (w) {
+    return letters(w).charAt(0).toUpperCase();
+  }).join("");
+}
 (function () {
   var root = document.documentElement;
   var lang = (root.lang || "en").slice(0, 2).toLowerCase();
@@ -88,6 +104,32 @@ var OCOTS_STRINGS = {
       set("ocotsSidebar", "ocots-sidebar", root.dataset.ocotsSidebar === "hidden" ? null : "hidden");
     });
     container.insertBefore(fold, container.firstChild);
+  }
+
+  // --- the brand at the top of the menu: the logo of the site or its monogram, then its
+  // title; a click leads home, as in the bar
+  var sidebar = document.getElementById("quarto-sidebar");
+  var brand = container.querySelector(".navbar-brand");
+  if (sidebar && brand) {
+    var name = (brand.querySelector(".navbar-title") || brand).textContent.trim();
+    var top = document.createElement("a");
+    top.className = "ocots-brand"; top.href = brand.getAttribute("href") || "./index.html";
+    var logo = brand.querySelector("img");
+    if (logo) {
+      var img = logo.cloneNode(false);
+      img.className = "ocots-brand-logo"; img.alt = "";
+      top.appendChild(img);
+    } else if (name) {
+      var mono = document.createElement("span");
+      mono.className = "ocots-monogram"; mono.setAttribute("aria-hidden", "true");
+      mono.textContent = ocotsMonogram(name);
+      top.appendChild(mono);
+    }
+    var label = document.createElement("span");
+    label.className = "ocots-brand-title"; label.textContent = name;
+    top.appendChild(label);
+    sidebar.insertBefore(top, sidebar.firstChild);
+    root.classList.add("ocots-brand-in-menu");
   }
 
   // --- the search field: its placeholder, and the formulas of the results typeset. Quarto

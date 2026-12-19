@@ -8,6 +8,7 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ### Added
 
+- **The brand at the top of the menu** (`assets/chrome.html`, `ocots-site.scss`): the title of the site, with its logo (Quarto's `navbar: logo`), goes to the top of the menu on the left, as on control-toolbox.org, and leads home; a site without a logo gets a monogram, the initials of its title (`ocotsMonogram`: « Suites réelles » gives « SR »), in the colour of the links. On a wide screen the bar no longer shows the title, unless the menu is folded; on a phone the bar keeps it.
 - **The version of a course in a pill** (`ocots-site.scss`): on the home page, `.ocots-status` (the line under the title, in grey) and `.ocots-version` (the version, bordered, in a pill).
 
 ---
