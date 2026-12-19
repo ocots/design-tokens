@@ -8,6 +8,11 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ### Changed
 
+- **Headings**: the number of a heading has the ink of its title (`heading-number` is `text-1`, it was `brand`), as in the PDF; on the site and the slides. A section heading has one rule, above it (Quarto added one below).
+- **Links**: no underline on hover, only the colour changes; the focus ring shows from the keyboard only (`:focus-visible`), in the colour of the links.
+- **Proofs and drawers**: one marker, a small chevron after the title, for the proofs, the solutions and the code drawers (it was the browser's triangle). A closed proof is its title in italics, without a rule; an open proof has the thin rule of the template (1px, it was 2px) and ends with ∎.
+- **Displayed formulas**: a formula wider than the column scrolls horizontally instead of being cut (on a phone).
+
 - **Release workflow**: it calls the shared action `ocots/agent-rules/actions/release@v0.2.0` instead of its own copy of the mechanism. The procedure does not change.
 
 - **Comment**: the course sites kit is now `ocourses/site-kit` (it was `ocourses/ocots-site`).
