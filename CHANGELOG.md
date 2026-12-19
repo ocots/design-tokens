@@ -8,6 +8,15 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ### Changed
 
+- **Slides, the number**: a ring whose arc is the progress, with the number inside, as in the beamer template (it was a ring around "9 / 18", which overflowed). New tokens `slide-number-track` and `slide-controls`.
+- **Slides, the title page**: as the title page of the beamer template, on the left, with a short rule in the accent colour; the author and the date in grey.
+- **Slides, the controls**: the arrows and the menu button in grey.
+
+### Added
+
+- **Slides, 16:9 or 4:3**: a button at the bottom left (and the key R) switches the format; same slides, same height, so the same size of text. The project's format by default; the reader's choice is kept on the device (key `ocots-slides-ratio`).
+- **Tests of the script of the slides** (`tests/test_slides_assets.py`): the ring reads the progress the script sets, the button is styled, both formats keep the height.
+
 - **Release workflow**: it calls the shared action `ocots/agent-rules/actions/release@v0.2.0` instead of its own copy of the mechanism. The procedure does not change.
 
 - **Comment**: the course sites kit is now `ocourses/site-kit` (it was `ocourses/ocots-site`).
