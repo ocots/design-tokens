@@ -220,6 +220,23 @@ nav.page-navigation .nav-page i { display: none; }
 .sidebar-navigation li.sidebar-item-section { margin-top: .6rem; padding-top: .6rem;
   border-top: 1px solid var(--ocots-sidebar-border); }
 
+// the brand at the top of the menu (assets/chrome.html): the logo of the site or its
+// monogram, then its title. On a wide screen the bar no longer shows it, unless the menu is
+// folded; on a phone the menu is folded away and the bar keeps it.
+.ocots-brand { display: flex; align-items: center; gap: .6rem; margin: 1.1rem 0 .5rem;
+  padding: 0 .1rem; color: var(--ocots-page-text); font-size: 1rem; font-weight: 600;
+  line-height: 1.25; text-decoration: none; }
+.ocots-brand:hover { color: var(--ocots-link); text-decoration: none; }
+.ocots-brand-logo { flex: none; width: 32px; height: 32px; object-fit: contain; }
+.ocots-monogram { display: inline-grid; place-items: center; flex: none; width: 32px; height: 32px;
+  border-radius: var(--ocots-radius-control); background: var(--ocots-link);
+  color: var(--ocots-page-bg); font-size: .85rem; font-weight: 700; letter-spacing: .03em; }
+@media (min-width: 992px) {
+  html.ocots-brand-in-menu:not([data-ocots-sidebar="hidden"]) #quarto-header .navbar-brand-container {
+    display: none; }
+}
+@media (max-width: 991.98px) { .ocots-brand { display: none; } }
+
 // the trail above the title (Quarto's breadcrumbs): the menu says it on a wide screen
 // (Quarto gives it d-lg-block, which is !important)
 @media (min-width: 992px) { #title-block-header .quarto-page-breadcrumbs { display: none !important; } }
