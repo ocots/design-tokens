@@ -16,4 +16,50 @@
   media.addEventListener("change", apply);
   window.addEventListener("storage", apply);  // the switch used in another tab
 })();
+
+// Once reveal.js is ready:
+//   - the progress, for the ring of the number (--slide-progress, ocots-slides.scss);
+//   - the format of the slides, 16:9 or 4:3: the same slides, the same height (so the same
+//     size of text), another width. The format of the project (width and height of its
+//     reveal.js format) unless the reader chose the other one with the button at the bottom
+//     left, or the key "R" (key "ocots-slides-ratio": "16:9" or "4:3").
+window.addEventListener("load", function () {
+  if (!window.Reveal) return;
+  var root = document.documentElement;
+  var fr = /^fr/i.test(root.lang);
+  var start = function () {
+    var progress = function () {
+      root.style.setProperty("--slide-progress", (Reveal.getProgress() * 100).toFixed(1) + "%");
+    };
+    Reveal.on("slidechanged", progress);
+    Reveal.on("fragmentshown", progress);
+    progress();
+
+    var height = Reveal.getConfig().height;
+    var sizes = { "16:9": Math.round(height * 16 / 9), "4:3": Math.round(height * 4 / 3) };
+    var project = Reveal.getConfig().width <= sizes["4:3"] ? "4:3" : "16:9";
+    var stored = null;
+    try { stored = localStorage.getItem("ocots-slides-ratio"); } catch (e) {}
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "ocots-ratio-button";
+    var use = function (ratio, keep) {
+      Reveal.configure({ width: sizes[ratio], height: height });
+      b.textContent = ratio;
+      var other = ratio === "16:9" ? "4:3" : "16:9";
+      b.title = (fr ? "Passer en " : "Switch to ") + other + " (R)";
+      b.setAttribute("aria-label", b.title);
+      b.dataset.ratio = ratio;
+      if (keep) {
+        try { ratio === project ? localStorage.removeItem("ocots-slides-ratio")
+                                : localStorage.setItem("ocots-slides-ratio", ratio); } catch (e) {}
+      }
+    };
+    var flip = function () { use(b.dataset.ratio === "16:9" ? "4:3" : "16:9", true); };
+    b.addEventListener("click", flip);
+    Reveal.addKeyBinding({ keyCode: 82, key: "R", description: fr ? "Format 16:9 ou 4:3" : "Format 16:9 or 4:3" }, flip);
+    document.body.appendChild(b);
+    use(sizes[stored] ? stored : project, false);
+  };
+  if (Reveal.isReady()) start(); else Reveal.on("ready", start);
+});
 </script>

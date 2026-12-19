@@ -51,10 +51,33 @@ html.ocots-dark { @include ocots-palette-dark; color-scheme: dark; }
 .reveal h2 .ocots-slide-crumb { flex-basis: 100%; font-size: .6em; font-weight: 400;
   color: var(--ocots-slide-crumb); margin-bottom: .15em; }
 .reveal h2 .ocots-site-link { margin-left: auto; font-size: .55em; font-weight: 400; }
-.reveal .slide-number { top: 12px; right: 14px; bottom: auto; min-width: 1.9em; height: 1.9em;
-  padding: 0; border-radius: 50%; border: 1.5px solid var(--ocots-slide-number); background: transparent;
-  color: var(--ocots-slide-number); font-size: 13px; line-height: 1.75em; text-align: center; }
-.reveal .slide-number a { color: inherit; }
+// the number, as in the beamer template: a ring whose arc is the progress (--slide-progress,
+// set by assets/slides-scheme.html), the number inside
+.reveal .slide-number { top: 12px; right: 14px; bottom: auto; width: 2.3em; height: 2.3em;
+  padding: 0; border-radius: 50%; display: grid; place-items: center; font-size: 13px; line-height: 1;
+  background: conic-gradient(var(--ocots-slide-number) var(--slide-progress, 0%),
+                             var(--ocots-slide-number-track) 0); }
+.reveal .slide-number a { width: calc(100% - 5px); height: calc(100% - 5px); border-radius: 50%;
+  display: grid; place-items: center; background: var(--ocots-page-bg);
+  color: var(--ocots-page-text); font-weight: 700; }
+// the arrows and the buttons at the bottom: discreet, in grey
+.reveal .controls { color: var(--ocots-slide-controls); }
+.reveal .slide-menu-button a, .ocots-ratio-button { color: var(--ocots-slide-controls) !important; }
+.ocots-ratio-button { position: fixed; left: 52px; bottom: 9px; z-index: 31; border: 0;
+  background: none; font: 600 13px/1 $ocots-font-base; padding: 4px 6px; cursor: pointer; }
+.ocots-ratio-button:hover { color: var(--ocots-link) !important; }
+// the title slide, as the title page of the beamer template: on the left, a short rule in the
+// accent colour, the title, the subtitle, then the author and the rest in grey
+.reveal #title-slide { text-align: left; padding-top: 20%; }
+.reveal #title-slide::before { content: ""; display: block; width: 4.5em; height: 4px;
+  border-radius: 2px; background: var(--ocots-slide-title); margin-bottom: 1.1em; }
+.reveal #title-slide .title { font-size: 2.4em; color: var(--ocots-slide-title); text-align: left;
+  margin-bottom: .15em; }
+.reveal #title-slide .subtitle { font-size: 1.2em; color: var(--ocots-text-soft); text-align: left;
+  margin-bottom: 1.4em; }
+.reveal #title-slide .quarto-title-authors { display: block; text-align: left; }
+.reveal #title-slide .quarto-title-author-name, .reveal #title-slide .date,
+.reveal #title-slide .quarto-title-affiliation { font-size: .9em; color: var(--ocots-text-muted); }
 .reveal .ocots-box, .reveal .ocots-figure { margin-top: .6rem; }
 .reveal .ocots-box-title, .reveal .ocots-box-body { text-align: left; }
 .reveal h1 .ocots-secnum { color: var(--ocots-heading-number); margin-right: .4em; }

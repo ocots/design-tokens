@@ -15,6 +15,9 @@ One section per version, the most recent first. The section "Unreleased" collect
 - **The bar at the top** (`assets/chrome.html`): its texts follow the language of the page, French or English (they were in English only). The button that folds the menu has the icon of a panel. The search field (Quarto's `textbox` search) is a soft field after the title, with a placeholder; the formulas of the results are typeset, and the hovered result is tinted instead of filled. On the right: the languages of the page in a menu (the paragraph `p.ocots-lang` written by the filter moves there), one button that expands or collapses every foldable block and says which it will do (the toolbar written in the page is no longer shown), the palette, then the light/dark switch and GitHub last, with thin separators.
 - **The window Appearance**, behind the palette, replaces the panel of settings: the size of the text (new, key `ocots-size`), the width of the text and the form of the boxes, with a note "Kept on this device" and a Reset button. The choice "Menu on the left" leaves it: the button of the bar does it.
 - **Previous and next**: two cards at the bottom of the page, labelled in the language of the page.
+- **Slides, the number**: a ring whose arc is the progress, with the number inside, as in the beamer template (it was a ring around "9 / 18", which overflowed). New tokens `slide-number-track` and `slide-controls`.
+- **Slides, the title page**: as the title page of the beamer template, on the left, with a short rule in the accent colour; the author and the date in grey.
+- **Slides, the controls**: the arrows and the menu button in grey.
 
 - **Release workflow**: it calls the shared action `ocots/agent-rules/actions/release@v0.2.0` instead of its own copy of the mechanism. The procedure does not change.
 
@@ -26,6 +29,9 @@ One section per version, the most recent first. The section "Unreleased" collect
 - **Folder name**: the default `--assets` of `styleguide` and the paths in the messages of `lint` follow the name of this repository's folder in the project instead of assuming `ocots-style/`: a project may rename its submodule folder without passing new options.
 
 ### Added
+
+- **Slides, 16:9 or 4:3**: a button at the bottom left (and the key R) switches the format; same slides, same height, so the same size of text. The project's format by default; the reader's choice is kept on the device (key `ocots-slides-ratio`).
+- **Tests of the script of the slides** (`tests/test_slides_assets.py`): the ring reads the progress the script sets, the button is styled, both formats keep the height.
 
 - **Tests of the scripts** (`tests/test_assets.py`): the texts of the bar exist in both languages, and the settings of the window are applied before the first paint.
 
