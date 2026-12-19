@@ -231,6 +231,13 @@ h1.ocots-page-title { margin-top: 0; }
 
 // the home page: the buttons, the slides in PDF, a card per chapter, tutorial and
 // practical work (as on ocots.github.io)
+// the status of the course, under its title: the version in a pill, then the year and
+// the changelog in grey
+.ocots-status { color: var(--ocots-text-muted); font-size: .9rem; margin: .5rem 0 1rem; }
+.ocots-status p { margin: 0; }
+.ocots-version { display: inline-block; padding: .05rem .65rem; border: 1px solid var(--ocots-button-border);
+  border-radius: var(--ocots-radius-pill); background: var(--ocots-button-bg);
+  color: var(--ocots-page-text); font-size: .8rem; font-weight: 600; }
 .ocots-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.5rem 0 .6rem; }
 .ocots-actions p { display: contents; }
 .ocots-button { border-radius: var(--ocots-radius-pill); font-weight: 600; padding: .45rem 1.1rem; }
