@@ -6,6 +6,10 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ## Unreleased
 
+### Added
+
+- **The version of a course in a pill** (`ocots-site.scss`): on the home page, `.ocots-status` (the line under the title, in grey) and `.ocots-version` (the version, bordered, in a pill).
+
 ---
 
 ## v0.6.0 — 2026-12-19
