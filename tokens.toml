@@ -238,7 +238,9 @@ slide-link-text = "text-3"
 slide-title = "accent"
 slide-title-rule = "accent"
 slide-crumb = "text-3"
-slide-number = "accent"
+slide-number = "accent"         # the arc of the ring: the progress
+slide-number-track = "divider"  # the rest of the ring
+slide-controls = "text-3"       # the arrows and the buttons at the bottom
 slide-link-hover = "brand"
 
 switch-bg = "neutral-soft"
