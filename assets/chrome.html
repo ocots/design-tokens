@@ -237,7 +237,8 @@ var OCOTS_STRINGS = {
   // --- separators around the switch, and GitHub (Quarto's tools) last
   if (toggle) {
     tools.insertBefore(separator(), toggle);
-    var links = tools.querySelectorAll("a.quarto-navigation-tool");
+    // the switch is a navigation tool of Quarto too
+    var links = tools.querySelectorAll("a.quarto-navigation-tool:not(.quarto-color-scheme-toggle)");
     if (links.length) tools.appendChild(separator());
     links.forEach(function (a) { tools.appendChild(a); });
   }

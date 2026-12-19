@@ -164,7 +164,14 @@ html[data-ocots-sidebar="hidden"] { --layout-left: 0px; }
   #quarto-sidebar .sidebar-menu-container { white-space: normal; min-width: 0; }
   #quarto-margin-sidebar { padding-right: 1rem; }
 }
-@media (max-width: 991.98px) { .ocots-sidebar-button { display: none; } }
+@media (max-width: 991.98px) {
+  .ocots-sidebar-button { display: none; }
+  // on a phone the title keeps its room: no separators, the language without its name
+  .ocots-nav-sep, .ocots-languages .ocots-nav-label { display: none; }
+  #quarto-header .navbar-brand-container { flex: 1 1 auto; min-width: 5rem; overflow: hidden; }
+  #quarto-header .navbar-title { overflow: hidden; text-overflow: ellipsis; }
+  #quarto-header .quarto-navbar-tools { flex-shrink: 0; gap: 0; }
+}
 
 // ------------------------------------------------------------------ previous and next
 // two cards at the bottom of the page, as on control-toolbox.org; their label in the
