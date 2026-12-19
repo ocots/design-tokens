@@ -6,6 +6,10 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ## Unreleased
 
+### Added
+
+- **Previous and next, with the full title of the page** (`assets/chrome.html`): when a page holds the full titles of the pages of its site (a JSON object, page → title, in `script#ocots-page-titles`, written by the engine of the courses), the cards at the bottom of the page show them (« TP 1 · Suites réelles en Julia ») instead of the text of the menu (« TP 1 »). Without it, nothing changes. The format is an example in `tests/fixtures/page-titles.html`, checked by `tests/test_page_navigation.py`.
+
 ---
 
 ## v0.6.0 — 2026-12-19
