@@ -16,6 +16,11 @@
   function preview(node) {
     var copy = node.cloneNode(true);
     copy.removeAttribute("id");
+    // a figure with its interactive and static views: the static image only
+    copy.querySelectorAll(".panel-tabset").forEach(function (tabs) {
+      var img = tabs.querySelector("img.ocots-figure-img");
+      if (img) tabs.replaceWith(img);
+    });
     var drop = "details, .ocots-box-actions, .ocots-toolbar, .ocots-slide-link, .ocots-lean-badge";
     copy.querySelectorAll(drop + ", [id]").forEach(function (el) {
       if (el.matches(drop)) el.remove();
@@ -51,7 +56,13 @@
             if (p) box.appendChild(preview(p));
           }
           instance.setContent(box);
-          if (url !== "" && window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([box]);
+          // placed again once its content is known: on the side with room for it
+          var place = function () { if (instance.popperInstance) instance.popperInstance.update(); };
+          if (url !== "" && window.MathJax && MathJax.typesetPromise) {
+            MathJax.typesetPromise([box]).then(place);
+          }
+          box.querySelectorAll("img").forEach(function (img) { img.addEventListener("load", place); });
+          place();
         });
       },
     });
