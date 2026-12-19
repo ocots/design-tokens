@@ -6,6 +6,10 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ## Unreleased
 
+---
+
+## v0.6.0 — 2026-12-19
+
 ### Added
 
 - **The pages of a course** (`ocots-site.scss`), for the classes written by the engine of the courses (ocourses):
