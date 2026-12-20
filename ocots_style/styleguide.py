@@ -88,7 +88,11 @@ def page(tok: Tokens, assets: str = ASSETS, note: str = "") -> str:
     """The page; assets is the URL of this repository's assets/ seen from the page."""
     out = ["---", 'title: "Style"', "---", "", f"<!-- {MARK}: do not edit. -->", "",
            "The design tokens (design-tokens) and the components of the pages, in the light and "
-           "the dark theme, the boxes in the form " f"`{tok.style['box-form']}` of the project. "
+           "the dark theme, the boxes in the form "
+           + (f"`{tok.models[tok.style['model']]['box-form']}` of the model "
+              f"`{tok.style['model']}` of the project. " if tok.models
+              else f"`{tok.style['box-form']}` of the project. ")
+           + 
            "Changing a colour is one line of the tokens." + (" " + note if note else ""),
            ""]
     out += ["## Components", "",

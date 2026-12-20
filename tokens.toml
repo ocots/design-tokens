@@ -106,13 +106,45 @@ base = '"Barlow", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", 
 mono = '"JuliaMono", ui-monospace, Menlo, Monaco, Consolas, monospace'
 base-url = "https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
 mono-url = "https://cdn.jsdelivr.net/gh/cormullion/juliamono@0.061/webfonts/juliamono.css"
+# the text of the model poly, close to the Latin Modern of the PDF: Latin Modern when the
+# reader has it, else Computer Modern Serif (CM Unicode, SIL Open Font License), pinned
+serif = '"Latin Modern Roman", "Computer Modern Serif", "Latin Modern", Georgia, serif'
+serif-url = "https://cdn.jsdelivr.net/gh/aaaakshat/cm-web-fonts@333f55ec19733c28cdc43567ecf72eafd6b0af61/font/Serif/cmun-serif.css"
 
 # Choices of drawing, not colours.
 [style]
 # the form of the boxes, as boxform= in the LaTeX template: bracket (a rule on the left and
 # below, no background: the `ocots` theme), shaded (a tint, no rule: VitePress custom
-# blocks), plain (no rule, no tint: a sober preprint). The reader may change it on the site.
+# blocks), plain (no rule, no tint: a sober preprint). The PDF and the slides take it; the
+# site takes the form of its model, and the reader may choose another.
 box-form = "bracket"
+# the model of the site, one of [models]: the default of the author; the reader may choose
+# another in the window Appearance
+model = "poly"
+
+# The models of the site: each a set of choices for the text of the pages (the bar, the
+# menu, the colours and the code do not change):
+#   font          a font of [fonts], for the text
+#   box-form      the form of the boxes, as in [style]
+#   heading-rule  rule (a rule above each section) or none
+#   line-height   the line height of the text
+[models.poly]       # the look of the PDF: its font, its ruled boxes, sober headings
+font = "serif"
+box-form = "bracket"
+heading-rule = "none"
+line-height = "1.6"
+
+[models.docs]       # the look of VitePress: Barlow, tinted boxes, a rule above the sections
+font = "base"
+box-form = "shaded"
+heading-rule = "rule"
+line-height = "1.7"
+
+[models.sobre]      # nothing around the text, to read for long
+font = "base"
+box-form = "plain"
+heading-rule = "none"
+line-height = "1.8"
 
 [sizes]
 radius-block = "8px"

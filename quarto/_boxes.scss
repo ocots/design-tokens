@@ -7,8 +7,9 @@
 // Two kinds of boxes, as in the template: the boxed families (definition, theorem,
 // proposition, corollary, conjecture, exercise, solution) and the ruled ones (remark,
 // assumption, lemma, example), which have a rule on the left only.
-// The form of the project is $ocots-box-form (tokens, [style]); the reader may choose another
-// (assets/settings.html), written on <html data-ocots-boxes="...">.
+// The form of the project is $ocots-box-form (tokens, [style]): the slides take it; the site
+// takes the form of its model (_models.scss). The reader of the site may choose another
+// (assets/chrome.html), written on <html data-ocots-boxes="...">.
 // The title line holds the number, the title and, on the right, the actions of the brick
 // (Lean badge, link to the slide).
 
@@ -56,8 +57,12 @@ $ocots-ruled: ".ocots-remark, .ocots-assumption, .ocots-lemma, .ocots-example";
   }
 }
 
-// the form of the project, unless the reader chose another
-html:not([data-ocots-boxes]) { @include ocots-box-form($ocots-box-form); }
+// the form of the project, unless the reader chose another; on the site, the model's
+// (_models.scss; $ocots-site is set by _site-vars.scss)
+$ocots-site: false !default;
+@if not $ocots-site {
+  html:not([data-ocots-boxes]) { @include ocots-box-form($ocots-box-form); }
+}
 @each $form in (bracket, shaded, plain) {
   html[data-ocots-boxes="#{$form}"] { @include ocots-box-form($form); }
 }
