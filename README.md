@@ -83,9 +83,35 @@ format:
     include-in-header: design-tokens/assets/slides-scheme.html
 ```
 
-With a `website.navbar` (`search: true`, a GitHub tool) and a docked sidebar, `assets/chrome.html` gives the site the bar of the documentations of control-toolbox.org: the title on the left; the search, the versions, the settings, GitHub and light/dark on the right; a button that folds the menu on the left. The settings of the page (model: poly, docs, sobre; size and width of the text: normal, wide, full; form of the boxes; menu folded) are kept by the browser and applied before the first paint (`color-scheme.html`). The page has three columns: the menu (`sidebar-width`) and the outline (`toc-width`) at the edges, the text centred between them. The versions: published in folders of gh-pages (`v0.1.0/`, `stable/`, `dev/`), with `versions.js` at the root, as Documenter writes it (`var DOC_VERSIONS = [...]`); without it, no menu.
+### The bar and the menu
+
+With a `website.navbar` (`search: true`, a GitHub tool) and a docked sidebar, `assets/chrome.html` arranges the bar as on the documentations of control-toolbox.org. Its texts follow the language of the page (`<html lang>`), French or English.
+
+- **On the left**: a button with the icon of a panel, which folds the menu on the left; then the search field, a soft field with a placeholder, whose results have their formulas typeset.
+- **On the right**, in this order: the versions of the site, when it is published in versions; the languages of the page, in a menu (the paragraph `p.ocots-lang` written by the project's filter moves there); one button that expands or collapses every foldable block and says which it will do; the palette, which opens the window **Appearance**; then the light/dark switch, and GitHub last, with thin separators.
+- **The brand** (the title of the site, with its logo, Quarto's `navbar: logo`) is at the top of the menu on the left and leads home. A site without a logo gets a monogram, the initials of its title in the colour of the links (« Suites réelles » gives « SR »). On a wide screen the bar shows the title only when the menu is folded; on a phone it keeps it.
+
+**The window Appearance** holds the settings of the reader: the model (one preview per model of the project, see above), the size of the text (small, normal, large), its width (normal, wide, full) and the form of the boxes, with a note « Kept on this device » and a Reset button. Each setting is kept by the browser (keys `ocots-model`, `ocots-size`, `ocots-layout`, `ocots-boxes`; the menu folded: `ocots-sidebar`; light or dark: `ocots-color-scheme`), written on `<html>` as `data-ocots-*` and applied before the first paint (`color-scheme.html`). Choosing the author's model stores nothing, so that the reader follows the author.
+
+**The page** has three columns: the menu (`sidebar-width`) and the outline (`toc-width`) at the edges, the text centred between them. At the bottom, previous and next are two cards. When the page holds the full titles of the pages of its site, the cards show them (« TP 1 · Suites réelles en Julia ») instead of the text of the menu (« TP 1 »): a JSON object, page → title, in
+
+```html
+<script type="application/json" id="ocots-page-titles">{"tp-1.html": "TP 1 · Suites réelles en Julia"}</script>
+```
+
+written by the engine of the courses in every page. This is a contract: its format is the example `tests/fixtures/page-titles.html`, checked by `tests/test_page_navigation.py`. Without it, nothing changes.
+
+**The versions**: a site published in folders of gh-pages (`v0.1.0/`, `stable/`, `dev/`), with `versions.js` at the root, as Documenter writes it (`var DOC_VERSIONS = [...]`, newest first); without it (a local build), no menu.
+
+**The pages of a course** (`ocots-site.scss`) have styles for the classes the engine of the courses writes: the menu in groups, always open; the title of a page in two steps (`.ocots-kicker` above `h1.ocots-page-title`); the home page (`.ocots-status`, the version in a pill `.ocots-version`, `.ocots-actions` and `.ocots-button`, `.ocots-cards` and `.ocots-card`); the buttons of a practical work (`.ocots-tp-links`). An SVG figure opened in Quarto's lightbox (class `lightbox`) takes the room of the screen.
+
+### The slides
 
 The slides take the sizes of the template's beamer slides: 24px for a slide of 1280×720. The project's filter may write the part or section in small above the title of a slide (`<span class="ocots-slide-crumb">` first in the `h2`).
+
+A button at the bottom left (and the key R) switches between 16:9 and 4:3: the same slides at the same height, so the same size of text. The project's format is the default; the reader's choice is kept on the device (key `ocots-slides-ratio`).
+
+### The components
 
 The styles apply to the HTML of the ocots components, which the project's filters write: boxes `.ocots-box` with a `.ocots-box-title` (`.ocots-box-name`, `.ocots-box-actions`) and a `.ocots-box-body`, a class per kind (`.ocots-theorem`, `.ocots-definition`, `.ocots-remark`…); drawers `details.ocots-fold` (`.ocots-proof`, `.ocots-code`); cross-references `a.ocots-ref`; badges `.ocots-lean-badge`; the review build `.ocots-rv-*`. The style guide shows each of them.
 

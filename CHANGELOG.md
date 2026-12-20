@@ -6,6 +6,10 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ## Unreleased
 
+### Changed
+
+- **README**: it describes the bar as it is since v0.5.0 (the search after the title, the menus of the versions and the languages, the button that expands or collapses, the palette, GitHub last), the brand at the top of the menu and its monogram, the window Appearance and the keys it keeps, previous and next with the contract `script#ocots-page-titles`, the pages of a course and the switch 16:9 / 4:3 of the slides. It described the bar of v0.4.
+
 ---
 
 ## v0.8.0 — 2026-12-20
