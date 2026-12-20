@@ -6,6 +6,10 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ## Unreleased
 
+### Fixed
+
+- On a phone (below 992px) the previous and next cards keep their top padding: Quarto's `#quarto-content > * { padding-top: 0 }` was more specific than the rule of `nav.page-navigation`. For ocourses/demo-course.dev#62. Test: `tests/test_page_navigation.py`.
+
 ---
 
 ## v0.9.0 — 2026-12-20
