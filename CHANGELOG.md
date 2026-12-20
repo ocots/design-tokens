@@ -6,6 +6,10 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ## Unreleased
 
+---
+
+## v0.9.0 — 2026-12-20
+
 ### Added
 
 - A reference that opens a preview (`a.ocots-ref`) is underlined by a discreet dotted line in the colour of the link (token `ref-underline`, `brand` by default), so that the reader knows a preview exists. The other links stay without an underline, and `.ocots-ref-omitted` (a statement absent from the version) keeps its grey dotted line. Tests: `tests/test_refs.py`.
