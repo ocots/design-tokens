@@ -61,6 +61,7 @@ href="#">Short</a></li><li class="nav-item"><a class="nav-link" href="#">Complet
 <div class="sourceCode"><pre class="sourceCode"><code>theorem sample (x : ℝ) : x + 0 = x := by
   simp</code></pre></div></details>
 <div class="ocots-lean-note"><p>How the formal statement differs: a lean-note.</p></div>
+<div class="ocots-status"><p><strong>Working version 0.1.0</strong> · follows the conventions v0.1.0</p></div>
 <div class="ocots-control-host"></div>
 <div class="ocots-toolbar"><button type="button">Expand all</button>
 <button type="button">Collapse all</button></div>

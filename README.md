@@ -113,7 +113,7 @@ A button at the bottom left (and the key R) switches between 16:9 and 4:3: the s
 
 ### The components
 
-The styles apply to the HTML of the ocots components, which the project's filters write: boxes `.ocots-box` with a `.ocots-box-title` (`.ocots-box-name`, `.ocots-box-actions`) and a `.ocots-box-body`, a class per kind (`.ocots-theorem`, `.ocots-definition`, `.ocots-remark`…); drawers `details.ocots-fold` (`.ocots-proof`, `.ocots-code`); cross-references `a.ocots-ref`; badges `.ocots-lean-badge`; the review build `.ocots-rv-*`. The style guide shows each of them.
+The styles apply to the HTML of the ocots components, which the project's filters write: boxes `.ocots-box` with a `.ocots-box-title` (`.ocots-box-name`, `.ocots-box-actions`) and a `.ocots-box-body`, a class per kind (`.ocots-theorem`, `.ocots-definition`, `.ocots-remark`…); drawers `details.ocots-fold` (`.ocots-proof`, `.ocots-code`); cross-references `a.ocots-ref`; badges `.ocots-lean-badge`; the status line of a work `.ocots-status` (before the abstract); the review build `.ocots-rv-*`. The style guide shows each of them.
 
 ## In a VitePress project
 
