@@ -6,6 +6,10 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ## Unreleased
 
+---
+
+## v0.8.0 — 2026-12-20
+
 ### Added
 
 - The models of the site (`[models]`, `[style] model`): `poly` (the default: the serif text of the PDF, ruled boxes, no rule above the sections), `docs` (Barlow and a rule above the sections, as up to v0.7.0, with tinted boxes) and `sobre` (Barlow, no boxes, a wider line height). A model chooses the font, the form of the boxes, the rule above the sections and the line height of the text; the reader's choice of model is written on `<html data-ocots-model>`, a form of the boxes chosen by the reader still wins. `[fonts] serif` and `serif-url` (Computer Modern Serif, pinned). Tests: `tests/test_models.py`.
