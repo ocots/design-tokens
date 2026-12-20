@@ -5,4 +5,5 @@
     margin-top: .5rem; } }
 .ocots-equation { display: block; }
 .ocots-def { font-weight: 600; }
+a.ocots-ref { text-decoration: none; border-bottom: 1px dotted var(--ocots-ref-underline); }
 .ocots-ref-omitted { border-bottom: 1px dotted var(--ocots-ref-omitted); color: var(--ocots-ref-omitted); }

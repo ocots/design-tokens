@@ -292,6 +292,7 @@ control-step-bg = "bg-soft"
 
 caption-text = "text-2"
 ref-omitted = "text-3"
+ref-underline = "brand"          # the dotted line under a reference that opens a preview
 
 review-bar-text = "text-3"
 review-label = "review"
