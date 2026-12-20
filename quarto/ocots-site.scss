@@ -201,6 +201,11 @@ nav.page-navigation .nav-page-next a::before { content: "Next page"; }
 html:lang(fr) nav.page-navigation .nav-page-previous a::before { content: "Précédent"; }
 html:lang(fr) nav.page-navigation .nav-page-next a::before { content: "Suivant"; }
 nav.page-navigation .nav-page i { display: none; }
+// below 992px Quarto sets `#quarto-content > * { padding-top: 0 }`; its id selector beats the
+// rule above, so the cards would touch the line over them
+@media (max-width: 991.98px) {
+  #quarto-content > nav.page-navigation { padding-top: 1.5rem; }
+}
 
 // a figure opened in the lightbox of Quarto (class "lightbox"): a SVG has no size of its
 // own beyond the one it was compiled at, so it is given the room of the screen
