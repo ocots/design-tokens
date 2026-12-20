@@ -1,0 +1,24 @@
+// The models of the site (tokens: [models], [style] model): a set of choices for the text
+// of the pages, the font, the form of the boxes, the rule above the sections and the line
+// height; the bar, the menu, the colours and the code do not change. The model of the
+// project is $ocots-model; the reader may choose another (assets/chrome.html), written on
+// <html data-ocots-model="...">. A form of the boxes chosen by the reader
+// (data-ocots-boxes, _boxes.scss) wins over the model's.
+
+@import url($ocots-font-serif-url);
+
+@mixin ocots-model($name) {
+  $m: map-get($ocots-models, $name);
+  #quarto-document-content { font-family: map-get($m, font); line-height: map-get($m, line-height); }
+  @if map-get($m, heading-rule) == none {
+    main h2 { border-top: 0; padding-top: 0; }
+  }
+  &:not([data-ocots-boxes]) { @include ocots-box-form(map-get($m, box-form)); }
+}
+
+@if length($ocots-models) > 0 {
+  html:not([data-ocots-model]) { @include ocots-model($ocots-model); }
+  @each $name, $m in $ocots-models {
+    html[data-ocots-model="#{$name}"] { @include ocots-model($name); }
+  }
+}

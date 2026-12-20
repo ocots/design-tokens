@@ -280,3 +280,6 @@ h1.ocots-page-title { margin-top: 0; }
 // the buttons of a practical work, under its title
 .ocots-tp-links p { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0 1.2rem; }
 .ocots-tp-links .bi { margin-right: .25rem; }
+
+// the models of the site: font, boxes, headings, line height (tokens [models])
+@import "models";

@@ -1,6 +1,8 @@
 // Bootstrap and Quarto variables of the site, from the tokens: the same mapping for both
 // themes. Set $ocots-theme ($ocots-light or $ocots-dark, from _tokens.scss) before importing.
 $ocots-c: $ocots-theme;
+// the site, not the slides: the boxes take the form of the model (_boxes.scss)
+$ocots-site: true;
 
 $primary: map-get($ocots-c, brand);
 $body-bg: map-get($ocots-c, bg);

@@ -26,7 +26,17 @@ Each family of boxes has the key colour of the `ocots` theme of the LaTeX templa
 | `shaded` | a tint, no rule (the custom blocks of VitePress) |
 | `plain` | no rule, no tint, titles in the text colour |
 
-The site, the slides and the PDF (theme `tokens`) follow the same choice; on the site, the reader may choose another in the settings of the page.
+The slides and the PDF (theme `tokens`) follow this choice; the site takes the form of its model.
+
+**The models of the site.** A model is a named set of choices for the text of the pages, in `[models.<name>]`: the font of the text (`font`, a font of `[fonts]`), the form of the boxes (`box-form`), a rule above the sections or none (`heading-rule`), the line height (`line-height`). The bar, the menu, the colours and the code do not change. `[style] model` is the default of the project; the reader may choose another in the settings of the page, and a form of the boxes chosen there wins over the model's.
+
+| model | font | boxes | headings | line height |
+|---|---|---|---|---|
+| `poly` (default) | `serif`: Latin Modern, else Computer Modern Serif (as the PDF) | `bracket` | no rule | 1.6 |
+| `docs` | `base`: Barlow | `shaded` | a rule above the sections | 1.7 |
+| `sobre` | `base`: Barlow | `plain` | no rule | 1.8 |
+
+A project overrides one choice of a model with `[models.<name>]` in its file (the other choices are kept), and chooses its model with `[style] model`.
 
 - **A shade**: one line of the palette. **The colour of an idea**: one line of `[roles]`. **The colour of one part**: one line of `[components]` (add a role first if no idea fits).
 - **A project's own style**: a file of the same form, passed with `--tokens`, whose entries replace those of the same name (several files apply in order). The base tokens must use every colour and role; an override may leave some unused.
