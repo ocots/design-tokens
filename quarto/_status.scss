@@ -1,0 +1,10 @@
+// The status line of a work (a research work: version, conventions followed), before the
+// abstract. The status of the home page of a course, with its version in a pill, keeps the
+// style of ocots-site.scss.
+.ocots-status:not(:has(.ocots-version)) {
+  display: block; margin: .5rem 0 1.25rem; padding: .35rem .8rem;
+  border: 1px solid var(--ocots-status-border); border-radius: var(--ocots-radius-pill);
+  background: var(--ocots-status-bg); color: var(--ocots-status-text);
+  font-size: .85rem; line-height: 1.5;
+  p { margin: 0; }
+}

@@ -6,6 +6,10 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ## Unreleased
 
+### Added
+
+- A component for the status line of a work (`div.ocots-status` before the abstract: version, conventions followed): a small pill with a soft background and a divider border, from the tokens `status-text`, `status-bg` and `status-border` (also colours of the LaTeX theme, for the small centred paragraph under `\maketitle`). The status of the home page of a course, with its version pill, keeps its style. Shown in the style guide. For ocots/design-tokens#14. Test: `tests/test_status.py`.
+
 ---
 
 ## v0.10.0 — 2026-12-20

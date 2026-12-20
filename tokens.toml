@@ -269,6 +269,10 @@ button-hover-border = "brand"
 badge-lean-text = "lean"
 badge-lean-bg = "lean-soft"
 lean-note-rule = "lean"
+
+status-text = "text-2"        # the status line of a work: version, conventions followed
+status-bg = "bg-soft"
+status-border = "divider"
 slide-link-text = "text-3"
 slide-title = "accent"
 slide-title-rule = "accent"
