@@ -28,11 +28,13 @@ mjx-container[display="true"] { display: block; max-width: 100%; overflow-x: aut
 .sidebar-navigation .sidebar-item .sidebar-link:hover { color: var(--ocots-sidebar-active); }
 .sidebar-navigation .sidebar-item .sidebar-link.active { font-weight: 600; }
 #TOC, nav[role="doc-toc"] { font-size: .85rem; }
-// the outline, as in VitePress: the section being read in the ink, the others in grey
-#TOC .nav-link, nav[role="doc-toc"] ul > li > a { color: var(--ocots-text-soft); transition: color .5s; }
-#TOC .nav-link:hover, nav[role="doc-toc"] ul > li > a:hover { color: var(--ocots-page-text); }
-#TOC .nav-link.active, nav[role="doc-toc"] ul > li > a.active { color: var(--ocots-page-text);
-  font-weight: 500; border-left-color: var(--ocots-link); transition: color .25s; }
+// the outline, as in VitePress: the section being read in the ink, the others in grey; a
+// soft grey rule on the left, and on the section being read a brand mark on it
+#quarto-margin-sidebar nav[role="doc-toc"] > ul a { color: var(--ocots-text-muted);
+  border-left: 1px solid var(--ocots-c-divider); transition: color .5s, border-color .5s; }
+#quarto-margin-sidebar nav[role="doc-toc"] > ul a:hover { color: var(--ocots-text-soft); }
+#quarto-margin-sidebar nav[role="doc-toc"] > ul a.active { color: var(--ocots-page-text); font-weight: 600;
+  border-left-color: var(--ocots-link); box-shadow: -1px 0 0 var(--ocots-link); transition: color .25s; }
 
 // the footer (assets/chrome.html), as in VitePress: a rule, then two centred lines in grey, across the
 // whole width of the page; the menu, fixed, covers its left end

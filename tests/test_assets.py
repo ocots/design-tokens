@@ -191,13 +191,24 @@ class TestLayoutAndOutline(unittest.TestCase):
         self.assertIn("madeWith", strings(self.chrome)["fr"])
         self.assertIn(".ocots-footer", self.site)
 
-    def test_the_outline_lights_the_first_and_the_last_section(self):
-        self.assertIn("var index = 0;", self.spy)
+    def test_the_outline_lights_nothing_at_the_top_and_the_last_section_at_the_bottom(self):
+        self.assertIn("var index = -1;", self.spy)
         self.assertIn("index = links.length - 1;", self.spy)
 
+    @unittest.skipUnless(shutil.which("node"), "node is not installed")
+    def test_the_outline_follows_the_scroll(self):
+        check = Path(__file__).with_name("toc_spy_check.js")
+        out = subprocess.run(["node", str(check), str(ASSETS / "toc-spy.html")],
+                             capture_output=True, text=True, check=True).stdout
+        got = json.loads(out)
+        self.assertEqual(got["top"], [False, False, False])
+        self.assertEqual(got["mid"], [False, True, False])
+        self.assertEqual(got["bottom"], [False, False, True])
+        self.assertEqual(got["fits"], [False, False, False])
+
     def test_the_section_read_is_in_the_ink_the_others_in_grey(self):
-        self.assertRegex(self.site, r"#TOC \.nav-link\.active[^}]*color: var\(--ocots-page-text\)")
-        self.assertRegex(self.site, r"#TOC \.nav-link,[^}]*color: var\(--ocots-text-soft\)")
+        self.assertRegex(self.site, r"doc-toc\"\] > ul a\.active \{ color: var\(--ocots-page-text\)")
+        self.assertRegex(self.site, r"doc-toc\"\] > ul a \{ color: var\(--ocots-text-muted\);\s+border-left: 1px solid var\(--ocots-c-divider\)")
 
 
 if __name__ == "__main__":

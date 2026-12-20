@@ -3,8 +3,9 @@
 // Quarto's own follow-up decides with offsetTop (relative to the nearest positioned parent,
 // not to the page) and a margin of 200px: nothing is lit at the top of a page, the section
 // comes late, and the last one is missed when it is short. Here the section is the last one
-// whose heading has passed a line under the bar at the top; the first one before any has; the
-// last one when the page cannot scroll further (a page that fits the window stays on the first).
+// whose heading has passed a line under the bar at the top; none before any has (as in
+// VitePress, nothing is lit at the top); the last one when the page cannot scroll further (a
+// page that fits the window lights nothing).
 // Quarto's follow-up is switched off by giving it targets that do not exist (before it reads them);
 // its own scrolling at the bottom of the page lights the last link, as here.
 (function () {
@@ -13,15 +14,15 @@
   var links = Array.prototype.slice.call(nav.querySelectorAll("a[data-scroll-target]"));
   var heads = links.map(function (a) {
     var href = a.getAttribute("href") || "";
+    var hash = href.slice(href.indexOf("#") + 1);
     a.setAttribute("data-scroll-target", "#ocots-toc-spy-none");
-    return href.charAt(0) === "#" && href.length > 1 ?
-      document.getElementById(decodeURIComponent(href.slice(1))) : null;
+    return href.indexOf("#") >= 0 && hash ? document.getElementById(decodeURIComponent(hash)) : null;
   });
-  var current = -1;
+  var current = null;
   var update = function () {
     var bar = document.querySelector("#quarto-header");
     var line = (bar ? bar.getBoundingClientRect().bottom : 0) + 32;
-    var index = 0;
+    var index = -1;
     heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top <= line) index = i; });
     var doc = document.documentElement;
     if (doc.scrollHeight > window.innerHeight + 2 &&

@@ -9,7 +9,7 @@ One section per version, the most recent first. The section "Unreleased" collect
 ### Added
 
 - The footer of a page, as in VitePress: how the site is made, then the copyright (year and author of the page), in French or English, under the text. Added by `chrome.html` unless Quarto's `page-footer` is there.
-- `assets/toc-spy.html`: the outline on the right lights the section being read from a line under the bar at the top (Quarto's follow-up lit it late, and nothing at the top). The first section is lit before the first heading, the last one at the bottom of the page. To include after `chrome.html`.
+- `assets/toc-spy.html`: the outline on the right lights the section being read from a line under the bar at the top (Quarto's follow-up lit it late, and nothing at the top). Nothing is lit at the top of the page (as in VitePress), the last section is at the bottom of the page. To include after `chrome.html`.
 
 ### Changed
 
@@ -17,7 +17,7 @@ One section per version, the most recent first. The section "Unreleased" collect
 - **Visible change**: between the menu, the text and the outline there are 64px (tokens `gutter`, 96px from 1600px wide: `gutter-large`, 32px when the text takes the full width: `gutter-full`) instead of 1.5rem at least.
 - **Visible change**: the brand at the top of the menu is centred, with 24px above it and 24px between it and the first rule of the menu.
 - **Visible change**: the menu and the outline are fixed under the bar, so they stay in place down to the footer (Quarto's sticky ones rose with the content when the footer came); the footer covers the whole width, behind the menu.
-- **Visible change**: in the outline, the section being read is in the ink and the others in grey (they were the other way round).
+- **Visible change**: in the outline, the section being read is in the ink and bold, the others in a muted grey (Quarto's rule made them all the same grey), the rule on the left is a soft grey (it was white in the dark theme) and the section being read has a brand mark on it.
 
 ---
 
