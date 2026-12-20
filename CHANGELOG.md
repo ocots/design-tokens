@@ -10,6 +10,8 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 - The models of the site (`[models]`, `[style] model`): `poly` (the default: the serif text of the PDF, ruled boxes, no rule above the sections), `docs` (Barlow and a rule above the sections, as up to v0.7.0, with tinted boxes) and `sobre` (Barlow, no boxes, a wider line height). A model chooses the font, the form of the boxes, the rule above the sections and the line height of the text; the reader's choice of model is written on `<html data-ocots-model>`, a form of the boxes chosen by the reader still wins. `[fonts] serif` and `serif-url` (Computer Modern Serif, pinned). Tests: `tests/test_models.py`.
 
+- The model in the window Appearance: one preview per model of the project (a sample of its font, a box of its form), in French or in English; choosing the author's model stores nothing, so that the reader follows the author. Kept on the device (`ocots-model`) and applied before the first paint (`color-scheme.html`); Reset forgets it. The default of « Boxes » is now the form of the model. Tests: `TestModelSetting`.
+
 ### Changed
 
 - The site no longer takes `[style] box-form`: its boxes take the form of its model (by default `poly`, `bracket`: unchanged). The slides and the PDF keep `[style] box-form`. **Visible change**: with the default model, the text of the site is in a serif font and the sections have no rule above them. The site as it was: the model `docs` with `[models.docs] box-form = "bracket"`.
