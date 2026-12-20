@@ -13,7 +13,7 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ### Changed
 
-- **Visible change**: on a tablet (992 to 1199 px) the menu is narrower by default, `sidebar-width-tablet` (220px) instead of `sidebar-width` (300px). Closes ocourses/demo-course.dev#58.
+- **Visible change**: on a tablet (992 to 1199 px) the menu is narrower by default, `sidebar-width-tablet` (220px) instead of `sidebar-width` (300px). For ocourses/demo-course.dev#58.
 
 ---
 
