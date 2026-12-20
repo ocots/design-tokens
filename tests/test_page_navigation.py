@@ -75,3 +75,13 @@ class TestFullTitle(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestPhonePadding(unittest.TestCase):
+    def test_the_cards_keep_their_top_padding_below_992px(self):
+        # regression: Quarto's `#quarto-content > * { padding-top: 0 }` beats the class rule
+        css = (HERE.parent / "quarto/ocots-site.scss").read_text()
+        self.assertRegex(
+            css,
+            r"@media \(max-width: 991\.98px\) \{\s*#quarto-content > nav\.page-navigation \{ padding-top: 1\.5rem; \}",
+        )
