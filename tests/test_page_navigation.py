@@ -73,9 +73,6 @@ class TestFullTitle(unittest.TestCase):
         self.assertIsNone(self.full("./constructor"))  # not a property of every object
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class TestPhonePadding(unittest.TestCase):
     def test_the_cards_keep_their_top_padding_below_992px(self):
@@ -85,3 +82,7 @@ class TestPhonePadding(unittest.TestCase):
             css,
             r"@media \(max-width: 991\.98px\) \{\s*#quarto-content > nav\.page-navigation \{ padding-top: 1\.5rem; \}",
         )
+
+
+if __name__ == "__main__":
+    unittest.main()
