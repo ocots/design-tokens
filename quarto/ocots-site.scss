@@ -262,7 +262,7 @@ nav.page-navigation .nav-page i { display: none; }
 // monogram, then its title. On a wide screen the bar no longer shows it, unless the menu is
 // folded; on a phone the menu is folded away and the bar keeps it.
 .ocots-brand { display: flex; align-items: center; justify-content: center; gap: .6rem;
-  margin: 2rem 0 1rem; padding: 0 .1rem; color: var(--ocots-page-text); font-size: 1rem; font-weight: 600;
+  margin: 24px 0; padding: 0 .1rem; text-align: center; color: var(--ocots-page-text); font-size: 1rem; font-weight: 600;
   line-height: 1.25; text-decoration: none; }
 .ocots-brand:hover { color: var(--ocots-link); text-decoration: none; }
 .ocots-brand-logo { flex: none; width: 32px; height: 32px; object-fit: contain; }
@@ -274,6 +274,15 @@ nav.page-navigation .nav-page i { display: none; }
     display: none; }
 }
 @media (max-width: 991.98px) { .ocots-brand { display: none; } }
+// 24px above the brand and 24px between it and the first rule of the menu: Quarto's padding
+// above the menu and the margin above that rule would add to it
+@media (min-width: 992px) {
+  html.ocots-brand-in-menu #quarto-sidebar { padding-top: 0; }
+  html.ocots-brand-in-menu #quarto-sidebar > .ocots-brand { padding-top: 0; padding-bottom: 0; }
+  html.ocots-brand-in-menu #quarto-sidebar .sidebar-menu-container { padding-top: 0; }
+  html.ocots-brand-in-menu #quarto-sidebar .sidebar-menu-container > ul { margin-top: 0 !important; }
+  html.ocots-brand-in-menu .sidebar-navigation li.sidebar-item-section:first-child { margin-top: 0; }
+}
 
 // the trail above the title (Quarto's breadcrumbs): the menu says it on a wide screen
 // (Quarto gives it d-lg-block, which is !important)

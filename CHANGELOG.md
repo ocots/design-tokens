@@ -15,7 +15,8 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 - **Visible change**: the menu is 272px (208px of text between two paddings of 32px, token `sidebar-padding`) instead of 300px; the wide one is 344px (normal + normal - narrow) instead of 380px; the narrow one and the one of a tablet are unchanged.
 - **Visible change**: between the menu, the text and the outline there are 64px (tokens `gutter`, 96px from 1600px wide: `gutter-large`, 32px when the text takes the full width: `gutter-full`) instead of 1.5rem at least.
-- **Visible change**: the brand at the top of the menu is centred and has more room above it.
+- **Visible change**: the brand at the top of the menu is centred, with 24px above it and 24px between it and the first rule of the menu.
+- **Visible change**: the menu and the outline are fixed under the bar, so they stay in place down to the footer (Quarto's sticky ones rose with the content when the footer came); the footer covers the whole width, behind the menu.
 - **Visible change**: in the outline, the section being read is in the ink and the others in grey (they were the other way round).
 
 ---
