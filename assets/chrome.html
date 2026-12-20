@@ -6,7 +6,7 @@
 //   - on the right, in this order: the versions of the site, when it is published in
 //     versions; the languages of the page; one button that expands or collapses every
 //     foldable block; the palette, which opens the window "Appearance" (model, size and width of
-//     the text, form of the boxes); then the light/dark switch, and GitHub last.
+//     the text, width of the menu, form of the boxes); then the light/dark switch, and GitHub last.
 // Its texts follow the language of the page (<html lang>): OCOTS_STRINGS, French or English.
 //
 // The brand (the title of the site, and its logo when it has one) goes to the top of the
@@ -44,6 +44,10 @@ var OCOTS_STRINGS = {
     modelPolyHint: "L'aspect du polycopié : sa police, des encadrés à filet",
     modelDocsHint: "L'aspect d'une documentation : Barlow, des encadrés teintés",
     modelSobreHint: "Sans cadre, pour lire longtemps",
+    menu: "Largeur du menu", menuNarrow: "Étroit", menuNormal: "Normal", menuWide: "Large",
+    menuNarrowHint: "Un menu étroit, plus de place pour le texte",
+    menuNormalHint: "La largeur du site (plus étroite sur tablette)",
+    menuWideHint: "Un menu large, pour les titres longs",
     boxes: "Encadrés", boxesDefault: "Modèle", boxesBracket: "Filet", boxesShaded: "Teinte",
     boxesPlain: "Sans", boxesDefaultHint: "La forme du modèle",
     boxesBracketHint: "Un filet à gauche et dessous", boxesShadedHint: "Un fond teinté",
@@ -63,6 +67,10 @@ var OCOTS_STRINGS = {
     modelPolyHint: "The look of the lecture notes, their font and ruled boxes",
     modelDocsHint: "The look of a documentation, Barlow and tinted boxes",
     modelSobreHint: "No frames, to read for long",
+    menu: "Width of the menu", menuNarrow: "Narrow", menuNormal: "Normal", menuWide: "Wide",
+    menuNarrowHint: "A narrow menu, more room for the text",
+    menuNormalHint: "The width of the site (narrower on a tablet)",
+    menuWideHint: "A wide menu, for long titles",
     boxes: "Boxes", boxesDefault: "Model", boxesBracket: "Bracket", boxesShaded: "Shaded",
     boxesPlain: "Plain", boxesDefaultHint: "The form of the model",
     boxesBracketHint: "A rule on the left and below", boxesShadedHint: "A tinted background",
@@ -102,7 +110,7 @@ function ocotsFullTitle(href, titles, base) {
   var lang = (root.lang || "en").slice(0, 2).toLowerCase();
   var T = OCOTS_STRINGS[lang] || OCOTS_STRINGS.en;
   var KEYS = [["ocotsModel", "ocots-model"], ["ocotsSize", "ocots-size"],
-              ["ocotsLayout", "ocots-layout"], ["ocotsBoxes", "ocots-boxes"]];
+              ["ocotsLayout", "ocots-layout"], ["ocotsMenu", "ocots-menu"], ["ocotsBoxes", "ocots-boxes"]];
   // the settings of the window Appearance
   var store = function (key, value) {
     try { value ? localStorage.setItem(key, value) : localStorage.removeItem(key); } catch (e) {}
@@ -349,6 +357,9 @@ function ocotsFullTitle(href, titles, base) {
   group(T.width, "ocotsLayout", "ocots-layout", [
     ["", T.widthNormal, T.widthNormalHint], ["wide", T.widthWide, T.widthWideHint],
     ["full", T.widthFull, T.widthFullHint]]);
+  if (sidebar) group(T.menu, "ocotsMenu", "ocots-menu", [
+    ["narrow", T.menuNarrow, T.menuNarrowHint], ["", T.menuNormal, T.menuNormalHint],
+    ["wide", T.menuWide, T.menuWideHint]]);
   group(T.boxes, "ocotsBoxes", "ocots-boxes", [
     ["", T.boxesDefault, T.boxesDefaultHint], ["bracket", T.boxesBracket, T.boxesBracketHint],
     ["shaded", T.boxesShaded, T.boxesShadedHint], ["plain", T.boxesPlain, T.boxesPlainHint]]);

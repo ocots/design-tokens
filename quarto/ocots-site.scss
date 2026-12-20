@@ -153,6 +153,10 @@ html[data-ocots-layout="full"] { --layout-text: 100vw; }
 // the size of the text: the content of the page, formulas and figures with it
 html[data-ocots-size="small"] #quarto-document-content { zoom: .92; }
 html[data-ocots-size="large"] #quarto-document-content { zoom: 1.1; }
+// the width of the menu: narrower on a tablet; the reader may choose narrow or wide
+@media (min-width: 992px) and (max-width: 1199.98px) { :root { --layout-left: var(--ocots-sidebar-width-tablet); } }
+html[data-ocots-menu="narrow"] { --layout-left: var(--ocots-sidebar-width-narrow); }
+html[data-ocots-menu="wide"] { --layout-left: var(--ocots-sidebar-width-wide); }
 html[data-ocots-sidebar="hidden"] { --layout-left: 0px; }
 @media (min-width: 992px) {
   html body.docked .page-columns, html body.docked.fullcontent .page-columns,

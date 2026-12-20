@@ -9,6 +9,11 @@ One section per version, the most recent first. The section "Unreleased" collect
 ### Added
 
 - A reference that opens a preview (`a.ocots-ref`) is underlined by a discreet dotted line in the colour of the link (token `ref-underline`, `brand` by default), so that the reader knows a preview exists. The other links stay without an underline, and `.ocots-ref-omitted` (a statement absent from the version) keeps its grey dotted line. Tests: `tests/test_refs.py`.
+- The width of the menu on the left in the window Appearance: « Width of the menu » (narrow, normal, wide), kept on the device (`ocots-menu`, `data-ocots-menu`), applied before the first paint, forgotten by Reset; the text in the middle adjusts. Shown only on a page with a menu. Sizes `sidebar-width-narrow` (200px) and `sidebar-width-wide` (380px). Tests: `TestMenuWidth`.
+
+### Changed
+
+- **Visible change**: on a tablet (992 to 1199 px) the menu is narrower by default, `sidebar-width-tablet` (220px) instead of `sidebar-width` (300px). For ocourses/demo-course.dev#58.
 
 ---
 

@@ -153,6 +153,9 @@ radius-pill = "999px"
 content-width = "760px"         # the text, normal width (the reader may widen it)
 content-width-wide = "1100px"   # the text, wide
 sidebar-width = "300px"         # the menu on the left: long titles of a book
+sidebar-width-tablet = "220px"  # the same, on a tablet (992 to 1199 px)
+sidebar-width-narrow = "200px"  # the menu, narrow (the reader's choice)
+sidebar-width-wide = "380px"    # the menu, wide (the reader's choice)
 toc-width = "240px"             # the outline on the right
 navbar-height = "64px"
 
