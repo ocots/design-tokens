@@ -5,7 +5,7 @@
 //   - on the left, a button that folds the menu on the left (key "ocots-sidebar");
 //   - on the right, in this order: the versions of the site, when it is published in
 //     versions; the languages of the page; one button that expands or collapses every
-//     foldable block; the palette, which opens the window "Appearance" (size and width of
+//     foldable block; the palette, which opens the window "Appearance" (model, size and width of
 //     the text, form of the boxes); then the light/dark switch, and GitHub last.
 // Its texts follow the language of the page (<html lang>): OCOTS_STRINGS, French or English.
 //
@@ -40,8 +40,12 @@ var OCOTS_STRINGS = {
     widthNormalHint: "Une ligne de longueur de lecture",
     widthWideHint: "Un texte plus large, les menus aux bords",
     widthFullHint: "Le texte prend toute la place entre les menus",
-    boxes: "Encadrés", boxesDefault: "Auteur", boxesBracket: "Filet", boxesShaded: "Teinte",
-    boxesPlain: "Sans", boxesDefaultHint: "La forme choisie par l'auteur",
+    model: "Modèle", modelPoly: "Poly", modelDocs: "Docs", modelSobre: "Sobre",
+    modelPolyHint: "L'aspect du polycopié : sa police, des encadrés à filet",
+    modelDocsHint: "L'aspect d'une documentation : Barlow, des encadrés teintés",
+    modelSobreHint: "Sans cadre, pour lire longtemps",
+    boxes: "Encadrés", boxesDefault: "Modèle", boxesBracket: "Filet", boxesShaded: "Teinte",
+    boxesPlain: "Sans", boxesDefaultHint: "La forme du modèle",
     boxesBracketHint: "Un filet à gauche et dessous", boxesShadedHint: "Un fond teinté",
     boxesPlainHint: "Ni filet ni teinte", names: { fr: "Français", en: "English" }
   },
@@ -55,8 +59,12 @@ var OCOTS_STRINGS = {
     widthNormalHint: "A line of reading length",
     widthWideHint: "A wider text, the menus at the edges",
     widthFullHint: "The text takes all the room between the menus",
-    boxes: "Boxes", boxesDefault: "Author", boxesBracket: "Bracket", boxesShaded: "Shaded",
-    boxesPlain: "Plain", boxesDefaultHint: "The form chosen by the author",
+    model: "Model", modelPoly: "Notes", modelDocs: "Docs", modelSobre: "Sober",
+    modelPolyHint: "The look of the lecture notes, their font and ruled boxes",
+    modelDocsHint: "The look of a documentation, Barlow and tinted boxes",
+    modelSobreHint: "No frames, to read for long",
+    boxes: "Boxes", boxesDefault: "Model", boxesBracket: "Bracket", boxesShaded: "Shaded",
+    boxesPlain: "Plain", boxesDefaultHint: "The form of the model",
     boxesBracketHint: "A rule on the left and below", boxesShadedHint: "A tinted background",
     boxesPlainHint: "No rule, no tint", names: { fr: "Français", en: "English" }
   }
@@ -93,8 +101,9 @@ function ocotsFullTitle(href, titles, base) {
   var root = document.documentElement;
   var lang = (root.lang || "en").slice(0, 2).toLowerCase();
   var T = OCOTS_STRINGS[lang] || OCOTS_STRINGS.en;
-  var KEYS = [["ocotsSize", "ocots-size"], ["ocotsLayout", "ocots-layout"],
-              ["ocotsBoxes", "ocots-boxes"]];  // the settings of the window Appearance
+  var KEYS = [["ocotsModel", "ocots-model"], ["ocotsSize", "ocots-size"],
+              ["ocotsLayout", "ocots-layout"], ["ocotsBoxes", "ocots-boxes"]];
+  // the settings of the window Appearance
   var store = function (key, value) {
     try { value ? localStorage.setItem(key, value) : localStorage.removeItem(key); } catch (e) {}
   };
@@ -292,6 +301,48 @@ function ocotsFullTitle(href, titles, base) {
     g.appendChild(row);
     appearance.panel.appendChild(g);
   };
+  // the model (quarto/_models.scss): one preview per model of the project, read from the
+  // style (--model-names, --model-author: the author's); choosing the author's stores nothing
+  var style = getComputedStyle(root);
+  var models = style.getPropertyValue("--model-names").replace(/["']/g, "").trim();
+  var authors = style.getPropertyValue("--model-author").replace(/["']/g, "").trim();
+  var NAMES = { poly: [T.modelPoly, T.modelPolyHint], docs: [T.modelDocs, T.modelDocsHint],
+                sobre: [T.modelSobre, T.modelSobreHint] };
+  if (models) {
+    var mg = document.createElement("div");
+    mg.className = "ocots-setting";
+    mg.innerHTML = '<div class="ocots-setting-title">' + T.model + "</div>";
+    var cards = document.createElement("div");
+    cards.className = "ocots-models";
+    models.split(/[\s,]+/).forEach(function (name) {
+      var b = document.createElement("button");
+      var label = (NAMES[name] || [name])[0];
+      b.type = "button"; b.dataset.value = name;
+      b.className = "ocots-model-card ocots-model-" + name;
+      b.title = (NAMES[name] || [name, name])[1];
+      b.innerHTML = '<span class="ocots-model-sample" aria-hidden="true">Aa</span>' +
+        '<span class="ocots-model-box" aria-hidden="true"></span>' +
+        '<span class="ocots-model-name"></span>';
+      b.querySelector(".ocots-model-name").textContent = label;
+      b.addEventListener("click", function () {
+        set("ocotsModel", "ocots-model", name === authors ? null : name);
+        markModel();
+      });
+      cards.appendChild(b);
+    });
+    var markModel = function () {
+      var current = root.dataset.ocotsModel || authors;
+      cards.querySelectorAll("button").forEach(function (b) {
+        var on = b.dataset.value === current;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    };
+    marks.push(markModel);
+    markModel();
+    mg.appendChild(cards);
+    appearance.panel.appendChild(mg);
+  }
   group(T.size, "ocotsSize", "ocots-size", [
     ["small", "A", T.sizeSmall, "ocots-size-small"], ["", "A", T.sizeNormal],
     ["large", "A", T.sizeLarge, "ocots-size-large"]]);

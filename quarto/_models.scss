@@ -22,3 +22,25 @@
     html[data-ocots-model="#{$name}"] { @include ocots-model($name); }
   }
 }
+
+// for the window Appearance (assets/chrome.html): the models of the project and the
+// author's, then a preview per model, in its font and with a box of its form
+@if length($ocots-models) > 0 {
+  :root { --model-names: "#{map-keys($ocots-models)}"; --model-author: "#{$ocots-model}"; }
+}
+@each $name, $m in $ocots-models {
+  .ocots-model-#{$name} {
+    .ocots-model-sample { font-family: map-get($m, font); }
+    $form: map-get($m, box-form);
+    .ocots-model-box {
+      @if $form == bracket {
+        border-left: 2px solid var(--ocots-box-definition);
+        border-bottom: 2px solid var(--ocots-box-definition);
+      } @else if $form == shaded {
+        background: var(--ocots-box-definition-soft); border-radius: 3px;
+      } @else {
+        border-top: 1px dotted var(--ocots-text-muted);
+      }
+    }
+  }
+}

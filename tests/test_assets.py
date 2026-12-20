@@ -53,9 +53,37 @@ class TestChrome(unittest.TestCase):
     def test_the_settings_are_applied_before_the_first_paint(self):
         early = (ASSETS / "color-scheme.html").read_text()
         keys = settings(self.script)
-        self.assertEqual(keys, {"ocots-size", "ocots-layout", "ocots-boxes"})
+        self.assertEqual(keys, {"ocots-model", "ocots-size", "ocots-layout", "ocots-boxes"})
         for key in keys:
             self.assertIn(f'"{key}"', early)
+
+
+class TestModelSetting(unittest.TestCase):
+    """The model in the window Appearance (chrome.html), from the style (_models.scss)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.script = (ASSETS / "chrome.html").read_text()
+        cls.models = (ASSETS.parent / "quarto/_models.scss").read_text()
+
+    def test_the_models_are_read_from_the_style(self):
+        for var in ("--model-names", "--model-author"):
+            self.assertIn(f'getPropertyValue("{var}")', self.script)
+            self.assertIn(f"{var}: ", self.models)
+
+    def test_the_list_of_sass_is_split(self):
+        # regression: map-keys writes "poly, docs, sobre", with commas
+        self.assertIn("models.split(/[\\s,]+/)", self.script)
+
+    def test_choosing_the_authors_model_stores_nothing(self):
+        # so that the reader follows the author when the author changes the default
+        self.assertIn('set("ocotsModel", "ocots-model", name === authors ? null : name)', self.script)
+
+    def test_every_model_of_the_repository_has_a_name(self):
+        names = re.search(r"var NAMES = \{(.*?)\};", self.script, re.S).group(1)
+        for model in ("poly", "docs", "sobre"):
+            self.assertIn(f"{model}: [T.model{model.capitalize()}, T.model{model.capitalize()}Hint]",
+                          names)
 
 
 def function(script: str, name: str) -> str:
