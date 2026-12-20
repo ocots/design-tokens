@@ -49,7 +49,7 @@ unique solution of an equation.</p></div></div>
 <div class="ocots-box-body"><p>An example, ruled as well, in teal.</p></div></div>
 <div class="ocots-box ocots-remark"><div class="ocots-box-title"><strong>Remark 1.1</strong>
 <span class="ocots-box-name">A remark</span></div><div class="ocots-box-body"><p>A remark, in
-the neutral colour; <span class="ocots-ref-omitted">Remark 1.2</span> is omitted in this view.</p>
+the neutral colour; <a class="ocots-ref" href="#">Lemma 1.6</a> has a preview, <span class="ocots-ref-omitted">Remark 1.2</span> is omitted in this view.</p>
 </div></div>
 <div class="ocots-proof-wrap"><details class="ocots-fold ocots-proof" open><summary>Proof</summary>
 <div class="panel-tabset"><ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active"
