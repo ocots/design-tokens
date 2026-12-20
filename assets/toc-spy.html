@@ -1,0 +1,45 @@
+<script id="ocots-toc-spy">
+// The outline on the right ("Sur cette page"): which section is the one being read.
+// Quarto's own follow-up decides with offsetTop (relative to the nearest positioned parent,
+// not to the page) and a margin of 200px: nothing is lit at the top of a page, the section
+// comes late, and the last one is missed when it is short. Here the section is the last one
+// whose heading has passed a line under the bar at the top; the first one before any has; the
+// last one when the page cannot scroll further (a page that fits the window stays on the first).
+// Quarto's follow-up is switched off by giving it targets that do not exist (before it reads them);
+// its own scrolling at the bottom of the page lights the last link, as here.
+(function () {
+  var nav = document.querySelector('nav[role="doc-toc"]');
+  if (!nav) return;
+  var links = Array.prototype.slice.call(nav.querySelectorAll("a[data-scroll-target]"));
+  var heads = links.map(function (a) {
+    var href = a.getAttribute("href") || "";
+    a.setAttribute("data-scroll-target", "#ocots-toc-spy-none");
+    return href.charAt(0) === "#" && href.length > 1 ?
+      document.getElementById(decodeURIComponent(href.slice(1))) : null;
+  });
+  var current = -1;
+  var update = function () {
+    var bar = document.querySelector("#quarto-header");
+    var line = (bar ? bar.getBoundingClientRect().bottom : 0) + 32;
+    var index = 0;
+    heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top <= line) index = i; });
+    var doc = document.documentElement;
+    if (doc.scrollHeight > window.innerHeight + 2 &&
+        window.innerHeight + window.pageYOffset >= doc.scrollHeight - 2) index = links.length - 1;
+    if (index === current) return;
+    current = index;
+    links.forEach(function (a, i) { a.classList.toggle("active", i === index); });
+  };
+  var pending = false;
+  var schedule = function () {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(function () { pending = false; update(); });
+  };
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  window.addEventListener("load", update);
+  links.forEach(function (a) { a.addEventListener("click", function () { setTimeout(update, 400); }); });
+  update();
+}());
+</script>
