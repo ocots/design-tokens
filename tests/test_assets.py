@@ -53,9 +53,46 @@ class TestChrome(unittest.TestCase):
     def test_the_settings_are_applied_before_the_first_paint(self):
         early = (ASSETS / "color-scheme.html").read_text()
         keys = settings(self.script)
-        self.assertEqual(keys, {"ocots-model", "ocots-size", "ocots-layout", "ocots-boxes"})
+        self.assertEqual(keys, {"ocots-model", "ocots-size", "ocots-layout", "ocots-menu", "ocots-boxes"})
         for key in keys:
             self.assertIn(f'"{key}"', early)
+
+
+class TestMenuWidth(unittest.TestCase):
+    """The width of the menu on the left, in the window Appearance (chrome.html)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.script = (ASSETS / "chrome.html").read_text()
+        cls.early = (ASSETS / "color-scheme.html").read_text()
+        cls.site = (ASSETS.parent / "quarto/ocots-site.scss").read_text()
+
+    def test_the_setting_is_in_the_window(self):
+        self.assertIn('group(T.menu, "ocotsMenu", "ocots-menu"', self.script)
+
+    def test_reset_forgets_it(self):
+        self.assertIn('["ocotsMenu", "ocots-menu"]', self.script)
+
+    def test_it_is_applied_before_the_first_paint(self):
+        self.assertIn('["ocots-menu", "ocotsMenu"]', self.early)
+
+    def test_every_choice_has_a_width_in_the_style(self):
+        for choice in ("narrow", "wide"):
+            self.assertIn(f'html[data-ocots-menu="{choice}"] {{ --layout-left: '
+                          f"var(--ocots-sidebar-width-{choice}); }}", self.site)
+
+    def test_the_folded_menu_wins(self):
+        self.assertGreater(self.site.index('html[data-ocots-sidebar="hidden"] { --layout-left'),
+                           self.site.index('html[data-ocots-menu="wide"]'))
+
+    def test_the_menu_is_narrower_on_a_tablet(self):
+        self.assertRegex(self.site, r"max-width: 1199\.98px\) \{ :root \{ --layout-left: "
+                                    r"var\(--ocots-sidebar-width-tablet\)")
+
+    def test_the_widths_are_tokens(self):
+        tokens = (ASSETS.parent / "tokens.toml").read_text()
+        for name in ("tablet", "narrow", "wide"):
+            self.assertIn(f"sidebar-width-{name} = ", tokens)
 
 
 class TestModelSetting(unittest.TestCase):
