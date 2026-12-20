@@ -6,6 +6,10 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ## Unreleased
 
+### Changed
+
+- **Visible change**: in the LaTeX theme `tokens`, the title page of the slides (`titlebox-back`, `titlebox-frame`) is in the accent colour (`ocots-slide-title`, indigo) instead of the ink, as in the `ocots` theme; the titles of the slides stay in the ink of the headings. For ocourses/demo-course.dev#78. Test: `tests/test_latex_theme.py`.
+
 ---
 
 ## v0.9.0 — 2026-12-20
