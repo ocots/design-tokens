@@ -20,6 +20,7 @@
 
 [palette.light]
 canvas = "#ffffff"
+white = "#ffffff"
 canvas-alt = "#f6f6f7"
 canvas-soft = "#f6f6f7"
 canvas-elv = "#ffffff"
@@ -57,6 +58,7 @@ chart-ink = "#1b1b1f"
 
 [palette.dark]
 canvas = "#1b1b1f"
+white = "#ffffff"
 canvas-alt = "#161618"
 canvas-soft = "#202127"
 canvas-elv = "#202127"
@@ -178,6 +180,7 @@ neutral = "gray-1"
 neutral-soft = "gray-soft"
 brand = "blue-1"
 brand-hover = "blue-2"
+paper = "white"                # paper stays white in the dark theme (institutional logos)
 brand-soft = "blue-soft"
 # the families of boxes: their key colour (rule, title) and its tint (the shaded form),
 # as in the `ocots` theme of the LaTeX template
@@ -285,6 +288,7 @@ slide-number = "accent"         # the arc of the ring: the progress
 slide-number-track = "divider"  # the rest of the ring
 slide-controls = "text-3"       # the arrows and the buttons at the bottom
 slide-link-hover = "brand"
+logo-bg = "paper"              # institutional logos are drawn for white paper
 
 switch-bg = "neutral-soft"
 switch-border = "border"

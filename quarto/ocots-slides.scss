@@ -66,18 +66,22 @@ html.ocots-dark { @include ocots-palette-dark; color-scheme: dark; }
 .ocots-ratio-button { position: fixed; left: 52px; bottom: 9px; z-index: 31; border: 0;
   background: none; font: 600 13px/1 $ocots-font-base; padding: 4px 6px; cursor: pointer; }
 .ocots-ratio-button:hover { color: var(--ocots-link) !important; }
-// the title slide, as the title page of the beamer template: on the left, a short rule in the
-// accent colour, the title, the subtitle, then the author and the rest in grey
-.reveal #title-slide { text-align: left; padding-top: 20%; }
+// the title slide: a short rule in the accent colour, then title, subtitle, author and
+// institutional logos, centred; the logos stay on white paper, as in the PDF
+.reveal #title-slide { text-align: center; padding-top: 20%; }
 .reveal #title-slide::before { content: ""; display: block; width: 4.5em; height: 4px;
-  border-radius: 2px; background: var(--ocots-slide-title); margin-bottom: 1.1em; }
-.reveal #title-slide .title { font-size: 2.4em; color: var(--ocots-slide-title); text-align: left;
+  border-radius: 2px; background: var(--ocots-slide-title); margin: 0 auto 1.1em; }
+.reveal #title-slide .title { font-size: 2.4em; color: var(--ocots-slide-title); text-align: center;
   margin-bottom: .15em; }
-.reveal #title-slide .subtitle { font-size: 1.2em; color: var(--ocots-text-soft); text-align: left;
+.reveal #title-slide .subtitle { font-size: 1.2em; color: var(--ocots-text-soft); text-align: center;
   margin-bottom: 1.4em; }
-.reveal #title-slide .quarto-title-authors { display: block; text-align: left; }
+.reveal #title-slide .quarto-title-authors { display: block; text-align: center; }
 .reveal #title-slide .quarto-title-author-name, .reveal #title-slide .date,
 .reveal #title-slide .quarto-title-affiliation { font-size: .9em; color: var(--ocots-text-muted); }
+.reveal #title-slide .ocots-title-logos { display: flex; justify-content: center; align-items: center;
+  gap: 1.5em; margin-top: 2em; }
+.reveal #title-slide .ocots-title-logo { height: 2.5em; max-width: 30%; object-fit: contain;
+  background: var(--ocots-logo-bg); padding: .3em .55em; border-radius: var(--ocots-radius-control); }
 .reveal .ocots-box, .reveal .ocots-figure { margin-top: .6rem; }
 .reveal .ocots-box-title, .reveal .ocots-box-body { text-align: left; }
 .reveal h1 .ocots-secnum { color: var(--ocots-heading-number); margin-right: .4em; }

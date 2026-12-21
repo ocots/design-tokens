@@ -31,12 +31,11 @@ class TestSlides(unittest.TestCase):
     def test_the_title_slide_is_centred(self):
         title = self.style.split("// the title slide", 1)[1].split(".reveal .ocots-box", 1)[0]
         self.assertIn(".reveal #title-slide { text-align: center;", title)
-        self.assertNotRegex(title, r"#title-slide[^{}]*\\{[^{}]*text-align: left")
+        self.assertNotRegex(title, r"#title-slide[^{}]*\{[^{}]*text-align: left")
         for selector in (".title", ".subtitle", ".quarto-title-authors"):
             rule = re.search(re.escape(selector) + r"[^{}]*\{[^{}]*text-align: center", title)
             self.assertIsNotNone(rule, selector)
-        self.assertIn("margin-left: auto", title)
-        self.assertIn("margin-right: auto", title)
+        self.assertRegex(title, r"margin:\s*0 auto 1\.1em")
 
     def test_the_title_logos_are_a_centred_row_on_paper(self):
         self.assertIn(".reveal #title-slide .ocots-title-logos", self.style)
