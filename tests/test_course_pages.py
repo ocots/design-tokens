@@ -45,8 +45,10 @@ class TestCoursePages(unittest.TestCase):
         self.assertIn("display: none", rule(hide))
         wide = SCSS[SCSS.rindex("@media", 0, SCSS.index(hide)):SCSS.index(hide)]
         self.assertIn("min-width: 992px", wide)
-        # on a phone the menu is folded away: the brand stays in the bar
-        self.assertIn("display: none", rule("@media (max-width: 991.98px) { .ocots-brand"))
+        # on a phone the bar keeps the brand, and the menu shows it too when opened
+        # (ocourses/demo-course.dev#114: it was hidden there)
+        self.assertIn("display: flex",
+                      rule("@media (max-width: 991.98px) { #quarto-sidebar > .ocots-brand"))
 
     def test_the_monogram_takes_the_colours_of_the_tokens(self):
         mono = rule(".ocots-monogram")

@@ -101,6 +101,13 @@ function ocotsMonogram(title) {
 // the page (page -> title, the pages beside it), or null. Links and pages are compared as
 // addresses resolved from the page (base): Quarto makes the links absolute once the page is
 // read, and "./tp-1.html", "tp-1.html#x" and "https://site/tp-1.html" are the same page.
+// The form of the brand in the bar, from the width of its full form (mark and title), the
+// room between the search field (left) and the tools (right), and whether it has a mark:
+// "full" when it fits, else the mark alone ("compact"), else the title alone ("text").
+function ocotsBrandState(width, left, right, hasMark) {
+  if (!hasMark) return "text";
+  return width <= Math.max(0, right - left) ? "full" : "compact";
+}
 function ocotsFullTitle(href, titles, base) {
   if (!href || !titles) return null;
   var path = function (u) {
@@ -145,13 +152,29 @@ function ocotsFullTitle(href, titles, base) {
   // Quarto marks the bar dark when its background is the brand colour; here it is the page's
   container.closest(".navbar").removeAttribute("data-bs-theme");
 
-  // --- the menu on the left: fold or unfold (the icon of a panel)
+  // the state of the menu on the left (data-ocots-sidebar) is watched by the fold button and
+  // the brand of the bar
+  var onSidebar = function (f) {
+    new MutationObserver(f).observe(root, { attributes: true, attributeFilter: ["data-ocots-sidebar"] });
+  };
+
+  // --- the menu on the left: fold or unfold (the icon of a panel, with a chevron that shows
+  // what a click does: to the left when the menu is open, to the right when it is folded)
   if (document.getElementById("quarto-sidebar")) {
-    var fold = button("ocots-sidebar-button", T.sidebar,
-      icon('<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/>'));
+    var fold = button("ocots-sidebar-button", T.sidebar, "");
+    fold.setAttribute("aria-controls", "quarto-sidebar");
+    var foldState = function () {
+      var hidden = root.dataset.ocotsSidebar === "hidden";
+      fold.innerHTML = icon('<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/>'
+        + '<path d="' + (hidden ? "M13 9l3 3-3 3" : "M16 9l-3 3 3 3") + '"/>');
+      fold.setAttribute("aria-expanded", hidden ? "false" : "true");
+    };
     fold.addEventListener("click", function () {
       set("ocotsSidebar", "ocots-sidebar", root.dataset.ocotsSidebar === "hidden" ? null : "hidden");
+      foldState();
     });
+    onSidebar(foldState);
+    foldState();
     container.insertBefore(fold, container.firstChild);
   }
 
@@ -179,6 +202,40 @@ function ocotsFullTitle(href, titles, base) {
     top.appendChild(label);
     sidebar.insertBefore(top, sidebar.firstChild);
     root.classList.add("ocots-brand-in-menu");
+  }
+
+  // --- the brand of the bar (menu folded, or a phone): the same mark as in the menu, then
+  // the title, or the form that fits (ocotsBrandState)
+  var brandBox = container.querySelector(".navbar-brand-container");
+  if (brand && brandBox) {
+    // the title may be hidden (compact): the link keeps it as its name
+    var brandName = (brand.querySelector(".navbar-title") || brand).textContent.trim();
+    if (brandName) brand.setAttribute("aria-label", brandName);
+    var mark = brand.querySelector("img");
+    if (mark) mark.classList.add("ocots-brand-logo");
+    else if (top && top.querySelector(".ocots-monogram")) {
+      mark = top.querySelector(".ocots-monogram").cloneNode(true);
+      brand.insertBefore(mark, brand.firstChild);
+    }
+    var fullWidth = function () {
+      var shown = brandBox.dataset.ocotsBrandState;
+      brandBox.dataset.ocotsBrandState = "full";
+      root.classList.add("ocots-measuring-brand");
+      var w = Math.ceil(brandBox.getBoundingClientRect().width);
+      root.classList.remove("ocots-measuring-brand");
+      if (shown) brandBox.dataset.ocotsBrandState = shown; else delete brandBox.dataset.ocotsBrandState;
+      return w;
+    };
+    var fit = function () {
+      var search = document.getElementById("quarto-search");
+      var left = search ? search.getBoundingClientRect().right + 12 : 12;
+      var right = tools ? tools.getBoundingClientRect().left - 12 : window.innerWidth - 12;
+      brandBox.dataset.ocotsBrandState = ocotsBrandState(fullWidth(), left, right, Boolean(mark));
+    };
+    onSidebar(fit);
+    window.addEventListener("resize", fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    fit();
   }
 
   // --- the footer, as in VitePress: how the site is made, then the copyright (the year of the

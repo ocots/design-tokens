@@ -93,13 +93,27 @@ table.ocots-tokens td.ocots-sample-light, table.ocots-tokens td.ocots-sample-dar
   padding-top: 0; padding-bottom: 0; }
 #quarto-header .navbar-title { color: var(--ocots-navbar-text); font-weight: 600; font-size: 1rem; }
 html[data-ocots-navbar="pinned"] #quarto-header.headroom--unpinned { transform: translateY(0%); }
-// in a row: [fold] title [search] ........ versions, languages, expand, palette | light/dark | GitHub
+// in a row: [fold] [search] brand ........ versions, languages, expand, palette | light/dark | GitHub
+// The search stays in place whether the brand is in the bar (menu folded, phone) or not.
 #quarto-header .navbar-container { flex-wrap: nowrap; }
 #quarto-header .ocots-sidebar-button { order: 0; }
-#quarto-header .navbar-brand-container { order: 1; margin-left: 0 !important; margin-right: 1rem !important; }
-#quarto-header #quarto-search { order: 2; margin-right: auto; }
+#quarto-header #quarto-search { order: 1; margin-right: .5rem; }
+#quarto-header .navbar-brand-container { order: 2; flex: 0 0 auto; min-width: 0;
+  margin-left: 0 !important; margin-right: 0 !important; }
 #quarto-header .quarto-navbar-tools { order: 3; display: flex; align-items: center; gap: .25rem;
-  margin-left: .5rem; }
+  margin-left: auto; }
+// the brand of the bar: its mark (logo or monogram, chrome.html) and its title; the title
+// goes when it does not fit (compact), the mark when there is none (text)
+#quarto-header .navbar-brand { display: inline-flex; align-items: center; gap: .45rem;
+  margin-right: 0; padding-top: 0; padding-bottom: 0; }
+#quarto-header .navbar-brand:hover .navbar-title { color: var(--ocots-link); }
+#quarto-header .navbar-brand-container[data-ocots-brand-state="compact"] .navbar-title { display: none; }
+#quarto-header .navbar-brand-container[data-ocots-brand-state="text"] .ocots-monogram,
+#quarto-header .navbar-brand-container[data-ocots-brand-state="text"] .ocots-brand-logo { display: none; }
+// chrome.html measures the full brand out of sight, whatever its current form
+html.ocots-measuring-brand #quarto-header .navbar-brand-container {
+  display: block !important; position: absolute !important; left: -9999px !important;
+  top: 0 !important; visibility: hidden !important; }
 .ocots-nav-sep { width: 1px; height: 24px; margin: 0 .35rem; background: var(--ocots-navbar-border); }
 // the search field: a soft field with its placeholder (textbox mode of Quarto)
 @media (min-width: 992px) {
@@ -192,9 +206,11 @@ html[data-ocots-sidebar="hidden"] { --layout-left: 0px; }
   html body.docked.fullcontent { --layout-right: 0px; }
   html[data-ocots-sidebar="hidden"] body.docked #quarto-sidebar { display: none; }
   // the menu and the outline stay in place down to the footer, as in VitePress: they are fixed
-  // under the bar (Quarto's sticky ones stop with the content, and rise when the footer comes)
+  // under the bar (Quarto's sticky ones stop with the content, and rise when the footer comes).
+  // The menu goes down to the bottom of the window from its top, whatever it is: Headroom
+  // writes top: 0 when the bar hides, and a height computed for the bar stopped it short.
   html body.docked #quarto-sidebar { position: fixed; left: 0; top: var(--ocots-navbar-height);
-    width: var(--layout-left); height: calc(100vh - var(--ocots-navbar-height)); z-index: 3; }
+    bottom: 0; width: var(--layout-left); z-index: 3; }
   html body.docked #quarto-margin-sidebar { position: fixed; right: 0; top: var(--ocots-navbar-height);
     width: var(--layout-right); }
   html[data-ocots-navbar="pinned"] body.docked #quarto-sidebar,
@@ -214,7 +230,8 @@ html[data-ocots-sidebar="hidden"] { --layout-left: 0px; }
   .ocots-sidebar-button { display: none; }
   // on a phone the title keeps its room: no separators, the language without its name
   .ocots-nav-sep, .ocots-languages .ocots-nav-label { display: none; }
-  #quarto-header .navbar-brand-container { flex: 1 1 auto; min-width: 5rem; overflow: hidden; }
+  #quarto-header #quarto-search { margin-left: -.4rem; }
+  #quarto-header .navbar-brand-container { overflow: hidden; }
   #quarto-header .navbar-title { overflow: hidden; text-overflow: ellipsis; }
   #quarto-header .quarto-navbar-tools { flex-shrink: 0; gap: 0; }
 }
@@ -267,7 +284,7 @@ nav.page-navigation .nav-page i { display: none; }
 
 // the brand at the top of the menu (assets/chrome.html): the logo of the site or its
 // monogram, then its title. On a wide screen the bar no longer shows it, unless the menu is
-// folded; on a phone the menu is folded away and the bar keeps it.
+// folded; on a phone the bar keeps it, and the menu shows it too when opened.
 .ocots-brand { display: flex; align-items: center; justify-content: center; gap: .6rem;
   margin: 24px 0; padding: 0 .1rem; text-align: center; color: var(--ocots-page-text); font-size: 1rem; font-weight: 600;
   line-height: 1.25; text-decoration: none; }
@@ -280,7 +297,7 @@ nav.page-navigation .nav-page i { display: none; }
   html.ocots-brand-in-menu:not([data-ocots-sidebar="hidden"]) #quarto-header .navbar-brand-container {
     display: none; }
 }
-@media (max-width: 991.98px) { .ocots-brand { display: none; } }
+@media (max-width: 991.98px) { #quarto-sidebar > .ocots-brand { display: flex; margin: .75rem 0 1rem; } }
 // 24px above the brand and 24px between it and the first rule of the menu: Quarto's padding
 // above the menu and the margin above that rule would add to it
 @media (min-width: 992px) {
