@@ -1,0 +1,36 @@
+<div id="fig:essai" class="ocots-figure">
+<div class="ocots-interactive">
+<p><code>{ojs} //| echo: false essaiPoints = FileAttachment("essai-points.csv").csv()</code></p>
+</div>
+<div class="ocots-caption">
+<strong>Figure 1.1.</strong> Un segment.
+</div>
+<details class="ocots-making-of"><summary>Coulisses</summary>
+<div class="ocots-making-of-body">
+<div class="ocots-making-of-part">
+<p class="ocots-making-of-title">Expérience</p>
+<p><code>code/experiments/essai.jl</code></p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode julia"><code class="sourceCode julia"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># écrit data/essai-points.csv</span></span></code></pre></div>
+</div>
+<div class="ocots-making-of-part">
+<p class="ocots-making-of-title">Données</p>
+<ul class="ocots-making-of-data"><li><a href="generated/data/essai-points.csv" download>essai-points.csv</a> <span class="ocots-making-of-rows">3 lignes</span></li></ul>
+</div>
+<div class="ocots-making-of-part">
+<p class="ocots-making-of-title">Tracé</p>
+<div class="panel-tabset" data-group="drawing">
+<h6>Interactive (Observable JS)</h6>
+<p><code>content/figures/essai.ojs</code></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>essaiPoints <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">&quot;essai-points.csv&quot;</span>)<span class="op">.</span><span class="fu">csv</span>()</span></code></pre></div>
+<h6>Imprimée (pgfplots)</h6>
+<p><code>content/figures/essai.tex</code></p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode latex"><code class="sourceCode latex"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">tikzpicture</span>}<span class="kw">\begin</span>{<span class="ex">axis</span>}</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">\addplot</span> table[col sep=comma] {essai-points.csv};</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">axis</span>}<span class="kw">\end</span>{<span class="ex">tikzpicture</span>}</span></code></pre></div>
+</div>
+</div>
+</div>
+</details>
+</div>

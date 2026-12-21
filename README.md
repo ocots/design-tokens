@@ -103,7 +103,7 @@ written by the engine of the courses in every page. This is a contract: its form
 
 **The versions**: a site published in folders of gh-pages (`v0.1.0/`, `stable/`, `dev/`), with `versions.js` at the root, as Documenter writes it (`var DOC_VERSIONS = [...]`, newest first); without it (a local build), no menu.
 
-**The pages of a course** (`ocots-site.scss`) have styles for the classes the engine of the courses writes: the menu in groups, always open; the title of a page in two steps (`.ocots-kicker` above `h1.ocots-page-title`); the home page (`.ocots-status`, the version in a pill `.ocots-version`, `.ocots-actions` and `.ocots-button`, `.ocots-cards` and `.ocots-card`); the buttons of a practical work (`.ocots-tp-links`). An SVG figure opened in Quarto's lightbox (class `lightbox`) takes the room of the screen.
+**The pages of a course** (`ocots-site.scss`) have styles for the classes the engine of the courses writes: the menu in groups, always open; the title of a page in two steps (`.ocots-kicker` above `h1.ocots-page-title`); the home page (`.ocots-status`, the version in a pill `.ocots-version`, `.ocots-actions` and `.ocots-button`, `.ocots-cards` and `.ocots-card`); the buttons of a practical work (`.ocots-tp-links`). An SVG figure opened in Quarto's lightbox (class `lightbox`) takes the room of the screen. The making-of of a figure (`details.ocots-making-of` after its caption: a pill at the top right of the figure, then a panel with `.ocots-making-of-part`, `.ocots-making-of-title`, `.ocots-making-of-data`) follows the HTML of `tests/fixtures/figure-making-of.html`.
 
 ### The slides
 

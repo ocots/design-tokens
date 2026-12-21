@@ -4,6 +4,18 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Added
+
+- The making-of of a figure: `details.ocots-making-of`, written by the engine of the courses after the caption, is a small pill at the top right of the figure ("Behind the scenes"), which opens under the caption a panel on the background of the drawers: the experiment, the data (links, with their number of rows), the code that draws the figure. It is not opened by "Expand all" (not an `ocots-fold`). The HTML is a contract: `tests/fixtures/figure-making-of.html`. Shown in the style guide. For ocourses/demo-course.dev#63. Test: `tests/test_figures.py`.
+
+### Fixed
+
+- **Visible change**: the interactive version of a figure is centred, as the static one: Observable Plot's SVG is a block, which `text-align: center` left on the left; the row of its controls is centred too. For ocourses/demo-course.dev#63. Test: `tests/test_figures.py`.
+
+---
+
 ## v0.12.0 — 2026-12-20
 
 ### Added

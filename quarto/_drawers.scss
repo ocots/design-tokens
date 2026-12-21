@@ -35,3 +35,27 @@ details.ocots-fold > summary { cursor: pointer; }
 .ocots-lean-note { margin: .2rem 0 .7rem; padding: .1rem 0 .1rem .8rem;
   border-left: 2px solid var(--ocots-lean-note-rule);
   p:last-child { margin-bottom: 0; } }
+
+// The making-of of a figure (details.ocots-making-of after its caption, written by the engine
+// of the courses: tests/fixtures/figure-making-of.html): a small pill at the top right of the
+// figure, the room for it above; open, a panel under the caption: the experiment, the data
+// (links), the code that draws the figure.
+.ocots-figure:has(> .ocots-making-of) { position: relative; padding-top: 2rem; }
+.ocots-making-of {
+  > summary { @include ocots-chevron; position: absolute; top: 0; right: 0;
+    padding: 0 .6rem; border: 1px solid var(--ocots-button-border);
+    border-radius: var(--ocots-radius-pill); color: var(--ocots-drawer-title);
+    font-size: .75rem; font-weight: 600; line-height: 1.6rem; white-space: nowrap; }
+  > summary:hover, &[open] > summary { color: var(--ocots-drawer-title-hover);
+    border-color: var(--ocots-button-hover-border); }
+  &[open] > summary { @include ocots-chevron-open; }
+}
+.ocots-making-of-body { margin-top: .8rem; padding: .7rem 1rem;
+  border-radius: var(--ocots-radius-block); background: var(--ocots-drawer-bg);
+  font-size: .92rem; text-align: left;
+  pre { font-size: .8rem; } }
+.ocots-making-of-part + .ocots-making-of-part { margin-top: .9rem; }
+.ocots-making-of-title { margin: 0 0 .3rem; color: var(--ocots-drawer-title);
+  font-size: .85rem; font-weight: 600; }
+.ocots-making-of-data { margin: 0; padding: 0; list-style: none; }
+.ocots-making-of-rows, .ocots-making-of-none { color: var(--ocots-text-soft); font-size: .85rem; }

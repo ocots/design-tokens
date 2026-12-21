@@ -2,7 +2,12 @@
 .ocots-figure { margin: 1.5rem 0; text-align: center;
   img { max-width: 100%; height: auto; filter: var(--ocots-figure-filter); }
   .ocots-caption { text-align: left; font-size: .9rem; color: var(--ocots-caption-text);
-    margin-top: .5rem; } }
+    margin-top: .5rem; }
+  // the interactive version, centred as the static one: Observable Plot draws a block SVG
+  // (a figure with a legend), which text-align does not move; the controls are a flex row
+  .ocots-interactive {
+    .observablehq > svg, .observablehq > figure { margin-inline: auto; }
+    .ocots-control { justify-content: center; } } }
 .ocots-equation { display: block; }
 .ocots-def { font-weight: 600; }
 a.ocots-ref { text-decoration: none; border-bottom: 1px dotted var(--ocots-ref-underline); }
