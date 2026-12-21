@@ -37,11 +37,15 @@ class TestMakingOf(unittest.TestCase):
         self.assertLess(EXAMPLE.index('class="ocots-caption"'),
                         EXAMPLE.index('<details class="ocots-making-of"><summary>'))
 
-    def test_a_pill_at_the_top_right_of_the_figure(self):
-        self.assertIn(".ocots-figure:has(> .ocots-making-of) { position: relative;", DRAWERS)
+    def test_a_pill_at_the_bottom_right_of_the_figure(self):
+        # under the caption, on the right (the author's choice, ocourses/demo-course.dev#63):
+        # nothing over the figure, no room kept above it
         rule = DRAWERS[DRAWERS.index(".ocots-making-of {"):]
-        self.assertRegex(rule, r"> summary \{[^}]*position: absolute; top: 0; right: 0;")
+        self.assertRegex(rule, r"^\.ocots-making-of \{[^{]*text-align: right;")
+        self.assertRegex(rule, r"> summary \{[^}]*display: inline-block;")
         self.assertIn("border-radius: var(--ocots-radius-pill)", rule)
+        self.assertNotIn("position: absolute", rule[:rule.index(".ocots-making-of-body")])
+        self.assertNotIn(":has(> .ocots-making-of)", DRAWERS)
 
     def test_not_opened_by_expand_all(self):
         # fold.html opens every details.ocots-fold: the making-of is not one
