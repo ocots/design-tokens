@@ -12,6 +12,7 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ### Fixed
 
+- **Visible change**: inline code in a paragraph, a list item or a table cell takes the tokens `code-inline-bg` and `code-inline-text`, in the dark theme too: Quarto's `p code:not(.sourceCode)` (and `li`, `td`), more specific than `:not(pre) > code`, kept its light grey there (the names of the files in the making-of of a figure were in a light box). For ocourses/demo-course.dev#63. Test: `tests/test_code.py`.
 - **Visible change**: the interactive version of a figure is centred, as the static one: Observable Plot's SVG is a block, which `text-align: center` left on the left; the row of its controls is centred too. For ocourses/demo-course.dev#63. Test: `tests/test_figures.py`.
 
 ---

@@ -3,5 +3,9 @@
 div.sourceCode, pre.sourceCode { background: var(--ocots-code-bg); border: 0;
   border-radius: var(--ocots-radius-block); }
 pre, code, kbd { font-family: var(--ocots-font-mono); }
-:not(pre) > code { background: var(--ocots-code-inline-bg); color: var(--ocots-code-inline-text);
+// Quarto gives inline code in a paragraph, a list item or a table cell its own light grey
+// (p code:not(.sourceCode), more specific than :not(pre) > code), in the dark theme too: the
+// same selectors here, after Quarto's, so that the tokens apply (nav keeps its own rule).
+:not(pre) > code, p code:not(.sourceCode), li code:not(.sourceCode),
+td code:not(.sourceCode) { background: var(--ocots-code-inline-bg); color: var(--ocots-code-inline-text);
   border-radius: 4px; padding: .1em .35em; font-size: .875em; }
