@@ -8,7 +8,7 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ### Changed
 
-- **Visible change**: the title slide of the reveal.js slides is centred (title, short rule, subtitle and author), instead of aligned on the left as a beamer title page. For ocourses/demo-course.dev#69. Test: `TestSlides.test_the_title_slide_is_centred`.
+- **Visible change**: the title slide of the reveal.js slides is centred horizontally and vertically (title, short rule, subtitle and author), instead of aligned on the left and pushed down as a beamer title page. For ocourses/demo-course.dev#69. Test: `TestSlides.test_the_title_slide_is_centred`.
 
 ### Added
 

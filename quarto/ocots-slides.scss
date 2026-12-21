@@ -68,7 +68,7 @@ html.ocots-dark { @include ocots-palette-dark; color-scheme: dark; }
 .ocots-ratio-button:hover { color: var(--ocots-link) !important; }
 // the title slide: a short rule in the accent colour, then title, subtitle, author and
 // institutional logos, centred; the logos stay on white paper, as in the PDF
-.reveal #title-slide { text-align: center; padding-top: 20%; }
+.reveal #title-slide { text-align: center; }
 .reveal #title-slide::before { content: ""; display: block; width: 4.5em; height: 4px;
   border-radius: 2px; background: var(--ocots-slide-title); margin: 0 auto 1.1em; }
 .reveal #title-slide .title { font-size: 2.4em; color: var(--ocots-slide-title); text-align: center;

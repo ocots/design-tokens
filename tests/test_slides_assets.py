@@ -36,6 +36,10 @@ class TestSlides(unittest.TestCase):
             rule = re.search(re.escape(selector) + r"[^{}]*\{[^{}]*text-align: center", title)
             self.assertIsNotNone(rule, selector)
         self.assertRegex(title, r"margin:\s*0 auto 1\.1em")
+        title_rule = re.search(r"\.reveal #title-slide \{([^}]*)", title)
+        self.assertIsNotNone(title_rule)
+        # reveal.js already centres this slide vertically (its class center): no padding here
+        self.assertNotIn("padding-top", title_rule.group(1))
 
     def test_the_title_logos_are_a_centred_row_on_paper(self):
         self.assertIn(".reveal #title-slide .ocots-title-logos", self.style)
