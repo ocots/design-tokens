@@ -157,5 +157,59 @@ class TestMonogram(unittest.TestCase):
         self.assertEqual(self.monogram(" · 2 "), "")
 
 
+class TestLayoutAndOutline(unittest.TestCase):
+    """The widths of the page (tokens, ocots-site.scss), the footer and the outline."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.site = (ASSETS.parent / "quarto/ocots-site.scss").read_text()
+        cls.tokens = (ASSETS.parent / "tokens.toml").read_text()
+        cls.chrome = (ASSETS / "chrome.html").read_text()
+        cls.spy = (ASSETS / "toc-spy.html").read_text()
+
+    def size(self, name: str) -> int:
+        return int(re.search(rf'^{name} = "(\d+)px"', self.tokens, re.M).group(1))
+
+    def test_the_menu_is_208px_between_two_paddings(self):
+        self.assertEqual(self.size("sidebar-width"), 208 + 2 * self.size("sidebar-padding"))
+
+    def test_the_wide_menu_is_normal_plus_normal_minus_narrow(self):
+        self.assertEqual(self.size("sidebar-width-wide"),
+                         2 * self.size("sidebar-width") - self.size("sidebar-width-narrow"))
+
+    def test_the_gutters_follow_the_width_of_the_text(self):
+        self.assertEqual((self.size("gutter"), self.size("gutter-large"), self.size("gutter-full")),
+                         (64, 96, 32))
+        self.assertIn('html[data-ocots-layout="full"] { --layout-gutter: var(--ocots-gutter-full); }', self.site)
+        self.assertEqual(self.site.count("minmax(var(--layout-gutter), 1fr)"), 2)
+
+    def test_the_brand_is_centred_in_the_menu(self):
+        self.assertRegex(self.site, r"\.ocots-brand \{[^}]*justify-content: center")
+
+    def test_the_footer_is_added_once_in_each_language(self):
+        self.assertIn('document.querySelector("footer.footer")', self.chrome)
+        self.assertIn("madeWith", strings(self.chrome)["fr"])
+        self.assertIn(".ocots-footer", self.site)
+
+    def test_the_outline_lights_nothing_at_the_top_and_the_last_section_at_the_bottom(self):
+        self.assertIn("var index = -1;", self.spy)
+        self.assertIn("index = links.length - 1;", self.spy)
+
+    @unittest.skipUnless(shutil.which("node"), "node is not installed")
+    def test_the_outline_follows_the_scroll(self):
+        check = Path(__file__).with_name("toc_spy_check.js")
+        out = subprocess.run(["node", str(check), str(ASSETS / "toc-spy.html")],
+                             capture_output=True, text=True, check=True).stdout
+        got = json.loads(out)
+        self.assertEqual(got["top"], [False, False, False])
+        self.assertEqual(got["mid"], [False, True, False])
+        self.assertEqual(got["bottom"], [False, False, True])
+        self.assertEqual(got["fits"], [False, False, False])
+
+    def test_the_section_read_is_in_the_ink_the_others_in_grey(self):
+        self.assertRegex(self.site, r"doc-toc\"\] > ul a\.active \{ color: var\(--ocots-page-text\)")
+        self.assertRegex(self.site, r"doc-toc\"\] > ul a \{ color: var\(--ocots-text-muted\);\s+border-left: 1px solid var\(--ocots-c-divider\)")
+
+
 if __name__ == "__main__":
     unittest.main()

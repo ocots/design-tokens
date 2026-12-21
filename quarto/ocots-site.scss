@@ -28,6 +28,20 @@ mjx-container[display="true"] { display: block; max-width: 100%; overflow-x: aut
 .sidebar-navigation .sidebar-item .sidebar-link:hover { color: var(--ocots-sidebar-active); }
 .sidebar-navigation .sidebar-item .sidebar-link.active { font-weight: 600; }
 #TOC, nav[role="doc-toc"] { font-size: .85rem; }
+// the outline, as in VitePress: the section being read in the ink, the others in grey; a
+// soft grey rule on the left, and on the section being read a brand mark on it
+#quarto-margin-sidebar nav[role="doc-toc"] > ul a { color: var(--ocots-text-muted);
+  border-left: 1px solid var(--ocots-c-divider); transition: color .5s, border-color .5s; }
+#quarto-margin-sidebar nav[role="doc-toc"] > ul a:hover { color: var(--ocots-text-soft); }
+#quarto-margin-sidebar nav[role="doc-toc"] > ul a.active { color: var(--ocots-page-text); font-weight: 600;
+  border-left-color: var(--ocots-link); box-shadow: -1px 0 0 var(--ocots-link); transition: color .25s; }
+
+// the footer (assets/chrome.html), as in VitePress: a rule, then two centred lines in grey, across the
+// whole width of the page; the menu, fixed, covers its left end
+.ocots-footer { border-top: 1px solid var(--ocots-c-divider); padding: 2rem 1.5rem; text-align: center;
+  color: var(--ocots-text-muted); font-size: .85rem; line-height: 1.6; margin-top: 3rem;
+  p { margin: 0; } a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  a:hover { color: var(--ocots-page-text); } }
 
 // the toolbar of a page: expand or collapse every foldable block. The bar at the top has
 // one button for both (assets/chrome.html): the toolbar written in the page is not shown.
@@ -150,6 +164,11 @@ table.ocots-tokens td.ocots-sample-light, table.ocots-tokens td.ocots-sample-dar
   --layout-right: var(--ocots-toc-width); }
 html[data-ocots-layout="wide"] { --layout-text: var(--ocots-content-width-wide); }
 html[data-ocots-layout="full"] { --layout-text: 100vw; }
+// the room between the menu, the text and the outline: 64px, 96px on a wide screen, 32px when
+// the text takes the full width
+:root { --layout-gutter: var(--ocots-gutter); }
+@media (min-width: 1600px) { :root { --layout-gutter: var(--ocots-gutter-large); } }
+html[data-ocots-layout="full"] { --layout-gutter: var(--ocots-gutter-full); }
 // the size of the text: the content of the page, formulas and figures with it
 html[data-ocots-size="small"] #quarto-document-content { zoom: .92; }
 html[data-ocots-size="large"] #quarto-document-content { zoom: 1.1; }
@@ -163,17 +182,29 @@ html[data-ocots-sidebar="hidden"] { --layout-left: 0px; }
   html body.docked.slimcontent .page-columns, html body.docked.listing .page-columns {
     grid-template-columns:
       [screen-start] var(--layout-left)
-      [screen-start-inset page-start page-start-inset body-start-outset body-start] minmax(1.5rem, 1fr)
+      [screen-start-inset page-start page-start-inset body-start-outset body-start] minmax(var(--layout-gutter), 1fr)
       [body-content-start] minmax(0, var(--layout-text))
-      [body-content-end] minmax(1.5rem, 1fr)
+      [body-content-end] minmax(var(--layout-gutter), 1fr)
       [body-end body-end-outset] var(--layout-right)
       [page-end-inset page-end screen-end-inset screen-end];
   }
   html body.docked.fullcontent { --layout-right: 0px; }
   html[data-ocots-sidebar="hidden"] body.docked #quarto-sidebar { display: none; }
+  // the menu and the outline stay in place down to the footer, as in VitePress: they are fixed
+  // under the bar (Quarto's sticky ones stop with the content, and rise when the footer comes)
+  html body.docked #quarto-sidebar { position: fixed; left: 0; top: var(--ocots-navbar-height);
+    width: var(--layout-left); height: calc(100vh - var(--ocots-navbar-height)); z-index: 3; }
+  html body.docked #quarto-margin-sidebar { position: fixed; right: 0; top: var(--ocots-navbar-height);
+    width: var(--layout-right); }
   #quarto-sidebar .sidebar-menu-container { white-space: normal; min-width: 0; }
   #quarto-margin-sidebar { padding-right: 1rem; }
 }
+// the menu keeps 32px on each side of its text (normal and wide; the narrow one and the one of a
+// tablet are as they were)
+@mixin menu-padding { #quarto-sidebar { padding-left: var(--ocots-sidebar-padding); }
+  #quarto-sidebar > * { padding-right: var(--ocots-sidebar-padding); } }
+@media (min-width: 1200px) { html:not([data-ocots-menu="narrow"]) { @include menu-padding; } }
+@media (min-width: 992px) and (max-width: 1199.98px) { html[data-ocots-menu="wide"] { @include menu-padding; } }
 @media (max-width: 991.98px) {
   .ocots-sidebar-button { display: none; }
   // on a phone the title keeps its room: no separators, the language without its name
@@ -232,8 +263,8 @@ nav.page-navigation .nav-page i { display: none; }
 // the brand at the top of the menu (assets/chrome.html): the logo of the site or its
 // monogram, then its title. On a wide screen the bar no longer shows it, unless the menu is
 // folded; on a phone the menu is folded away and the bar keeps it.
-.ocots-brand { display: flex; align-items: center; gap: .6rem; margin: 1.1rem 0 .5rem;
-  padding: 0 .1rem; color: var(--ocots-page-text); font-size: 1rem; font-weight: 600;
+.ocots-brand { display: flex; align-items: center; justify-content: center; gap: .6rem;
+  margin: 24px 0; padding: 0 .1rem; text-align: center; color: var(--ocots-page-text); font-size: 1rem; font-weight: 600;
   line-height: 1.25; text-decoration: none; }
 .ocots-brand:hover { color: var(--ocots-link); text-decoration: none; }
 .ocots-brand-logo { flex: none; width: 32px; height: 32px; object-fit: contain; }
@@ -245,6 +276,15 @@ nav.page-navigation .nav-page i { display: none; }
     display: none; }
 }
 @media (max-width: 991.98px) { .ocots-brand { display: none; } }
+// 24px above the brand and 24px between it and the first rule of the menu: Quarto's padding
+// above the menu and the margin above that rule would add to it
+@media (min-width: 992px) {
+  html.ocots-brand-in-menu #quarto-sidebar { padding-top: 0; }
+  html.ocots-brand-in-menu #quarto-sidebar > .ocots-brand { padding-top: 0; padding-bottom: 0; }
+  html.ocots-brand-in-menu #quarto-sidebar .sidebar-menu-container { padding-top: 0; }
+  html.ocots-brand-in-menu #quarto-sidebar .sidebar-menu-container > ul { margin-top: 0 !important; }
+  html.ocots-brand-in-menu .sidebar-navigation li.sidebar-item-section:first-child { margin-top: 0; }
+}
 
 // the trail above the title (Quarto's breadcrumbs): the menu says it on a wide screen
 // (Quarto gives it d-lg-block, which is !important)

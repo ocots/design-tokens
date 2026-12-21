@@ -35,6 +35,7 @@ var OCOTS_STRINGS = {
     language: "Langue de la page", expand: "Tout déplier", collapse: "Tout replier",
     appearance: "Apparence", close: "Fermer", kept: "Gardé sur cet appareil",
     reset: "Réinitialiser", versions: "Versions de ce document",
+    madeWith: "Fait avec", and: "et",
     size: "Taille du texte", sizeSmall: "Petite", sizeNormal: "Normale", sizeLarge: "Grande",
     width: "Largeur du texte", widthNormal: "Normale", widthWide: "Large", widthFull: "Pleine",
     widthNormalHint: "Une ligne de longueur de lecture",
@@ -58,6 +59,7 @@ var OCOTS_STRINGS = {
     language: "Language of the page", expand: "Expand all", collapse: "Collapse all",
     appearance: "Appearance", close: "Close", kept: "Kept on this device",
     reset: "Reset", versions: "Versions of this document",
+    madeWith: "Made with", and: "and",
     size: "Size of the text", sizeSmall: "Small", sizeNormal: "Normal", sizeLarge: "Large",
     width: "Width of the text", widthNormal: "Normal", widthWide: "Wide", widthFull: "Full",
     widthNormalHint: "A line of reading length",
@@ -169,6 +171,27 @@ function ocotsFullTitle(href, titles, base) {
     top.appendChild(label);
     sidebar.insertBefore(top, sidebar.firstChild);
     root.classList.add("ocots-brand-in-menu");
+  }
+
+  // --- the footer, as in VitePress: how the site is made, then the copyright (the year of the
+  // page, else the current one; the author of the page, when it has one). Quarto's own footer
+  // (page-footer) is left alone: this one is added only when there is none.
+  var content = document.getElementById("quarto-content");
+  if (content && !document.querySelector("footer.footer")) {
+    var meta = function (name) {
+      var m = document.querySelector('meta[name="' + name + '"]');
+      return m ? m.content.trim() : "";
+    };
+    var year = (meta("dcterms.date").match(/^\d{4}/) || [String(new Date().getFullYear())])[0];
+    var author = meta("author");
+    var footer = document.createElement("footer");
+    footer.className = "ocots-footer";
+    footer.innerHTML = '<p>' + T.madeWith + ' <a href="https://quarto.org">Quarto</a> ' + T.and +
+      ' <a href="https://github.com/ocots/design-tokens">ocots-style</a></p>';
+    var copy = document.createElement("p");
+    copy.textContent = "\u00a9 " + year + (author ? " " + author : "") + ".";
+    footer.appendChild(copy);
+    content.after(footer);
   }
 
   // --- the search field: its placeholder, and the formulas of the results typeset. Quarto
