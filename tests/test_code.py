@@ -21,5 +21,17 @@ class TestInlineCode(unittest.TestCase):
         self.assertIn("color: var(--ocots-code-inline-text)", rule.group(2))
 
 
+class TestProofs(unittest.TestCase):
+    def test_the_title_does_not_move_when_the_proof_opens(self):
+        # regression (ocourses/demo-course.dev#112): the indentation was on [open] only,
+        # so "Proof." moved to the right at the first click
+        drawers = (Path(__file__).resolve().parents[1] / "quarto/_drawers.scss").read_text()
+        block = drawers[drawers.index(".ocots-proof {"):]
+        base = block[:block.index("> summary")]
+        self.assertIn("padding: .1rem 0 .1rem 1rem", base)
+        opened = re.search(r"&\[open\] \{([^>]*)", block).group(1)
+        self.assertNotIn("padding", opened)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -244,5 +244,136 @@ class TestLayoutAndOutline(unittest.TestCase):
         self.assertRegex(self.site, r"doc-toc\"\] > ul a \{ color: var\(--ocots-text-muted\);\s+border-left: 1px solid var\(--ocots-c-divider\)")
 
 
+class TestFoldedMenu(unittest.TestCase):
+    """The menu on the left reaches the bottom of the window, the bar shown or hidden."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.site = (ASSETS.parent / "quarto/ocots-site.scss").read_text()
+
+    def test_the_menu_follows_its_top_down_to_the_bottom(self):
+        # regression (ocourses/demo-course.dev#110): Headroom writes top: 0 when the bar
+        # hides; a height computed for a visible bar stopped the menu 64px above the bottom
+        rule = re.search(r"html body\.docked #quarto-sidebar \{([^}]*)\}", self.site).group(1)
+        self.assertIn("bottom: 0", rule)
+        self.assertNotIn("height: calc", rule)
+
+
+def fold_button(hidden: bool) -> dict:
+    """The fold button of chrome.html in a fake DOM, before and after a click (node)."""
+    harness = r"""
+var made = [], observers = [];
+function el(tag) {
+  var e = { tagName: tag.toUpperCase(), attrs: {}, children: [], dataset: {}, listeners: {},
+    classList: { add: function () {} },
+    setAttribute: function (k, v) { this.attrs[k] = String(v); },
+    getAttribute: function (k) { return this.attrs[k] || null; },
+    addEventListener: function (k, f) { this.listeners[k] = f; },
+    appendChild: function (c) { this.children.push(c); },
+    insertBefore: function (c) { this.children.unshift(c); },
+    querySelector: function () { return null; }, querySelectorAll: function () { return []; },
+    closest: function () { return { removeAttribute: function () {} }; } };
+  made.push(e); return e;
+}
+var root = el("html"); root.lang = "en"; if (HIDDEN) root.dataset.ocotsSidebar = "hidden";
+var container = el("div"), sidebar = el("nav");
+var document = { documentElement: root,
+  createElement: el,
+  querySelector: function (s) { return s === "#quarto-header .navbar-container" ? container : null; },
+  querySelectorAll: function () { return []; },
+  getElementById: function (id) { return id === "quarto-sidebar" ? sidebar : null; } };
+var localStorage = { setItem: function () {}, removeItem: function () {} };
+var window = { addEventListener: function () {}, location: { pathname: "/" } };
+function MutationObserver(f) { this.f = f; }
+MutationObserver.prototype.observe = function () { observers.push(this.f); };
+try { eval(SCRIPT); } catch (e) {}
+var b = made.filter(function (e) { return /ocots-sidebar-button/.test(e.className || ""); })[0];
+var snap = function () { return { html: b.innerHTML, expanded: b.attrs["aria-expanded"],
+  controls: b.attrs["aria-controls"] }; };
+var before = snap();
+b.listeners.click();
+observers.forEach(function (f) { f(); });
+process.stdout.write(JSON.stringify({ before: before, after: snap() }));
+"""
+    script = (ASSETS / "chrome.html").read_text()
+    script = script[script.index("<script>") + 8:script.rindex("</script>")]
+    code = (f"var SCRIPT = {json.dumps(script)}, HIDDEN = {json.dumps(hidden)};\n" + harness)
+    out = subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True)
+    return json.loads(out.stdout)
+
+
+LEFT, RIGHT = "M16 9l-3 3 3 3", "M13 9l3 3-3 3"
+
+
+@unittest.skipUnless(shutil.which("node"), "node is not installed")
+class TestFoldButton(unittest.TestCase):
+    """The fold button shows what a click does, and says the state of the menu (#47)."""
+
+    def test_an_open_menu_shows_a_chevron_to_the_left(self):
+        got = fold_button(hidden=False)
+        self.assertIn(LEFT, got["before"]["html"])
+        self.assertNotIn(RIGHT, got["before"]["html"])
+        self.assertEqual(got["before"]["expanded"], "true")
+        self.assertEqual(got["before"]["controls"], "quarto-sidebar")
+
+    def test_a_click_turns_it(self):
+        got = fold_button(hidden=False)
+        self.assertIn(RIGHT, got["after"]["html"])
+        self.assertEqual(got["after"]["expanded"], "false")
+
+    def test_a_folded_menu_shows_a_chevron_to_the_right(self):
+        got = fold_button(hidden=True)
+        self.assertIn(RIGHT, got["before"]["html"])
+        self.assertEqual(got["before"]["expanded"], "false")
+        self.assertIn(LEFT, got["after"]["html"])
+
+
+@unittest.skipUnless(shutil.which("node"), "node is not installed")
+class TestBrandInTheBar(unittest.TestCase):
+    """The brand of the bar takes the form that fits (ocotsBrandState, chrome.html) (#47)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.source = function((ASSETS / "chrome.html").read_text(), "ocotsBrandState")
+
+    def state(self, *args) -> str:
+        code = (self.source + "\nprocess.stdout.write(ocotsBrandState("
+                + ", ".join(json.dumps(a) for a in args) + "));")
+        return subprocess.run(["node", "-e", code], capture_output=True, text=True,
+                              check=True).stdout
+
+    def test_the_mark_and_the_title_when_they_fit(self):
+        self.assertEqual(self.state(150, 80, 300, True), "full")
+
+    def test_the_mark_alone_when_the_title_does_not_fit(self):
+        self.assertEqual(self.state(250, 80, 300, True), "compact")
+        self.assertEqual(self.state(250, 320, 300, True), "compact")
+
+    def test_the_title_alone_without_a_mark(self):
+        self.assertEqual(self.state(250, 80, 300, False), "text")
+
+
+class TestBrandLayout(unittest.TestCase):
+    """The search stays on the left; the brand follows it; the phone menu shows the brand."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.site = (ASSETS.parent / "quarto/ocots-site.scss").read_text()
+
+    def test_the_search_before_the_brand(self):
+        search = re.search(r"#quarto-header #quarto-search \{ order: (\d)", self.site)
+        brand = re.search(r"#quarto-header \.navbar-brand-container \{ order: (\d)", self.site)
+        self.assertLess(int(search.group(1)), int(brand.group(1)))
+
+    def test_the_compact_and_text_forms(self):
+        self.assertIn('[data-ocots-brand-state="compact"] .navbar-title', self.site)
+        self.assertIn('[data-ocots-brand-state="text"] .ocots-monogram', self.site)
+
+    def test_the_brand_at_the_top_of_the_phone_menu(self):
+        phone = re.search(r"@media \(max-width: 991\.98px\) \{ (\.ocots-brand|#quarto-sidebar > "
+                          r"\.ocots-brand) \{ display: (\w+)", self.site)
+        self.assertEqual(phone.group(2), "flex")
+
+
 if __name__ == "__main__":
     unittest.main()

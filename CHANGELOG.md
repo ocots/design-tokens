@@ -4,6 +4,21 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Changed
+
+- **Visible change**: the bar at the top reads [fold] [search] brand … tools: the search field stays in place whether the brand is in the bar (menu folded, phone) or in the menu. The brand of the bar has the mark of the menu (logo or monogram) before its title; when the title does not fit between the search field and the tools, only the mark is shown, and a site without a mark keeps its title (`ocotsBrandState`, `data-ocots-brand-state` = `full`, `compact`, `text`). The link keeps the title as its name. For ocourses/demo-course.dev#114, closes #47. Tests: `TestBrandInTheBar`, `TestBrandLayout`.
+- **Visible change**: on a phone, the opened menu shows the brand at its top (it was hidden there). Test: `TestCoursePages.test_the_brand_leaves_the_bar_only_on_a_wide_screen_with_the_menu`, which asserted the former behaviour.
+
+### Fixed
+
+- **Visible change**: the button that folds the menu shows what a click does, a chevron to the left when the menu is open, to the right when it is folded, and says the state of the menu (`aria-expanded`, `aria-controls`). For ocourses/demo-course.dev#114. Test: `TestFoldButton` (the script in a fake DOM, run by node).
+- **Visible change**: the menu on the left goes down to the bottom of the window when the bar at the top hides (Headroom writes `top: 0`; the height computed for a visible bar stopped it 64px short). For ocourses/demo-course.dev#110. Test: `TestFoldedMenu`.
+- **Visible change**: the title of a closed proof (or solution) has the indentation of the open one: it no longer moves to the right at the first click. For ocourses/demo-course.dev#112. Test: `TestProofs`.
+
+---
+
 ## v0.15.0 — 2026-12-21
 
 ### Changed
