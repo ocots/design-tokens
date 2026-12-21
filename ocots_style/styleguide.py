@@ -65,7 +65,14 @@ href="#">Short</a></li><li class="nav-item"><a class="nav-link" href="#">Complet
 <div class="ocots-control-host"></div>
 <div class="ocots-toolbar"><button type="button">Expand all</button>
 <button type="button">Collapse all</button></div>
-<p class="ocots-caption"><strong>Figure 1.</strong> A caption, and <a href="#">a link</a>.</p>
+<div class="ocots-figure"><p>(a figure)</p>
+<div class="ocots-caption"><strong>Figure 1.</strong> A caption, and <a href="#">a link</a>.</div>
+<details class="ocots-making-of" open><summary>Behind the scenes</summary>
+<div class="ocots-making-of-body"><div class="ocots-making-of-part">
+<p class="ocots-making-of-title">Experiment</p><p><code>code/experiments/sample.jl</code></p></div>
+<div class="ocots-making-of-part"><p class="ocots-making-of-title">Data</p>
+<ul class="ocots-making-of-data"><li><a href="#">sample.csv</a>
+<span class="ocots-making-of-rows">120 rows</span></li></ul></div></div></details></div>
 <div class="ocots-rv-bar"><code>thm:sample</code> · Theorem 1.4 · <span class="ocots-rv-view">article</span>
 full · <span class="ocots-rv-view">site</span> full</div>
 <div class="ocots-rv-page"><p><strong>Draft:</strong> not in the public edition.</p></div>
