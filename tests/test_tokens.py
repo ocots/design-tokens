@@ -135,6 +135,12 @@ class TestTokens(unittest.TestCase):
             self.assertEqual(tok.component_colour("heading-number", theme),
                              tok.component_colour("heading", theme))
 
+    def test_institution_logos_stay_on_paper_in_both_themes(self):
+        # the logos are drawn for white paper, in the dark theme too
+        tok = load()
+        for theme in ("light", "dark"):
+            self.assertEqual(tok.component_colour("logo-bg", theme), "#ffffff")
+
 
 class TestLint(unittest.TestCase):
     def test_the_repository_follows_the_tokens(self):

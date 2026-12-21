@@ -28,6 +28,30 @@ class TestSlides(unittest.TestCase):
         self.assertIn('"16:9": Math.round(height * 16 / 9)', self.script)
         self.assertIn('"4:3": Math.round(height * 4 / 3)', self.script)
 
+    def test_the_title_slide_is_centred(self):
+        title = self.style.split("// the title slide", 1)[1].split(".reveal .ocots-box", 1)[0]
+        self.assertIn(".reveal #title-slide { text-align: center;", title)
+        self.assertNotRegex(title, r"#title-slide[^{}]*\{[^{}]*text-align: left")
+        for selector in (".title", ".subtitle", ".quarto-title-authors"):
+            rule = re.search(re.escape(selector) + r"[^{}]*\{[^{}]*text-align: center", title)
+            self.assertIsNotNone(rule, selector)
+        self.assertRegex(title, r"margin:\s*0 auto 1\.1em")
+        title_rule = re.search(r"\.reveal #title-slide \{([^}]*)", title)
+        self.assertIsNotNone(title_rule)
+        # reveal.js already centres this slide vertically (its class center): no padding here
+        self.assertNotIn("padding-top", title_rule.group(1))
+
+    def test_the_title_logos_are_a_centred_row_on_paper(self):
+        self.assertIn(".reveal #title-slide .ocots-title-logos", self.style)
+        row = re.search(r"\.reveal #title-slide \.ocots-title-logos \{([^}]*)", self.style)
+        self.assertIsNotNone(row)
+        for declaration in ("display: flex", "justify-content: center", "align-items: center"):
+            self.assertIn(declaration, row.group(1))
+        logo = re.search(r"\.reveal #title-slide \.ocots-title-logo \{([^}]*)", self.style)
+        self.assertIsNotNone(logo)
+        for declaration in ("object-fit: contain", "background: var(--ocots-logo-bg)"):
+            self.assertIn(declaration, logo.group(1))
+
 
 if __name__ == "__main__":
     unittest.main()

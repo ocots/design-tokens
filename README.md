@@ -107,7 +107,7 @@ written by the engine of the courses in every page. This is a contract: its form
 
 ### The slides
 
-The slides take the sizes of the template's beamer slides: 24px for a slide of 1280×720. The project's filter may write the part or section in small above the title of a slide (`<span class="ocots-slide-crumb">` first in the `h2`).
+The slides take the sizes of the template's beamer slides: 24px for a slide of 1280×720. The project's filter may write the part or section in small above the title of a slide (`<span class="ocots-slide-crumb">` first in the `h2`). On the title slide, the project's title partial may write institutional logos as `<div class="ocots-title-logos"><img class="ocots-title-logo" …></div>`: they form a centred row and stay on white paper in the dark theme too.
 
 A button at the bottom left (and the key R) switches between 16:9 and 4:3: the same slides at the same height, so the same size of text. The project's format is the default; the reader's choice is kept on the device (key `ocots-slides-ratio`).
 

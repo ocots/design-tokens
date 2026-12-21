@@ -4,6 +4,18 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Changed
+
+- **Visible change**: the title slide of the reveal.js slides is centred horizontally and vertically (title, short rule, subtitle and author), instead of aligned on the left and pushed down as a beamer title page. For ocourses/demo-course.dev#69. Test: `TestSlides.test_the_title_slide_is_centred`.
+
+### Added
+
+- Institutional logos on the title slide: a project may write `.ocots-title-logos` with `.ocots-title-logo` images; they form a centred horizontal row and stay on white paper in the dark theme too (new component token `logo-bg`, constant across themes). For ocourses/demo-course.dev#69. Tests: `TestSlides.test_the_title_logos_are_a_centred_row_on_paper`, `TestTokens.test_institution_logos_stay_on_paper_in_both_themes`.
+
+---
+
 ## v0.14.0 — 2026-12-21
 
 ### Added
