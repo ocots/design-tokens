@@ -6,7 +6,8 @@
 //   - on the right, in this order: the versions of the site, when it is published in
 //     versions; the languages of the page; one button that expands or collapses every
 //     foldable block; the palette, which opens the window "Appearance" (model, size and width of
-//     the text, width of the menu, form of the boxes); then the light/dark switch, and GitHub last.
+//     the text, pinning of the bar at the top, width of the menu, form of the boxes); then the
+//     light/dark switch, and GitHub last.
 // Its texts follow the language of the page (<html lang>): OCOTS_STRINGS, French or English.
 //
 // The brand (the title of the site, and its logo when it has one) goes to the top of the
@@ -41,6 +42,9 @@ var OCOTS_STRINGS = {
     widthNormalHint: "Une ligne de longueur de lecture",
     widthWideHint: "Un texte plus large, les menus aux bords",
     widthFullHint: "Le texte prend toute la place entre les menus",
+    navbar: "Barre du haut", navbarAuto: "Automatique", navbarPinned: "Épinglée",
+    navbarAutoHint: "Se masque pendant la descente et revient à la remontée",
+    navbarPinnedHint: "Reste visible pendant la lecture",
     model: "Modèle", modelPoly: "Poly", modelDocs: "Docs", modelSobre: "Sobre",
     modelPolyHint: "L'aspect du polycopié : sa police, des encadrés à filet",
     modelDocsHint: "L'aspect d'une documentation : Barlow, des encadrés teintés",
@@ -65,6 +69,9 @@ var OCOTS_STRINGS = {
     widthNormalHint: "A line of reading length",
     widthWideHint: "A wider text, the menus at the edges",
     widthFullHint: "The text takes all the room between the menus",
+    navbar: "Top bar", navbarAuto: "Automatic", navbarPinned: "Pinned",
+    navbarAutoHint: "Hides on the way down and returns on the way up",
+    navbarPinnedHint: "Stays visible while reading",
     model: "Model", modelPoly: "Notes", modelDocs: "Docs", modelSobre: "Sober",
     modelPolyHint: "The look of the lecture notes, their font and ruled boxes",
     modelDocsHint: "The look of a documentation, Barlow and tinted boxes",
@@ -112,7 +119,8 @@ function ocotsFullTitle(href, titles, base) {
   var lang = (root.lang || "en").slice(0, 2).toLowerCase();
   var T = OCOTS_STRINGS[lang] || OCOTS_STRINGS.en;
   var KEYS = [["ocotsModel", "ocots-model"], ["ocotsSize", "ocots-size"],
-              ["ocotsLayout", "ocots-layout"], ["ocotsMenu", "ocots-menu"], ["ocotsBoxes", "ocots-boxes"]];
+              ["ocotsLayout", "ocots-layout"], ["ocotsNavbar", "ocots-navbar"],
+              ["ocotsMenu", "ocots-menu"], ["ocotsBoxes", "ocots-boxes"]];
   // the settings of the window Appearance
   var store = function (key, value) {
     try { value ? localStorage.setItem(key, value) : localStorage.removeItem(key); } catch (e) {}
@@ -380,6 +388,8 @@ function ocotsFullTitle(href, titles, base) {
   group(T.width, "ocotsLayout", "ocots-layout", [
     ["", T.widthNormal, T.widthNormalHint], ["wide", T.widthWide, T.widthWideHint],
     ["full", T.widthFull, T.widthFullHint]]);
+  group(T.navbar, "ocotsNavbar", "ocots-navbar", [
+    ["", T.navbarAuto, T.navbarAutoHint], ["pinned", T.navbarPinned, T.navbarPinnedHint]]);
   if (sidebar) group(T.menu, "ocotsMenu", "ocots-menu", [
     ["narrow", T.menuNarrow, T.menuNarrowHint], ["", T.menuNormal, T.menuNormalHint],
     ["wide", T.menuWide, T.menuWideHint]]);

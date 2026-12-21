@@ -92,6 +92,7 @@ table.ocots-tokens td.ocots-sample-light, table.ocots-tokens td.ocots-sample-dar
   border-bottom: 1px solid var(--ocots-navbar-border); min-height: var(--ocots-navbar-height);
   padding-top: 0; padding-bottom: 0; }
 #quarto-header .navbar-title { color: var(--ocots-navbar-text); font-weight: 600; font-size: 1rem; }
+html[data-ocots-navbar="pinned"] #quarto-header.headroom--unpinned { transform: translateY(0%); }
 // in a row: [fold] title [search] ........ versions, languages, expand, palette | light/dark | GitHub
 #quarto-header .navbar-container { flex-wrap: nowrap; }
 #quarto-header .ocots-sidebar-button { order: 0; }
@@ -196,6 +197,10 @@ html[data-ocots-sidebar="hidden"] { --layout-left: 0px; }
     width: var(--layout-left); height: calc(100vh - var(--ocots-navbar-height)); z-index: 3; }
   html body.docked #quarto-margin-sidebar { position: fixed; right: 0; top: var(--ocots-navbar-height);
     width: var(--layout-right); }
+  html[data-ocots-navbar="pinned"] body.docked #quarto-sidebar,
+  html[data-ocots-navbar="pinned"] body.docked #quarto-margin-sidebar {
+    top: var(--ocots-navbar-height) !important;
+    max-height: calc(100vh - var(--ocots-navbar-height)) !important; }
   #quarto-sidebar .sidebar-menu-container { white-space: normal; min-width: 0; }
   #quarto-margin-sidebar { padding-right: 1rem; }
 }
