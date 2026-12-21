@@ -4,6 +4,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Added
+
+- The bar at the top in the window Appearance: « Top bar » (automatic, pinned), kept on the device (`ocots-navbar`, `data-ocots-navbar`), applied before the first paint and forgotten by Reset. The automatic bar hides on the way down as before; the pinned one stays visible, and the menu and the outline stay under it instead of rising while reading. Tests: `TestPinnedNavbar`.
+
+---
+
 ## v0.13.0 — 2026-12-21
 
 ### Added

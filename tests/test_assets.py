@@ -53,7 +53,8 @@ class TestChrome(unittest.TestCase):
     def test_the_settings_are_applied_before_the_first_paint(self):
         early = (ASSETS / "color-scheme.html").read_text()
         keys = settings(self.script)
-        self.assertEqual(keys, {"ocots-model", "ocots-size", "ocots-layout", "ocots-menu", "ocots-boxes"})
+        self.assertEqual(keys, {"ocots-model", "ocots-size", "ocots-layout", "ocots-navbar",
+                                "ocots-menu", "ocots-boxes"})
         for key in keys:
             self.assertIn(f'"{key}"', early)
 
@@ -93,6 +94,38 @@ class TestMenuWidth(unittest.TestCase):
         tokens = (ASSETS.parent / "tokens.toml").read_text()
         for name in ("tablet", "narrow", "wide"):
             self.assertIn(f"sidebar-width-{name} = ", tokens)
+
+
+class TestPinnedNavbar(unittest.TestCase):
+    """The bar at the top in the window Appearance (chrome.html): automatic or pinned."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.script = (ASSETS / "chrome.html").read_text()
+        cls.early = (ASSETS / "color-scheme.html").read_text()
+        cls.site = (ASSETS.parent / "quarto/ocots-site.scss").read_text()
+
+    def test_the_setting_is_in_the_window(self):
+        self.assertIn('group(T.navbar, "ocotsNavbar", "ocots-navbar"', self.script)
+        self.assertIn('["", T.navbarAuto, T.navbarAutoHint]', self.script)
+        self.assertIn('["pinned", T.navbarPinned, T.navbarPinnedHint]', self.script)
+
+    def test_reset_forgets_it(self):
+        self.assertIn('["ocotsNavbar", "ocots-navbar"]', self.script)
+
+    def test_it_is_applied_before_the_first_paint(self):
+        self.assertIn('["ocots-navbar", "ocotsNavbar"]', self.early)
+
+    def test_the_pinned_bar_does_not_slide_away(self):
+        self.assertIn('html[data-ocots-navbar="pinned"] #quarto-header.headroom--unpinned '
+                      '{ transform: translateY(0%); }', self.site)
+
+    def test_the_menu_and_the_outline_do_not_rise(self):
+        selector = ('html[data-ocots-navbar="pinned"] body.docked #quarto-sidebar,\n'
+                    '  html[data-ocots-navbar="pinned"] body.docked #quarto-margin-sidebar')
+        self.assertIn(selector, self.site)
+        self.assertIn('top: var(--ocots-navbar-height) !important;', self.site)
+        self.assertIn('max-height: calc(100vh - var(--ocots-navbar-height)) !important;', self.site)
 
 
 class TestModelSetting(unittest.TestCase):
