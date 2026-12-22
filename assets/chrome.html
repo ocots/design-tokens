@@ -36,7 +36,7 @@ var OCOTS_STRINGS = {
     language: "Langue de la page", expand: "Tout déplier", collapse: "Tout replier",
     appearance: "Apparence", close: "Fermer", kept: "Gardé sur cet appareil",
     reset: "Réinitialiser", versions: "Versions de ce document",
-    madeWith: "Fait avec", and: "et",
+    madeWith: "Fait avec", and: "et", licensed: "Contenu sous licence",
     size: "Taille du texte", sizeSmall: "Petite", sizeNormal: "Normale", sizeLarge: "Grande",
     width: "Largeur du texte", widthNormal: "Normale", widthWide: "Large", widthFull: "Pleine",
     widthNormalHint: "Une ligne de longueur de lecture",
@@ -63,7 +63,7 @@ var OCOTS_STRINGS = {
     language: "Language of the page", expand: "Expand all", collapse: "Collapse all",
     appearance: "Appearance", close: "Close", kept: "Kept on this device",
     reset: "Reset", versions: "Versions of this document",
-    madeWith: "Made with", and: "and",
+    madeWith: "Made with", and: "and", licensed: "Content licensed under",
     size: "Size of the text", sizeSmall: "Small", sizeNormal: "Normal", sizeLarge: "Large",
     width: "Width of the text", widthNormal: "Normal", widthWide: "Wide", widthFull: "Full",
     widthNormalHint: "A line of reading length",
@@ -120,6 +120,21 @@ function ocotsFullTitle(href, titles, base) {
     }
   }
   return null;
+}
+// The line of the footer that states the license of the content, from the element
+// <link rel="license" href="..." title="CC BY 4.0"> of the page, or null without one (or
+// without its name). The words before the name are in the language of the page (label).
+function ocotsLicense(link, label) {
+  var name = link ? (link.getAttribute("title") || "").trim() : "";
+  if (!name) return null;
+  var p = document.createElement("p");
+  p.className = "ocots-license";
+  var a = document.createElement("a");
+  a.href = link.getAttribute("href");
+  a.rel = "license";
+  a.textContent = name;
+  p.append(label + " ", a, ".");
+  return p;
 }
 (function () {
   var root = document.documentElement;
@@ -239,7 +254,8 @@ function ocotsFullTitle(href, titles, base) {
   }
 
   // --- the footer, as in VitePress: how the site is made, then the copyright (the year of the
-  // page, else the current one; the author of the page, when it has one). Quarto's own footer
+  // page, else the current one; the author of the page, when it has one), then the license of the
+  // content when the page states one (<link rel="license" href="..." title="CC BY 4.0">). Quarto's own footer
   // (page-footer) is left alone: this one is added only when there is none.
   var content = document.getElementById("quarto-content");
   if (content && !document.querySelector("footer.footer")) {
@@ -256,6 +272,8 @@ function ocotsFullTitle(href, titles, base) {
     var copy = document.createElement("p");
     copy.textContent = "\u00a9 " + year + (author ? " " + author : "") + ".";
     footer.appendChild(copy);
+    var license = ocotsLicense(document.querySelector('link[rel~="license"]'), T.licensed);
+    if (license) footer.appendChild(license);
     content.after(footer);
   }
 

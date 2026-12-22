@@ -329,6 +329,43 @@ class TestFoldButton(unittest.TestCase):
 
 
 @unittest.skipUnless(shutil.which("node"), "node is not installed")
+class TestLicense(unittest.TestCase):
+    """The license of the content in the footer (ocotsLicense, chrome.html), run by node with
+    the few methods of the DOM it calls."""
+
+    DOM = """
+    var document = { createElement: function (tag) {
+      return { tag: tag, children: [], append: function () {
+        this.children.push.apply(this.children, arguments); } }; } };
+    var link = function (attributes) {
+      return attributes && { getAttribute: function (k) { return attributes[k] || null; } }; };
+    """
+
+    def license(self, attributes, label="Contenu sous licence"):
+        source = function((ASSETS / "chrome.html").read_text(), "ocotsLicense")
+        code = (self.DOM + source + "\nprocess.stdout.write(JSON.stringify(ocotsLicense(link("
+                + json.dumps(attributes) + "), " + json.dumps(label) + ")));")
+        return json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True,
+                                         check=True).stdout)
+
+    def test_the_name_links_to_the_license(self):
+        got = self.license({"title": "CC BY 4.0", "href": "https://example.org/by"})
+        before, a, after = got["children"]
+        self.assertEqual((before, a["textContent"], after),
+                         ("Contenu sous licence ", "CC BY 4.0", "."))
+        self.assertEqual((a["tag"], a["href"], a["rel"]), ("a", "https://example.org/by", "license"))
+
+    def test_a_page_without_a_license_has_no_line(self):
+        self.assertIsNone(self.license(None))
+        self.assertIsNone(self.license({"href": "https://example.org/by"}))
+
+    def test_the_words_exist_in_each_language(self):
+        chrome = (ASSETS / "chrome.html").read_text()
+        for language in ("fr", "en"):
+            self.assertIn("licensed", strings(chrome)[language])
+
+
+@unittest.skipUnless(shutil.which("node"), "node is not installed")
 class TestBrandInTheBar(unittest.TestCase):
     """The brand of the bar takes the form that fits (ocotsBrandState, chrome.html) (#47)."""
 

@@ -4,6 +4,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Added
+
+- **Visible change**, only on a site that states a license: a third line in the footer, « Contenu sous licence CC BY 4.0. » or "Content licensed under CC BY 4.0.", with a link to it, when the page has `<link rel="license" href="…" title="CC BY 4.0">` in its head. Without that element, nothing changes. For ocourses/demo-course.dev#106. Test: `TestLicense` (run by node).
+
+---
+
 ## v0.16.0 — 2026-12-21
 
 ### Changed

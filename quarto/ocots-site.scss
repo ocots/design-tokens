@@ -36,8 +36,9 @@ mjx-container[display="true"] { display: block; max-width: 100%; overflow-x: aut
 #quarto-margin-sidebar nav[role="doc-toc"] > ul a.active { color: var(--ocots-page-text); font-weight: 600;
   border-left-color: var(--ocots-link); box-shadow: -1px 0 0 var(--ocots-link); transition: color .25s; }
 
-// the footer (assets/chrome.html), as in VitePress: a rule, then two centred lines in grey, across the
-// whole width of the page; the menu, fixed, covers its left end
+// the footer (assets/chrome.html), as in VitePress: a rule, then centred lines in grey (how the
+// site is made, the copyright, the license when the page states one), across the whole width of
+// the page; the menu, fixed, covers its left end
 .ocots-footer { border-top: 1px solid var(--ocots-c-divider); padding: 2rem 1.5rem; text-align: center;
   color: var(--ocots-text-muted); font-size: .85rem; line-height: 1.6; margin-top: 3rem;
   p { margin: 0; } a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
