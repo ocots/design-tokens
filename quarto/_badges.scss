@@ -6,6 +6,7 @@
   text-decoration: none; white-space: nowrap; vertical-align: .1em;
 }
 .ocots-lean-badge { color: var(--ocots-badge-lean-text); background: var(--ocots-badge-lean-bg); }
+a.ocots-lean-badge:hover { color: var(--ocots-badge-lean-text); text-decoration: underline; }
 .ocots-slide-link, .ocots-site-link { color: var(--ocots-slide-link-text);
   border: 1px solid var(--ocots-button-border); }
 .ocots-slide-link:hover, .ocots-site-link:hover { color: var(--ocots-slide-link-hover);

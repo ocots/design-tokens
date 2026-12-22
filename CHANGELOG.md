@@ -4,6 +4,15 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Added
+
+- The block "Explorer" under a statement: its proof, its models and its counter-models, each as a text and in Lean, with a menu and two tabs (`quarto/_explorer.scss`, `assets/explorer.html`, contract in `tests/fixtures/explorer.html`). Nothing changes on a site whose pages have no `details.ocots-explorer`. For ocourses/demo-course.dev#46. Test: `tests/test_explorer.py`.
+- A Lean badge may be a link: it is underlined under the pointer.
+
+---
+
 ## v0.17.0 — 2026-12-22
 
 ### Added

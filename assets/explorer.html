@@ -1,0 +1,218 @@
+<script>
+// The block "Explorer" under a statement: its proof, its models and its counter-models, each as
+// a text and in Lean. The page holds everything in sequence (details.ocots-explorer, the contract
+// is tests/fixtures/explorer.html) and stays readable without this script, which makes of it a menu
+// (a list on a wide block, a dropdown on a narrow one) and two tabs, Text and Lean. The tab
+// chosen stays when the entry changes.
+
+// The entries of the menu, by group, in the order of the page: [{group, items: [index]}].
+// An entry without a group stands alone.
+function ocotsExplorerGroups(groups) {
+  var out = [];
+  groups.forEach(function (group, i) {
+    var last = out[out.length - 1];
+    if (group && last && last.group === group) last.items.push(i);
+    else out.push({ group: group || "", items: [i] });
+  });
+  return out;
+}
+
+// The pane shown for an entry: the one of the tab chosen, or the only one it has.
+function ocotsExplorerPane(panes, wanted) {
+  return panes.indexOf(wanted) >= 0 ? wanted : panes[0];
+}
+
+(function () {
+  if (typeof document === "undefined") return;
+  var FR = /^fr/i.test(document.documentElement.lang);
+  var NAMES = { text: FR ? "Texte" : "Text", lean: "Lean" };
+  var MENU = FR ? "Contenu" : "Content";
+  var blocks = [];
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  // the children of an element with a class (an entry may hold tabs or drawers of its own)
+  function children(parent, cls) {
+    return Array.prototype.filter.call(parent.children, function (c) { return c.classList.contains(cls); });
+  }
+
+  function setup(block, n) {
+    var body = children(block, "ocots-explorer-body")[0];
+    var items = body ? children(body, "ocots-explorer-item") : [];
+    if (!items.length) return;
+    var panes = items.map(function (item) {
+      var p = {};
+      ["text", "lean"].forEach(function (k) {
+        var pane = children(item, "ocots-explorer-" + k)[0];
+        if (pane) p[k] = pane;
+      });
+      return p;
+    });
+    var names = items.map(function (item) {
+      var name = children(item, "ocots-explorer-name")[0];
+      return name ? { long: name, short: item.dataset.menu || name.textContent } : { short: item.dataset.menu || "" };
+    });
+    var current = 0, wanted = "text";
+
+    // --- the menu, twice: CSS shows the one that fits (the other is hidden to everyone)
+    var nav = el("nav", "ocots-explorer-menu");
+    nav.setAttribute("aria-label", MENU);
+    var select = el("select", "ocots-explorer-select");
+    select.setAttribute("aria-label", MENU);
+    var buttons = [];
+    ocotsExplorerGroups(items.map(function (i) { return i.dataset.group; })).forEach(function (g) {
+      var list = nav, options = select;
+      if (g.group) {
+        var title = el("p", "ocots-explorer-group", g.group);
+        title.id = "ocots-explorer-" + n + "-" + g.items[0];
+        list = el("div", "ocots-explorer-entries");
+        list.setAttribute("role", "group");
+        list.setAttribute("aria-labelledby", title.id);
+        nav.append(title, list);
+        options = el("optgroup");
+        options.label = g.group;
+        select.append(options);
+      }
+      g.items.forEach(function (i) {
+        var b = el("button", "ocots-explorer-entry", names[i].short);
+        b.type = "button";
+        b.addEventListener("click", function () { show(i); });
+        buttons[i] = b;
+        list.append(b);
+        var o = el("option", "", names[i].short);
+        o.value = i;
+        options.append(o);
+      });
+    });
+    select.addEventListener("change", function () { show(+select.value); });
+
+    // --- the tabs: left and right arrows go from one to the other
+    var tabs = el("div", "ocots-explorer-tabs");
+    tabs.setAttribute("role", "tablist");
+    var tab = {};
+    ["text", "lean"].forEach(function (k) {
+      var b = tab[k] = el("button", "ocots-explorer-tab", NAMES[k]);
+      b.type = "button";
+      b.id = "ocots-explorer-" + n + "-" + k;
+      b.setAttribute("role", "tab");
+      b.addEventListener("click", function () { wanted = k; show(current); });
+      b.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        e.preventDefault();
+        wanted = k === "text" ? "lean" : "text";
+        show(current);
+        tab[wanted].focus();
+      });
+      tabs.append(b);
+    });
+    panes.forEach(function (p, i) {
+      Object.keys(p).forEach(function (k) {
+        p[k].id = p[k].id || "ocots-explorer-" + n + "-" + i + "-" + k;
+      });
+    });
+
+    function show(i, pane) {
+      current = i;
+      if (pane) wanted = pane;
+      var kinds = Object.keys(panes[i]);
+      var shown = ocotsExplorerPane(kinds, wanted);
+      items.forEach(function (item, j) { item.hidden = j !== i; });
+      buttons.forEach(function (b, j) {
+        if (j === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+      });
+      select.value = i;
+      tabs.hidden = kinds.length < 2;
+      kinds.forEach(function (k) {
+        var p = panes[i][k];
+        p.hidden = k !== shown;
+        if (kinds.length > 1) {
+          p.setAttribute("role", "tabpanel");
+          p.setAttribute("aria-labelledby", tab[k].id);
+          tab[k].setAttribute("aria-controls", p.id);
+        }
+        tab[k].setAttribute("aria-selected", k === shown ? "true" : "false");
+        tab[k].tabIndex = k === shown ? 0 : -1;
+      });
+    }
+
+    var content = el("div", "ocots-explorer-content");
+    content.append(tabs);
+    items.forEach(function (item) { content.append(item); });
+    var layout = el("div", "ocots-explorer-layout");
+    layout.append(nav, select, content);
+    body.append(layout);
+    block.classList.add("ocots-explorer-ready");
+    var first = items.findIndex(function (i) { return "selected" in i.dataset; });
+    show(Math.max(first, 0));
+    blocks.push({ block: block, items: items, show: show });
+  }
+
+  document.querySelectorAll("details.ocots-explorer").forEach(setup);
+  if (!blocks.length) return;
+
+  // Open the block on an entry (its data-item), or on what holds an element.
+  function open(b, i, pane) {
+    b.show(i, pane);
+    b.block.open = true;
+  }
+  function reveal(target) {
+    for (var k = 0; k < blocks.length; k++) {
+      var b = blocks[k];
+      for (var i = 0; i < b.items.length; i++) {
+        if (b.items[i].contains(target)) {
+          open(b, i, target.closest(".ocots-explorer-lean") ? "lean" : "text");
+          // an entry: the whole block, with its menu
+          (target === b.items[i] ? b.block : target).scrollIntoView();
+          return;
+        }
+      }
+    }
+  }
+
+  // --- the badge Lean of a statement or of an example: a link to the block, with the entry
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest("a[data-explorer-item]");
+    if (!link) return;
+    var id = decodeURIComponent(link.getAttribute("href").replace(/^[^#]*#/, ""));
+    blocks.forEach(function (b) {
+      if (b.block.id !== id) return;
+      event.preventDefault();
+      var i = b.items.findIndex(function (item) { return item.dataset.item === link.dataset.explorerItem; });
+      open(b, Math.max(i, 0), "lean");
+      b.block.scrollIntoView({ block: "nearest" });
+      b.block.querySelector("summary").focus({ preventScroll: true });
+    });
+  });
+
+  // --- a link to something inside a block (an equation of a proof, a counter-model found by the
+  // search): the block opens on it
+  function hash() {
+    var id = decodeURIComponent(window.location.hash.slice(1));
+    var target = id && document.getElementById(id);
+    if (target) reveal(target);
+  }
+  window.addEventListener("hashchange", hash);
+  document.addEventListener("click", function (event) {  // the same address again: no hashchange
+    var a = event.target.closest("a[href]");
+    if (a && a.hash && a.hash === window.location.hash && a.pathname === window.location.pathname) {
+      setTimeout(hash, 0);
+    }
+  });
+  hash();
+  // at the first load the formulas are typeset after this, and move the page: once more when they
+  // are, unless the reader has begun to scroll
+  var moved = false;
+  ["wheel", "touchmove", "keydown", "pointerdown"].forEach(function (e) {
+    window.addEventListener(e, function () { moved = true; }, { once: true, passive: true });
+  });
+  window.addEventListener("load", function () {
+    var ready = window.MathJax && MathJax.startup && MathJax.startup.promise;
+    Promise.resolve(ready).then(function () { if (!moved) setTimeout(hash, 0); });
+  });
+}());
+</script>
