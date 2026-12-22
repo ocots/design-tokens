@@ -60,6 +60,14 @@ href="#">Short</a></li><li class="nav-item"><a class="nav-link" href="#">Complet
 <p class="ocots-code-data">Data: <code>data/sample.csv</code></p>
 <div class="sourceCode"><pre class="sourceCode"><code>theorem sample (x : ℝ) : x + 0 = x := by
   simp</code></pre></div></details>
+<details class="ocots-fold ocots-explorer" id="explorer-sample" open><summary>Explore</summary>
+<div class="ocots-explorer-body">
+<div class="ocots-explorer-item" data-item="sample"><p class="ocots-explorer-name">Statement</p>
+<div class="ocots-explorer-text"><p>A statement, as a text.</p></div>
+<div class="ocots-explorer-lean"><pre><code>theorem sample (x : ℝ) : x + 0 = x</code></pre></div></div>
+<div class="ocots-explorer-item" data-item="model" data-group="Models" data-menu="A model">
+<p class="ocots-explorer-name">Model: A model</p>
+<div class="ocots-explorer-text"><p>A model, without Lean.</p></div></div></div></details>
 <div class="ocots-lean-note"><p>How the formal statement differs: a lean-note.</p></div>
 <div class="ocots-status"><p><strong>Working version 0.1.0</strong> · follows the conventions v0.1.0</p></div>
 <div class="ocots-control-host"></div>

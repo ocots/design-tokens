@@ -113,7 +113,15 @@ A button at the bottom left (and the key R) switches between 16:9 and 4:3: the s
 
 ### The components
 
-The styles apply to the HTML of the ocots components, which the project's filters write: boxes `.ocots-box` with a `.ocots-box-title` (`.ocots-box-name`, `.ocots-box-actions`) and a `.ocots-box-body`, a class per kind (`.ocots-theorem`, `.ocots-definition`, `.ocots-remark`…); drawers `details.ocots-fold` (`.ocots-proof`, `.ocots-code`); cross-references `a.ocots-ref`; badges `.ocots-lean-badge`; the status line of a work `.ocots-status` (before the abstract); the review build `.ocots-rv-*`. The style guide shows each of them.
+The styles apply to the HTML of the ocots components, which the project's filters write: boxes `.ocots-box` with a `.ocots-box-title` (`.ocots-box-name`, `.ocots-box-actions`) and a `.ocots-box-body`, a class per kind (`.ocots-theorem`, `.ocots-definition`, `.ocots-remark`…); drawers `details.ocots-fold` (`.ocots-proof`, `.ocots-code`); the block "Explorer" under a statement, `details.ocots-explorer` (next paragraph); cross-references `a.ocots-ref`; badges `.ocots-lean-badge`; the status line of a work `.ocots-status` (before the abstract); the review build `.ocots-rv-*`. The style guide shows each of them.
+
+**The block "Explorer"** (`quarto/_explorer.scss`, `assets/explorer.html`) gathers under a statement its proof, its models and its counter-models, each as a text and in Lean. The project's filter writes the entries in sequence, with the HTML of `tests/fixtures/explorer.html`, checked by `tests/test_explorer.py`: this is a contract. The script makes of them a menu on the left (a dropdown in a narrow block) and two tabs, Text and Lean; the tab chosen stays when the entry changes. Without the script everything is readable in sequence. An entry (`.ocots-explorer-item`) has:
+
+- `data-item`, its name: a badge `<a class="ocots-lean-badge" href="#<id of the block>" data-explorer-item="<name>">` opens the block on that entry, on the tab Lean;
+- `data-group` and `data-menu` (optional), its group and its text in the menu, by default its `.ocots-explorer-name`; `data-selected` on the entry shown first;
+- a `.ocots-explorer-text`, a `.ocots-explorer-lean`, or both: with one of them there are no tabs.
+
+A link to an anchor inside a block opens it on the entry that holds it. To load the script, add `design-tokens/assets/explorer.html` to `include-after-body`.
 
 ## In a VitePress project
 
