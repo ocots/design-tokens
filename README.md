@@ -113,7 +113,7 @@ A button at the bottom left (and the key R) switches between 16:9 and 4:3: the s
 
 ### The components
 
-The styles apply to the HTML of the ocots components, which the project's filters write: boxes `.ocots-box` with a `.ocots-box-title` (`.ocots-box-name`, `.ocots-box-actions`) and a `.ocots-box-body`, a class per kind (`.ocots-theorem`, `.ocots-definition`, `.ocots-remark`…); drawers `details.ocots-fold` (`.ocots-proof`, `.ocots-code`); the block "Explorer" under a statement, `details.ocots-explorer` (next paragraph); cross-references `a.ocots-ref`; badges `.ocots-lean-badge`; the status line of a work `.ocots-status` (before the abstract); the review build `.ocots-rv-*`. The style guide shows each of them.
+The styles apply to the HTML of the ocots components, which the project's filters write: boxes `.ocots-box` with a `.ocots-box-title` (`.ocots-box-name`, `.ocots-box-actions`) and a `.ocots-box-body`, a class per kind (`.ocots-theorem`, `.ocots-definition`, `.ocots-remark`…); drawers `details.ocots-fold` (`.ocots-proof`, `.ocots-code`); the block "Explorer" under a statement, `details.ocots-explorer` (next paragraph); the cards of the activities (after it); cross-references `a.ocots-ref`; badges `.ocots-lean-badge`; the status line of a work `.ocots-status` (before the abstract); the review build `.ocots-rv-*`. The style guide shows each of them.
 
 **The block "Explorer"** (`quarto/_explorer.scss`, `assets/explorer.html`) gathers under a statement its proof, its models and its counter-models, each as a text and in Lean. The project's filter writes the entries in sequence, with the HTML of `tests/fixtures/explorer.html`, checked by `tests/test_explorer.py`: this is a contract. The script makes of them a menu on the left (a dropdown in a narrow block) and two tabs, Text and Lean; the tab chosen stays when the entry changes. Without the script everything is readable in sequence. An entry (`.ocots-explorer-item`) has:
 
@@ -122,6 +122,11 @@ The styles apply to the HTML of the ocots components, which the project's filter
 - a `.ocots-explorer-text`, a `.ocots-explorer-lean`, or both: with one of them there are no tabs.
 
 A link to an anchor inside a block opens it on the entry that holds it. To load the script, add `design-tokens/assets/explorer.html` to `include-after-body`.
+
+**The activities** (`quarto/_activities.scss`, `assets/activities.html`, `assets/ocots-activity.js`) are interactive pages beside the site, which a course presents by cards: `a.activite` in a chapter, `section.activite-carte` on the page "Activities", and a link on a slide (`.ocots-activities`). The engine of the courses writes the HTML, with French class names; the contract is `tests/fixtures/activities.html`, checked by `tests/test_activities.py`.
+
+- `assets/activities.html`, in `include-after-body`, opens an activity **over the page**, in a window that Escape, the cross and the browser's Back close; the address holds it (`?activite=<name>`), so that a link can open it. Ctrl/Cmd + click, a page without the script and a small screen lead to the page itself.
+- `assets/ocots-activity.js`, a module for the page of the activity, which also loads `vitepress/ocots-tokens.css`: the page follows the theme chosen on the site, Escape closes the window, and `<html>` has the class `ocots-embedded` in the window (to hide its link back and keep the top right corner free: 7rem).
 
 ## In a VitePress project
 

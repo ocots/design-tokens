@@ -4,6 +4,15 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Added
+
+- The activities of a course: the cards in a chapter and on the page "Activities", the link on a slide (`quarto/_activities.scss`), the window that opens an activity over the page (`assets/activities.html`) and the module of the page of an activity (`assets/ocots-activity.js`: theme of the site, Escape). Contract in `tests/fixtures/activities.html`, the HTML of doc-engine v0.4.0. Nothing changes on a site without activities. For ocourses/demo-course.dev#141. Test: `tests/test_activities.py`.
+- The effect `veil` (`--ocots-veil`), laid over the page behind a window.
+
+---
+
 ## v0.18.0 — 2026-12-22
 
 ### Added
