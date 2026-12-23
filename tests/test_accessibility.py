@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TOKENS = tomllib.loads((ROOT / "tokens.toml").read_text())
 SITE = (ROOT / "quarto/ocots-site.scss").read_text()
 SWITCH = (ROOT / "assets/color-switch.html").read_text()
+CHROME = (ROOT / "assets/chrome.html").read_text()
 
 
 def rgb(colour):
@@ -101,6 +102,36 @@ console.log(JSON.stringify({{ seen: seen, attributes: a.attributes }}));"""
 on.keydown({ key: " ", preventDefault: function () { stopped++; } }); seen.push(a.attributes["aria-checked"], stopped);
 on.keydown({ key: "Tab", preventDefault: function () { stopped++; } }); seen.push(a.attributes["aria-checked"], stopped);""")
         self.assertEqual(out["seen"], ["false", "true", 1, "true", 1])
+
+
+@unittest.skipUnless(shutil.which("node"), "node is not installed")
+class TestSettings(unittest.TestCase):
+    """A setting of the window Appearance (the function `group` of chrome.html, on a fake page)."""
+
+    def test_a_setting_says_its_name_and_the_choice_made(self):
+        group = re.search(r"  var group = function .*?\n  \};\n", CHROME, re.DOTALL)[0]
+        code = """
+var el = function (tag) { return { tag: tag, attributes: {}, children: [], dataset: {}, on: {},
+  classList: { toggle: function () {} },
+  setAttribute: function (k, v) { this.attributes[k] = v; },
+  addEventListener: function (t, f) { this.on[t] = f; },
+  appendChild: function (c) { this.children.push(c); },
+  querySelectorAll: function () { return this.children; } }; };
+var document = { createElement: el }, root = el("html"), marks = [], appearance = { panel: el("div") };
+var set = function (attr, key, value) { root.dataset[attr] = value; };
+""" + group + """
+group("Width", "ocotsLayout", "ocots-layout", [["", "Normal"], ["wide", "Wide"]]);
+var row = appearance.panel.children[0].children[0];
+var pressed = function () { return row.children.map(function (b) { return b.attributes["aria-pressed"]; }); };
+var before = pressed(); row.children[1].on.click();
+console.log(JSON.stringify([row.attributes, before, pressed()]));"""
+        out = subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True)
+        self.assertEqual(json.loads(out.stdout), [{"role": "group", "aria-label": "Width"},
+                                                  ["true", "false"], ["false", "true"]])
+
+    def test_the_three_sizes_have_a_name_each(self):
+        # their text is the same letter: a screen reader would say "A" three times
+        self.assertIn('if (c[1] === "A") b.setAttribute("aria-label", b.title);', CHROME)
 
 
 if __name__ == "__main__":
