@@ -4,6 +4,19 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Fixed
+
+For ocourses/demo-course.dev#164. Test: `tests/test_accessibility.py`.
+
+- **Visible change**: in the dark theme, the muted grey (the outline "On this page", the small lines) is lighter: its contrast goes from 3.2 to at least 4.5 on every background it is used on.
+- **Visible change**: a link in the text of a page has the dotted rule of the references; only its colour told it from the words around it.
+- **Visible change**: on a phone, the table of the page "Formalisation" scrolls instead of widening the page.
+- The switch between light and dark tells a screen reader its name and whether it is on, and answers to the space bar.
+
+---
+
 ## v0.22.0 — 2026-12-23
 
 ### Changed

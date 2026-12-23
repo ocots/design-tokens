@@ -5,6 +5,10 @@
 // links: the colour changes on hover, no underline; the focus ring only from the keyboard
 a { text-decoration: none; }
 a:hover { color: var(--ocots-link-hover); text-decoration: none; }
+// except in the text, where the colour alone does not tell a link from the words around it: the
+// dotted rule of the references (a.ocots-ref). A link with a class of its own is drawn elsewhere
+main :is(p, li, dd, td, .csl-entry) a:is(:not([class]), .uri, .external) {
+  border-bottom: 1px dotted var(--ocots-ref-underline); }
 a:focus { outline: none; }
 a:focus-visible { outline: 2px solid var(--ocots-link); outline-offset: 2px; border-radius: 2px; }
 
@@ -26,6 +30,8 @@ main h3 { font-size: 1.2rem; }
 #title-block-header .quarto-title h1.title { font-size: 2rem; letter-spacing: -.02em; }
 // a displayed formula wider than the column scrolls instead of being cut (on a phone)
 mjx-container[display="true"] { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+// and so does the table of the page "Formalisation", whose names in Lean do not break
+.ocots-formalisation { max-width: 100%; overflow-x: auto; }
 
 // sidebar and table of contents
 #quarto-sidebar { border-right: 1px solid var(--ocots-sidebar-border); }
