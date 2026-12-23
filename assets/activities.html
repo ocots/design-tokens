@@ -1,0 +1,108 @@
+<script>
+// The activities of a course, opened over the page: a click on a card (a.activite in a chapter,
+// a.activite-lien on the page "Activities") shows the page of the activity in a window instead of
+// leaving. Escape, the cross, a click beside it and the browser's Back close it. The link stays a
+// true link: Ctrl/Cmd + click, the middle button, no script or a phone lead to the page. The
+// address holds the open activity (?activite=<name>, not a #: Quarto shifts the page at each
+// change of anchor). The page of the activity loads assets/ocots-activity.js, which asks to close.
+
+// The name of an activity: the file of its page, without .html.
+function ocotsActivityName(href) {
+  return new URL(href, "https://x.invalid/").pathname.split("/").pop().replace(/\.html$/, "");
+}
+
+// The address of the page with an activity open, or none.
+function ocotsActivityAddress(address, name) {
+  var url = new URL(address);
+  if (name) url.searchParams.set("activite", name); else url.searchParams.delete("activite");
+  return url.href;
+}
+
+(function () {
+  if (typeof document === "undefined") return;
+  var FR = /^fr/i.test(document.documentElement.lang);
+  var TAB = FR ? "Ouvrir dans un onglet" : "Open in a tab";
+  var CLOSE = FR ? "Fermer" : "Close", ESCAPE = FR ? "Échap" : "Esc";
+  var CARDS = "a.activite, a.activite-lien";
+  var small = window.matchMedia("(max-width: 767px), (max-height: 499px)");
+  var open = null; // { dialog, frame, card, pushed: opening added an entry to the history }
+
+  function command(tag, sign, name, title, attributes) {
+    var e = Object.assign(document.createElement(tag), { textContent: sign, title: title }, attributes);
+    e.setAttribute("aria-label", name);
+    return e;
+  }
+
+  function show(card, pushed) {
+    var title = (card.querySelector(".activite-titre") || card).textContent;
+    var dialog = document.createElement("dialog");
+    dialog.className = "ocots-activity-window";
+    dialog.setAttribute("aria-label", title);
+    var frame = Object.assign(document.createElement("iframe"), { src: card.href, title: title });
+    frame.addEventListener("load", function () { frame.contentWindow.focus(); });
+    var cross = command("button", "✕", CLOSE, CLOSE + " (" + ESCAPE + ")", { type: "button" });
+    cross.addEventListener("click", askToClose);
+    var commands = document.createElement("div");
+    commands.className = "ocots-activity-commands";
+    commands.append(command("a", "↗", TAB, TAB, { href: card.href, target: "_blank", rel: "noopener" }), cross);
+    dialog.append(frame, commands);
+    dialog.addEventListener("cancel", function (e) { e.preventDefault(); askToClose(); });
+    dialog.addEventListener("click", function (e) { if (e.target === dialog) askToClose(); });
+    document.body.append(dialog);
+    document.documentElement.classList.add("ocots-activity-open");
+    open = { dialog: dialog, frame: frame, card: card, pushed: pushed };
+    dialog.showModal();
+  }
+
+  function close() {
+    if (!open) return;
+    var was = open;
+    open = null;
+    was.dialog.close();
+    was.dialog.remove();
+    document.documentElement.classList.remove("ocots-activity-open");
+    was.card.focus({ preventScroll: true });
+  }
+
+  // Back and the cross do the same: popstate closes
+  function askToClose() {
+    if (!open) return;
+    if (open.pushed) { history.back(); return; }
+    history.replaceState(null, "", ocotsActivityAddress(location.href, null));
+    close();
+  }
+
+  // shows the activity of the address, or closes the one that is no longer in it
+  function follow(pushed) {
+    var name = new URL(location.href).searchParams.get("activite");
+    var card = name && Array.from(document.querySelectorAll(CARDS)).find(function (c) {
+      return ocotsActivityName(c.href) === name;
+    });
+    if (open && card !== open.card) close();
+    if (!card || open) return;
+    if (!pushed) card.scrollIntoView({ block: "center" });
+    show(card, pushed);
+  }
+
+  document.addEventListener("click", function (e) {
+    var card = e.target.closest && e.target.closest(CARDS);
+    if (!card || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (small.matches || !window.HTMLDialogElement) return;
+    e.preventDefault();
+    history.pushState(null, "", ocotsActivityAddress(location.href, ocotsActivityName(card.href)));
+    show(card, true);
+  });
+  // while an activity is open, the keys go neither to the search of the site nor to reveal.js,
+  // where Escape opens the overview: we come first (capture)
+  window.addEventListener("keydown", function (e) {
+    if (!open) return;
+    e.stopImmediatePropagation();
+    if (e.key === "Escape") { e.preventDefault(); askToClose(); }
+  }, true);
+  window.addEventListener("popstate", function () { follow(true); });
+  window.addEventListener("message", function (e) {
+    if (open && e.source === open.frame.contentWindow && e.data && e.data.ocotsActivity === "close") askToClose();
+  });
+  follow(false);
+})();
+</script>

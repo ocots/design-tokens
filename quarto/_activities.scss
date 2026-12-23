@@ -1,0 +1,71 @@
+// The activities of a course: an activity is an interactive page of its own. Its card in a chapter
+// (a.activite) and on the page "Activities" (section.activite-carte), the window that opens it over
+// the page (assets/activities.html), and its link on a slide. The HTML is written by the engine of
+// the courses (tests/fixtures/activities.html, the contract), whose class names are French.
+.activite-bloc { margin: 1.5rem 0; }
+a.activite, section.activite-carte { overflow: hidden; font-family: var(--ocots-font-base);
+  background: var(--ocots-panel-bg); border: 1px solid var(--ocots-panel-border);
+  border-radius: var(--ocots-radius-block); transition: border-color .2s;
+  img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin: 0;
+    filter: var(--ocots-figure-filter); }
+}
+a.activite:hover, section.activite-carte:hover, section.activite-carte:focus-within {
+  border-color: var(--ocots-link); }
+.activite-type { color: var(--ocots-text-soft); font-size: .8rem;
+  b, strong { color: var(--ocots-link); font-weight: 600; } }
+.activite-resume { font-size: .95rem; }
+
+// in a chapter: the picture on the left, the text on the right; one above the other on a phone
+a.activite { display: flex; flex-direction: column; color: var(--ocots-page-text); text-decoration: none;
+  &:hover { color: var(--ocots-page-text); }
+  &:focus-visible { outline: 2px solid var(--ocots-link); outline-offset: 2px; }
+  img { border-bottom: 1px solid var(--ocots-panel-border); }
+  .activite-type, .activite-titre, .activite-resume { display: block; }
+  .activite-titre { margin: .1rem 0 .3rem; color: var(--ocots-heading); font-size: 1.1rem; font-weight: 600; }
+}
+.activite-corps { display: block; padding: .8rem 1rem .9rem; line-height: 1.45; }
+@media (min-width: 576px) {
+  a.activite.dans-le-cours { flex-direction: row; align-items: stretch;
+    img { width: 38%; max-width: 15rem; height: auto; border-bottom: 0; }
+    .activite-corps { flex: 1; align-self: center; }
+  }
+}
+
+// the page "Activities": a grid per chapter. The title of a card is a true heading (the outline
+// shows it), after the picture and the type in the look; its link covers the whole card.
+section.activites-grille { display: grid; gap: 1rem; margin: 1rem 0 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  > h2 { grid-column: 1 / -1; margin-bottom: 0; } }
+section.activite-carte { position: relative; display: flex; flex-direction: column;
+  padding-bottom: 1rem; // not a margin of the last child: Quarto puts scripts in the last section
+  > * { margin: 0 1rem; line-height: 1.45; }
+  > p:has(img) { order: -2; margin: 0 0 .7rem; border-bottom: 1px solid var(--ocots-panel-border); }
+  > p:has(.activite-type) { order: -1; }
+  h3 { margin: .1rem 1rem .3rem; padding: 0; border: 0; font: 600 1.1rem/1.4 var(--ocots-font-base); }
+  h3 .anchorjs-link { display: none; }
+  .activite-type a { position: relative; z-index: 1; } // the statement, above the link of the card
+}
+a.activite-lien { color: var(--ocots-heading); font-weight: 600; text-decoration: none;
+  &:hover { color: var(--ocots-link); }
+  &::after { content: ""; position: absolute; inset: 0; } }
+
+// the window: almost the whole screen, an edge of the page stays visible around it
+dialog.ocots-activity-window { width: calc(100vw - 2.5rem); height: calc(100vh - 2.5rem);
+  max-width: none; max-height: none; margin: auto; padding: 0; overflow: hidden;
+  border: 1px solid var(--ocots-panel-border); border-radius: 12px; background: var(--ocots-page-bg);
+  box-shadow: var(--ocots-shadow);
+  &::backdrop { background: var(--ocots-veil); }
+  iframe { display: block; width: 100%; height: 100%; border: 0; }
+}
+.ocots-activity-commands { position: absolute; top: .9rem; right: 1rem; display: flex; gap: .4rem;
+  > * { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; font-size: 1.1rem;
+    line-height: 1; text-decoration: none; cursor: pointer; color: var(--ocots-page-text);
+    background: var(--ocots-button-bg); border: 1px solid var(--ocots-control-input-border);
+    border-radius: var(--ocots-radius-control); }
+  > *:hover { color: var(--ocots-link); border-color: var(--ocots-link); }
+}
+html.ocots-activity-open { overflow: hidden; scrollbar-gutter: stable; }
+
+// on a slide: a link on the line above the title, at the right; at the bottom it would cover a full slide
+.reveal .slides section .ocots-activities { position: absolute; top: 0; right: 0;
+  p { margin: 0; font-size: .6em; color: var(--ocots-text-soft); } }
