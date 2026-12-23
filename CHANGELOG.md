@@ -4,6 +4,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Added
+
+- `animation`, in `assets/ocots-interactive.js`: a figure that starts by itself, loops, and that the reader can pause, with the button, the visibility, the reduced motion and the change of theme handled once for every figure. Its style, and that of a table that fills in under it (`.ocots-animation-table`), in `quarto/_controls.scss`. For ocourses/demo-course.dev#139. Test: `tests/test_animation.py`.
+
+---
+
 ## v0.19.0 — 2026-12-23
 
 ### Added
