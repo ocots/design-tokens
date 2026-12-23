@@ -10,7 +10,7 @@ Three layers, each naming an entry of the layer above:
 
 | layer | what it says | example | CSS variable | LaTeX colour |
 |---|---|---|---|---|
-| palette | the colours, light and dark | `blue-1 = "#0a7fc6"` | `--ocots-p-blue-1` | `ocots-p-blue-1` |
+| palette | the colours, light and dark | `blue-1 = "#0872b2"` | `--ocots-p-blue-1` | `ocots-p-blue-1` |
 | roles | the ideas: what a colour means | `brand = "blue-1"` | `--ocots-c-brand` | `ocots-c-brand` |
 | components | the parts of the pages | `button-bg = "brand"` | `--ocots-button-bg` | `ocots-button-bg` |
 
