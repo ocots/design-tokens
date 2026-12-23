@@ -6,8 +6,9 @@
 a { text-decoration: none; }
 a:hover { color: var(--ocots-link-hover); text-decoration: none; }
 // except in the text, where the colour alone does not tell a link from the words around it: the
-// dotted rule of the references (a.ocots-ref). A link with a class of its own is drawn elsewhere
-main :is(p, li, dd, td, .csl-entry) a:is(:not([class]), .uri, .external) {
+// dotted rule of the references (a.ocots-ref). A link with a class of its own is drawn elsewhere;
+// the path at the top, the cards and the names in the block Explorer are links only, no text around
+main :is(p, li, dd, td, .csl-entry) a:is(:not([class]), .uri, .external):not(.breadcrumb a, .ocots-card a, .ocots-explorer-name a) {
   border-bottom: 1px dotted var(--ocots-ref-underline); }
 a:focus { outline: none; }
 a:focus-visible { outline: 2px solid var(--ocots-link); outline-offset: 2px; border-radius: 2px; }
