@@ -128,6 +128,8 @@ A link to an anchor inside a block opens it on the entry that holds it. To load 
 - `assets/activities.html`, in `include-after-body`, opens an activity **over the page**, in a window that Escape, the cross and the browser's Back close; the address holds it (`?activite=<name>`), so that a link can open it. Ctrl/Cmd + click, a page without the script and a small screen lead to the page itself.
 - `assets/ocots-activity.js`, a module for the page of the activity, which also loads `vitepress/ocots-tokens.css`: the page follows the theme chosen on the site, Escape closes the window, and `<html>` has the class `ocots-embedded` in the window (to hide its link back and keep the top right corner free: 7rem).
 
+**The questions of a chapter** (`quarto/_quiz.scss`, `assets/quiz.html`): a question, its choices, and its answer in the same block. The engine of the courses writes the HTML of `tests/fixtures/quiz.html`, checked by `tests/test_quiz.py`: this is a contract. The choices are buttons, off until the script, in `include-after-body`, takes them over: one right choice (`data-several="false"`) answers at the click, several are ticked then checked. After an answer, the block says whether it is right, with a colour, a sign and a sentence that a screen reader reads, then the explanation of the choice (`.ocots-quiz-why`). Nothing is stored nor sent. Without the script, the choices are read and the answer unfolds.
+
 ## In a VitePress project
 
 `ocots-style build` writes `vitepress/ocots-tokens.css` (the variables of VitePress from the roles, and every token as `--ocots-*`, light and dark). The theme and the navigation bar of the personal sites are here too: as a submodule pinned on a tag, `ocots-style build` before `vitepress dev` and `build`, then

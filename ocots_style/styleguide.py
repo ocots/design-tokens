@@ -68,6 +68,12 @@ href="#">Short</a></li><li class="nav-item"><a class="nav-link" href="#">Complet
 <div class="ocots-explorer-item" data-item="model" data-group="Models" data-menu="A model">
 <p class="ocots-explorer-name">Model: A model</p>
 <div class="ocots-explorer-text"><p>A model, without Lean.</p></div></div></div></details>
+<div class="ocots-quiz"><p><strong>Question.</strong> What the reader is asked.</p>
+<div class="ocots-quiz-choices"><div class="ocots-quiz-choice"><p><button type="button">A choice</button></p></div>
+<div class="ocots-quiz-choice" data-state="wrong"><p><button type="button">A wrong one</button></p></div>
+<div class="ocots-quiz-choice" data-state="right"><p><button type="button">The right one</button></p></div></div>
+<div class="ocots-quiz-verdict" data-state="right"><p>That is right.</p></div>
+<details class="ocots-quiz-answer"><summary>Show the answer</summary><p>Why.</p></details></div>
 <div class="activite-bloc" id="activite-sample"><p>The sentence of the course that leads to an activity.</p>
 <a class="activite dans-le-cours" href="#"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 100'%3E%3Cpath d='M20 85h125M20 85V15M25 25c20 70 60 40 115 42' fill='none' stroke='currentColor' stroke-width='2'/%3E%3C/svg%3E"><span
 class="activite-corps"><span class="activite-type"><b>Manipulate</b> · 5 min</span><span

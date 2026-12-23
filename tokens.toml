@@ -202,6 +202,8 @@ accent = "indigo"               # titles of slides, as slidetitle in the templat
 remark = "ink-2"                # remarks, assumptions: a grey rule
 remark-soft = "gray-soft"
 proof = "line"                  # the rule beside a proof
+right = "chart-green"           # an answer to a question (quiz), always with a sign
+wrong = "terra"
 lean = "purple-1"               # what is formalised in Lean
 lean-soft = "purple-soft"
 review = "yellow-1"             # what only the author sees (review build)
@@ -300,6 +302,9 @@ switch-icon = "text-2"
 tooltip-bg = "bg-elv"
 tooltip-border = "divider"
 tooltip-text = "text-1"
+
+quiz-right = "right"
+quiz-wrong = "wrong"
 
 control-accent = "brand"
 control-track = "neutral"
