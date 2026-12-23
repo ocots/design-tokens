@@ -6,8 +6,13 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ## Unreleased
 
+### Changed
+
+- **Visible change**: the cards of the home page of a course, as doc-engine writes them for ocourses/demo-course.dev#149: the picture of a chapter, what the page is for, the tutorials and practical works set in under their chapter. The whole card is a link. A site whose engine does not write them yet keeps its grid; only the card as a link is new there.
+
 ### Added
 
+- The illustration of a course in the corner of its home page (`.ocots-illustration`), its abstract, and the space before the message to the readers, which touched the cards.
 - `animation`, in `assets/ocots-interactive.js`: a figure that starts by itself, loops, and that the reader can pause, with the button, the visibility, the reduced motion and the change of theme handled once for every figure. Its style, and that of a table that fills in under it (`.ocots-animation-table`), in `quarto/_controls.scss`. For ocourses/demo-course.dev#139. Test: `tests/test_animation.py`.
 
 ---
