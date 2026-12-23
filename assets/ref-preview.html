@@ -36,7 +36,7 @@
     var id = decodeURIComponent(href.slice(hash + 1));
     window.tippy(link, {
       theme: "ocots", interactive: true, maxWidth: 560, delay: [250, 0], allowHTML: true,
-      appendTo: document.body, content: "…",
+      appendTo: function () { return link.closest("dialog") || document.body; }, content: "…",
       onShow: function (instance) {
         if (instance._ocotsDone) return;
         instance._ocotsDone = true;

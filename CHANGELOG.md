@@ -4,6 +4,19 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Changed
+
+- **Visible change**: the block "Explorer" of a statement and the making-of of a figure open in a window over the page, from a small pill with the sign of a window. Escape, the cross, a click beside it or Back close it, and the page is where it was left; a badge Lean opens the same window on its entry without moving the page. Beside a proof, the pill is at the end of the line of its title and the proof keeps its whole width (`.ocots-with-explorer`, written by doc-engine). Nothing to change in a project that loads `assets/explorer.html`; one that does not keeps its drawers, as does a reader without JavaScript. For ocourses/demo-course.dev#196. Test: `tests/test_window.py`.
+- The block "Explorer" starts with the statement: `data-selected` is no longer read.
+
+### Fixed
+
+- The preview of a reference shows above a window; it would be hidden behind it.
+
+---
+
 ## v0.21.0 — 2026-12-23
 
 ### Changed

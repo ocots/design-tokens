@@ -1,7 +1,8 @@
 // The block "Explorer" under a statement (details.ocots-explorer, written by the engine of the
 // courses: tests/fixtures/explorer.html): its proof, its models and its counter-models, as texts and
-// in Lean. Without the script (assets/explorer.html), everything in sequence; with it
-// (.ocots-explorer-ready), a menu on the left and the entry chosen on the right.
+// in Lean. Without the script (assets/explorer.html), a drawer with everything in sequence; with it, a
+// window (_window.scss) whose body (.ocots-explorer-ready) has a menu on the left and the entry
+// chosen on the right.
 .ocots-explorer {
   margin: .6rem 0 1.2rem; scroll-margin-top: 5rem; border: 1px solid var(--ocots-panel-border);
   border-radius: var(--ocots-radius-block); background: var(--ocots-panel-bg);
@@ -21,9 +22,10 @@
 .ocots-explorer-text, .ocots-explorer-lean { > :last-child { margin-bottom: 0; }
   &[hidden] { display: none; } }
 
-.ocots-explorer-ready {
+.ocots-explorer-ready { flex: 1; min-height: 0;
   .ocots-explorer-item { padding: .7rem 0 0; border-top: 0; }
-  .ocots-explorer-content { min-width: 0; padding: .6rem 1rem .9rem; }
+  .ocots-explorer-layout { display: flex; flex-direction: column; height: 100%; }
+  .ocots-explorer-content { flex: 1; min-width: 0; min-height: 0; padding: .8rem 1.4rem 1.2rem; overflow-y: auto; }
   .ocots-explorer-menu { display: none; }
 }
 .ocots-explorer-select { display: block; width: calc(100% - 2rem); margin: .8rem 1rem 0;
@@ -41,8 +43,8 @@
 
 // the width of the block decides, not the one of the window: the reader may widen the text
 @container (min-width: 520px) {
-  .ocots-explorer-layout { display: grid; grid-template-columns: 11rem minmax(0, 1fr); }
-  .ocots-explorer-ready .ocots-explorer-menu { display: block; padding: .7rem .6rem; }
+  .ocots-explorer-ready .ocots-explorer-layout { display: grid; grid-template-columns: 11rem minmax(0, 1fr); }
+  .ocots-explorer-ready .ocots-explorer-menu { display: block; padding: .7rem .6rem; overflow-y: auto; }
   .ocots-explorer-ready .ocots-explorer-select { display: none; }
   .ocots-explorer-ready .ocots-explorer-content { border-left: 1px solid var(--ocots-panel-border); }
 }
@@ -55,5 +57,5 @@
   &[aria-current="true"] { background: var(--ocots-drawer-bg); color: var(--ocots-tab-active-text);
     font-weight: 600; } }
 .ocots-explorer-entries .ocots-explorer-entry { padding-left: 1rem; }
-.ocots-explorer { button, select, summary {
+.ocots-explorer, .ocots-explorer-ready { button, select, summary {
   &:focus-visible { outline: 2px solid var(--ocots-tab-active-bar); outline-offset: 1px; } } }
