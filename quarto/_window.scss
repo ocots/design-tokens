@@ -1,0 +1,44 @@
+// What goes with the text, in a window over the page (assets/explorer.html): the block "Explorer" of
+// a statement and the making-of of a figure. The button that opens it is a small pill, with the sign
+// of a window where a drawer has a chevron.
+.ocots-window-line { margin: .4rem 0 1.2rem; text-align: right; }
+.ocots-figure .ocots-window-line { margin-bottom: 0; }
+.ocots-window-pill { padding: 0 .6rem; border: 1px solid var(--ocots-button-border);
+  border-radius: var(--ocots-radius-pill); background: none; color: var(--ocots-drawer-title);
+  font-family: inherit; font-size: .75rem; font-weight: 600; line-height: 1.6rem; white-space: nowrap;
+  scroll-margin-top: 5rem;
+  svg { width: 1em; height: 1em; margin-left: .45em; vertical-align: -.12em; opacity: .8; }
+  &:hover { color: var(--ocots-drawer-title-hover); border-color: var(--ocots-button-hover-border); }
+  &:focus-visible { outline: 2px solid var(--ocots-link); outline-offset: 2px; } }
+
+// after a proof, the pill is at the end of the line of its title: the proof keeps its whole width
+.ocots-with-explorer { position: relative;
+  .ocots-proof-wrap ~ .ocots-window-line, .ocots-proof-wrap ~ * > .ocots-window-line {
+    position: absolute; top: 0; right: 0; margin: 0; }
+  .ocots-proof > summary { padding-right: 7rem; } }
+
+dialog.ocots-window { width: min(62rem, calc(100vw - 2.5rem)); max-width: none;
+  max-height: min(44rem, calc(100vh - 2.5rem)); margin: auto; padding: 0; overflow: hidden;
+  border: 1px solid var(--ocots-panel-border); border-radius: 12px; background: var(--ocots-page-bg);
+  color: var(--ocots-page-text); box-shadow: var(--ocots-shadow);
+  &::backdrop { background: var(--ocots-veil); }
+  &[open] { display: flex; flex-direction: column; }
+  > .ocots-window-head { margin: 0; } // stronger than the space of the site after a block
+}
+.ocots-window-head { display: flex; align-items: center; gap: 1rem; padding: .9rem 1rem .8rem 1.2rem;
+  border-bottom: 1px solid var(--ocots-panel-border); }
+.ocots-window-title { flex: 1; margin: 0; font-weight: 600; }
+.ocots-window-close { display: grid; place-items: center; width: 2.3rem; height: 2.3rem;
+  font-size: 1.1rem; line-height: 1; color: var(--ocots-page-text); background: var(--ocots-button-bg);
+  border: 1px solid var(--ocots-control-input-border); border-radius: var(--ocots-radius-control);
+  &:hover { color: var(--ocots-link); border-color: var(--ocots-link); }
+  &:focus-visible { outline: 2px solid var(--ocots-link); outline-offset: 2px; } }
+.ocots-window-making-of .ocots-making-of-body { flex: 1; min-height: 0; margin: 0; overflow-y: auto;
+  padding: .9rem 1.4rem 1.2rem; border-radius: 0; background: transparent; }
+// the same height for every entry: nothing moves when the reader goes from one to the other
+dialog.ocots-window-explorer { height: min(44rem, calc(100vh - 2.5rem)); }
+html.ocots-window-open { overflow: hidden; scrollbar-gutter: stable; }
+@media (max-width: 767px) {
+  dialog.ocots-window { width: 100vw; height: 100dvh; max-height: none; border: 0; border-radius: 0; }
+}
+@media print { .ocots-window-line { display: none; } }

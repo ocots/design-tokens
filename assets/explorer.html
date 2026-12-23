@@ -1,9 +1,13 @@
 <script>
-// The block "Explorer" under a statement: its proof, its models and its counter-models, each as
-// a text and in Lean. The page holds everything in sequence (details.ocots-explorer, the contract
-// is tests/fixtures/explorer.html) and stays readable without this script, which makes of it a menu
-// (a list on a wide block, a dropdown on a narrow one) and two tabs, Text and Lean. The tab
-// chosen stays when the entry changes.
+// What goes with the text of a course opens in a window over the page, and closing it leads back to
+// the very place left: the block "Explorer" of a statement (its proof, its models and its
+// counter-models, each as a text and in Lean) and the making-of of a figure. The page holds both as
+// details (details.ocots-explorer and details.ocots-making-of; the contracts are
+// tests/fixtures/explorer.html and figure-making-of.html) and stays readable without this script,
+// which makes a small button of each. A chevron unfolds in the page, the sign of a window opens one.
+// Escape, the cross, a click beside the window and the browser's Back close it.
+// In the window, the block "Explorer" is a menu (a list on a wide window, a dropdown on a narrow
+// one) and two tabs, Text and Lean. The tab chosen stays when the entry changes.
 
 // The entries of the menu, by group, in the order of the page: [{group, items: [index]}].
 // An entry without a group stands alone.
@@ -22,9 +26,27 @@ function ocotsExplorerPane(panes, wanted) {
   return panes.indexOf(wanted) >= 0 ? wanted : panes[0];
 }
 
+// The block that a badge names: the anchor of its address, which Quarto writes in full on a site.
+function ocotsExplorerBlock(href) {
+  var at = href.indexOf("#");
+  return at < 0 ? "" : decodeURIComponent(href.slice(at + 1));
+}
+
+// The title of the window of a making-of: its name and the number of its figure ("Figure 1.1.").
+function ocotsMakingOfTitle(name, figure, french) {
+  figure = (figure || "").trim().replace(/\.$/, "");
+  if (!figure) return name;
+  return name + (french ? "\u00a0: " : ": ") + figure.charAt(0).toLowerCase() + figure.slice(1);
+}
+
 (function () {
-  if (typeof document === "undefined") return;
+  if (typeof document === "undefined" || !window.HTMLDialogElement) return;
   var FR = /^fr/i.test(document.documentElement.lang);
+  var CLOSE = FR ? "Fermer" : "Close", ESCAPE = FR ? "Échap" : "Esc";
+  // a small window in front of another
+  var SIGN = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" ' +
+    'stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.2V2.8a1 1 0 0 1 1-1h7.700a1 1 0 0 1 1 1v6.200a1 1 0 0 1-1 1h-1.400"/>' +
+    '<rect x="1.800" y="5.800" width="9.600" height="8.400" rx="1"/><path d="M1.800 8.600h9.600"/></svg>';
   var NAMES = { text: FR ? "Texte" : "Text", lean: "Lean" };
   var MENU = FR ? "Contenu" : "Content";
   var blocks = [];
@@ -36,6 +58,100 @@ function ocotsExplorerPane(panes, wanted) {
     return e;
   }
 
+  // --- the windows
+  var opened = null;  // { dialog, origin: what gets the focus back, pushed: the history has an entry for it }
+
+  // The button that opens a window, on a line of its own.
+  function pill(name) {
+    var button = el("button", "ocots-window-pill", name);
+    button.type = "button";
+    button.setAttribute("aria-haspopup", "dialog");
+    button.insertAdjacentHTML("beforeend", SIGN);
+    var line = el("div", "ocots-window-line");
+    line.append(button);
+    return { line: line, button: button };
+  }
+
+  // A window, closed: its title (an element) over its content.
+  function makeWindow(name, title, content, cls) {
+    var dialog = el("dialog", "ocots-window " + cls);
+    dialog.setAttribute("aria-label", name);
+    var cross = el("button", "ocots-window-close", "✕");
+    cross.type = "button";
+    cross.title = CLOSE + " (" + ESCAPE + ")";
+    cross.setAttribute("aria-label", CLOSE);
+    cross.addEventListener("click", askToClose);
+    title.classList.add("ocots-window-title");
+    var head = el("div", "ocots-window-head");
+    head.append(title, cross);
+    dialog.append(head, content);
+    dialog.addEventListener("cancel", function (e) { e.preventDefault(); askToClose(); });
+    dialog.addEventListener("close", function () { if (opened && opened.dialog === dialog) askToClose(); });
+    dialog.addEventListener("click", function (e) { if (e.target === dialog) askToClose(); });
+    // the keys go neither to the search of the site nor to its other shortcuts
+    dialog.addEventListener("keydown", function (e) {
+      e.stopPropagation();
+      if (e.key === "Escape" && !e.defaultPrevented) { e.preventDefault(); askToClose(); }
+    });
+    (document.querySelector("main") || document.body).append(dialog);
+    return dialog;
+  }
+
+  function openWindow(dialog, origin, pushed) {
+    if (opened) close();
+    if (pushed) history.pushState(null, "", location.href);
+    opened = { dialog: dialog, origin: origin, pushed: pushed };
+    document.documentElement.classList.add("ocots-window-open");
+    dialog.showModal();
+  }
+
+  function close() {
+    if (!opened) return;
+    var was = opened;
+    opened = null;
+    was.dialog.close();
+    document.documentElement.classList.remove("ocots-window-open");
+    was.origin.focus({ preventScroll: true });
+  }
+
+  // Back and the cross do the same: popstate closes. A window opened by the address of the page
+  // has no entry of its own: its anchor leaves the address.
+  function askToClose() {
+    if (!opened) return;
+    if (opened.pushed) { history.back(); return; }
+    history.replaceState(null, "", location.pathname + location.search);
+    close();
+  }
+  window.addEventListener("popstate", close);
+
+  // "Copy": the library of Quarto selects a field outside the window, which cannot have the focus
+  document.addEventListener("click", function (e) {
+    var button = e.target.closest && e.target.closest("dialog.ocots-window .code-copy-button");
+    var block = button && button.closest(".code-copy-outer-scaffold, div.sourceCode, pre");
+    var code = block && block.querySelector("code");
+    if (!code || !navigator.clipboard) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    navigator.clipboard.writeText(code.textContent).then(function () {
+      button.classList.add("code-copy-button-checked");
+      setTimeout(function () { button.classList.remove("code-copy-button-checked"); }, 1000);
+    });
+  }, true);
+
+  // --- the making-of of a figure
+  document.querySelectorAll("details.ocots-making-of").forEach(function (block) {
+    var body = block.querySelector(".ocots-making-of-body"), summary = block.querySelector("summary");
+    if (!body || !summary) return;
+    var figure = block.closest(".ocots-figure");
+    var number = figure && figure.querySelector(".ocots-caption strong");
+    var name = ocotsMakingOfTitle(summary.textContent, number && number.textContent, FR);
+    var p = pill(summary.textContent);
+    var dialog = makeWindow(name, el("p", "", name), body, "ocots-window-making-of");
+    p.button.addEventListener("click", function () { openWindow(dialog, p.button, true); });
+    block.replaceWith(p.line);
+  });
+
+  // --- the block "Explorer"
   // the children of an element with a class (an entry may hold tabs or drawers of its own)
   function children(parent, cls) {
     return Array.prototype.filter.call(parent.children, function (c) { return c.classList.contains(cls); });
@@ -146,51 +262,63 @@ function ocotsExplorerPane(panes, wanted) {
     var layout = el("div", "ocots-explorer-layout");
     layout.append(nav, select, content);
     body.append(layout);
-    block.classList.add("ocots-explorer-ready");
-    var first = items.findIndex(function (i) { return "selected" in i.dataset; });
-    show(Math.max(first, 0));
-    blocks.push({ block: block, items: items, show: show });
+    body.classList.add("ocots-explorer-ready");
+    show(0);
+
+    // the title of the statement, above its entries
+    var title = el("p");
+    var box = document.getElementById(items[0].dataset.item || "");
+    [".ocots-box-title strong", ".ocots-box-name"].forEach(function (part) {
+      var e = box && box.querySelector(part);
+      if (e) title.append(e.cloneNode(true), " ");
+    });
+    var name = block.querySelector("summary").textContent;
+    if (!title.textContent) title.textContent = name;
+    var p = pill(name);
+    p.button.id = block.id;
+    var dialog = makeWindow(name + (FR ? "\u00a0: " : ": ") + title.textContent.trim(), title, body, "ocots-window-explorer");
+    block.replaceWith(p.line);
+    var b = { id: block.id, dialog: dialog, items: items, button: p.button, open: open };
+    p.button.addEventListener("click", function () { open(0, "text", p.button, true); });
+    blocks.push(b);
+
+    // open the window on an entry; without an origin, it is already open, or opened by the address
+    function open(i, pane, origin, pushed) {
+      show(i, pane);
+      if (!opened || opened.dialog !== dialog) openWindow(dialog, origin || p.button, pushed);
+      content.scrollTop = 0;
+      (buttons[i].offsetParent ? buttons[i] : select).focus({ preventScroll: true });
+    }
   }
 
   document.querySelectorAll("details.ocots-explorer").forEach(setup);
   if (!blocks.length) return;
 
-  // Open the block on an entry (its data-item), or on what holds an element.
-  function open(b, i, pane) {
-    b.show(i, pane);
-    b.block.open = true;
-  }
+  // What the address names, inside a window: it opens on the entry that holds it.
   function reveal(target) {
-    for (var k = 0; k < blocks.length; k++) {
-      var b = blocks[k];
-      for (var i = 0; i < b.items.length; i++) {
-        if (b.items[i].contains(target)) {
-          open(b, i, target.closest(".ocots-explorer-lean") ? "lean" : "text");
-          // an entry: the whole block, with its menu
-          (target === b.items[i] ? b.block : target).scrollIntoView();
-          return;
-        }
-      }
-    }
+    blocks.forEach(function (b) {
+      var i = b.items.findIndex(function (item) { return item.contains(target); });
+      if (i < 0) return;
+      b.open(i, target.closest(".ocots-explorer-lean") ? "lean" : "text", null, false);
+      if (target !== b.items[i]) target.scrollIntoView();
+    });
   }
 
   // --- the badge Lean of a statement or of an example: a link to the block, with the entry
   document.addEventListener("click", function (event) {
     var link = event.target.closest("a[data-explorer-item]");
-    if (!link) return;
-    var id = decodeURIComponent(link.getAttribute("href").replace(/^[^#]*#/, ""));
+    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    var id = ocotsExplorerBlock(link.getAttribute("href"));
     blocks.forEach(function (b) {
-      if (b.block.id !== id) return;
+      if (b.id !== id) return;
       event.preventDefault();
       var i = b.items.findIndex(function (item) { return item.dataset.item === link.dataset.explorerItem; });
-      open(b, Math.max(i, 0), "lean");
-      b.block.scrollIntoView({ block: "nearest" });
-      b.block.querySelector("summary").focus({ preventScroll: true });
+      b.open(Math.max(i, 0), "lean", link, true);
     });
   });
 
-  // --- a link to something inside a block (an equation of a proof, a counter-model found by the
-  // search): the block opens on it
+  // --- a link to something inside a window (an equation of a proof, a counter-model found by the
+  // search) opens it there; a link from a window to the page closes the window first
   function hash() {
     var id = decodeURIComponent(window.location.hash.slice(1));
     var target = id && document.getElementById(id);
@@ -199,9 +327,10 @@ function ocotsExplorerPane(panes, wanted) {
   window.addEventListener("hashchange", hash);
   document.addEventListener("click", function (event) {  // the same address again: no hashchange
     var a = event.target.closest("a[href]");
-    if (a && a.hash && a.hash === window.location.hash && a.pathname === window.location.pathname) {
-      setTimeout(hash, 0);
-    }
+    if (!a || event.defaultPrevented || !a.hash || a.pathname !== window.location.pathname) return;
+    var target = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    if (opened && target && a.closest("dialog") === opened.dialog && !opened.dialog.contains(target)) close();
+    if (a.hash === window.location.hash) setTimeout(hash, 0);
   });
   hash();
   // at the first load the formulas are typeset after this, and move the page: once more when they

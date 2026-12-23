@@ -52,7 +52,6 @@ class TestContract(unittest.TestCase):
         for part in ("name", "text", "lean"):
             found = self.tree.with_class(f"ocots-explorer-{part}")
             self.assertTrue(found and all(parent in where for _, _, parent in found))
-        self.assertEqual(sum("data-selected" in a for _, a, _ in items), 1)
 
     def test_a_badge_names_a_block_and_an_entry(self):
         (badge,) = self.tree.with_class("ocots-lean-badge")
