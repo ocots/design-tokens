@@ -1,0 +1,44 @@
+// A question of a chapter (div.ocots-quiz, written by the engine of the courses:
+// tests/fixtures/quiz.html): the question, its choices on whole lines, what is said of the
+// reader's choice, and the answer, in one block. The script (assets/quiz.html) makes the choices
+// answer; without it they are read, and the answer unfolds. A state is a colour and a sign.
+.ocots-quiz { margin: 1.5rem 0; padding: .9rem 1.1rem 1rem; background: var(--ocots-panel-bg);
+  border: 1px solid var(--ocots-panel-border); border-radius: var(--ocots-radius-block);
+  > p:first-child > strong:first-child { color: var(--ocots-link); }
+  > p { margin-bottom: .6rem; } }
+.ocots-quiz-choices { display: grid; gap: .45rem; margin: .2rem 0 .7rem; }
+.ocots-quiz-choice { p { margin: 0; }
+  button { position: relative; display: block; width: 100%; min-height: 2.6rem;
+    padding: .45rem .9rem .45rem 2.5rem; font: inherit; line-height: 1.5; text-align: left;
+    color: var(--ocots-page-text); background: var(--ocots-page-bg);
+    border: 1px solid var(--ocots-control-input-border); border-radius: var(--ocots-radius-control);
+    // the place of the sign: a ring, a square when several choices are right
+    &::before { content: ""; position: absolute; left: .85rem; top: .78rem; display: grid;
+      place-items: center; width: .95rem; height: .95rem; box-sizing: border-box; font-size: .85rem;
+      line-height: 1; border: 1.5px solid var(--ocots-text-muted); border-radius: var(--ocots-radius-pill); }
+    &:focus-visible { outline: 2px solid var(--ocots-link); outline-offset: 2px; }
+    &[aria-disabled="true"] { cursor: default; }
+  }
+  button[role="checkbox"]::before { border-radius: 3px; }
+  button[aria-checked="true"] { border-color: var(--ocots-link);
+    &::before { background: var(--ocots-link); border-color: var(--ocots-link); } }
+  &[data-state="right"] button { border-color: var(--ocots-quiz-right);
+    &::before { content: "✓"; border: 0; background: none; color: var(--ocots-quiz-right); font-weight: 700; font-size: 1.1rem; } }
+  &[data-state="wrong"] button { border-color: var(--ocots-quiz-wrong);
+    &::before { content: "✗"; border: 0; background: none; color: var(--ocots-quiz-wrong); font-weight: 700; font-size: 1.1rem; } }
+}
+.ocots-quiz-ready .ocots-quiz-choice button:not([aria-disabled="true"]):hover { border-color: var(--ocots-link); }
+.ocots-quiz-check { margin-bottom: .7rem; padding: .3rem 1rem; font: inherit; font-size: .95rem;
+  color: var(--ocots-button-text); background: var(--ocots-button-bg);
+  border: 1px solid var(--ocots-button-border); border-radius: var(--ocots-radius-pill);
+  &:hover { color: var(--ocots-button-hover-text); border-color: var(--ocots-button-hover-border); }
+  &:focus-visible { outline: 2px solid var(--ocots-link); outline-offset: 2px; } }
+.ocots-quiz-verdict { p { margin: 0 0 .5rem; }
+  > p:first-child { font-weight: 600; }
+  &[data-state="right"] > p:first-child { color: var(--ocots-quiz-right); }
+  &[data-state="wrong"] > p:first-child { color: var(--ocots-quiz-wrong); } }
+.ocots-quiz-answer { margin-bottom: 0;
+  > summary { width: fit-content; color: var(--ocots-text-soft); font-size: .9rem; cursor: pointer;
+    &:hover { color: var(--ocots-link); } }
+  > :last-child { margin-bottom: 0; }
+  &[open] > summary { margin-bottom: .4rem; } }

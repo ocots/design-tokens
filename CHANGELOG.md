@@ -4,6 +4,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Added
+
+- The questions of a chapter: `quarto/_quiz.scss`, and `assets/quiz.html`, which makes the choices answer; to add to `include-after-body`. Two roles, `right` and `wrong`. For ocourses/demo-course.dev#142. Test: `tests/test_quiz.py`.
+
+---
+
 ## v0.19.0 — 2026-12-23
 
 ### Added

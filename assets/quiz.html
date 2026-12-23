@@ -1,0 +1,104 @@
+<script>
+// The questions of a chapter (div.ocots-quiz, the contract is tests/fixtures/quiz.html): the reader
+// answers, and the block says why. A question with one right choice answers at the click; with
+// several, the choices are ticked, then checked. After a mistake one may try again, or show the
+// answer. Without this script the choices are only read, and the answer unfolds. Nothing is
+// stored nor sent.
+
+// Is the answer right? `right` and `picked`: a boolean per choice.
+function ocotsQuizIsRight(right, picked) {
+  return right.every(function (r, i) { return r === picked[i]; });
+}
+
+(function () {
+  if (typeof document === "undefined") return;
+
+  function start(quiz) {
+    var several = quiz.dataset.several === "true";
+    var answer = quiz.querySelector(".ocots-quiz-answer");
+    var choices = Array.from(quiz.querySelectorAll(".ocots-quiz-choice")).map(function (e) {
+      return { element: e, button: e.querySelector("button"), right: e.dataset.right === "true",
+               why: e.querySelector(".ocots-quiz-why"), picked: false };
+    });
+    var done = false;
+
+    // what is said after an answer, read aloud by a screen reader
+    var verdict = document.createElement("div");
+    verdict.className = "ocots-quiz-verdict";
+    verdict.setAttribute("role", "status");
+    answer.before(verdict);
+
+    function mark(choice, state) {
+      if (state) choice.element.dataset.state = state; else delete choice.element.dataset.state;
+    }
+    function pick(choice, picked) {
+      choice.picked = picked;
+      if (several) choice.button.setAttribute("aria-checked", picked);
+    }
+    function say(right) {
+      var p = document.createElement("p");
+      p.textContent = right ? quiz.dataset.textRight : quiz.dataset.textWrong;
+      verdict.dataset.state = right ? "right" : "wrong";
+      verdict.replaceChildren(p);
+      // why, for each choice of the reader (a copy: another try may need it again)
+      choices.forEach(function (c) {
+        if (!c.picked || !c.why) return;
+        var why = c.why.cloneNode(true);
+        why.hidden = false;
+        verdict.append(why);
+      });
+    }
+    // the end: every right choice is marked, the answer is open, nothing can be changed
+    function end() {
+      done = true;
+      choices.forEach(function (c) {
+        if (c.right) mark(c, "right");
+        c.button.setAttribute("aria-disabled", "true"); // not disabled: the focus would be lost
+      });
+      if (check) check.remove();
+      answer.open = true;
+    }
+    function judge() {
+      var right = ocotsQuizIsRight(choices.map(function (c) { return c.right; }),
+                                   choices.map(function (c) { return c.picked; }));
+      say(right);
+      if (right) end();
+      return right;
+    }
+
+    choices.forEach(function (c) {
+      c.button.disabled = false;
+      if (several) {
+        c.button.setAttribute("role", "checkbox");
+        c.button.setAttribute("aria-checked", "false");
+      }
+      c.button.addEventListener("click", function () {
+        if (done) return;
+        if (several) {
+          pick(c, !c.picked);
+          verdict.replaceChildren();
+          return;
+        }
+        choices.forEach(function (other) { pick(other, other === c); });
+        if (!judge()) mark(c, "wrong");
+      });
+    });
+
+    var check = null;
+    if (several) {
+      check = document.createElement("button");
+      check.type = "button";
+      check.className = "ocots-quiz-check";
+      check.textContent = quiz.dataset.check;
+      check.addEventListener("click", function () {
+        if (judge()) answer.querySelector("summary").focus({ preventScroll: true });
+      });
+      verdict.before(check);
+    }
+    answer.addEventListener("toggle", function () { if (answer.open && !done) { verdict.replaceChildren(); end(); } });
+    quiz.classList.add("ocots-quiz-ready");
+  }
+
+  document.querySelectorAll(".ocots-quiz").forEach(start);
+})();
+</script>
