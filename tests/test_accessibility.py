@@ -41,13 +41,14 @@ class TestContrast(unittest.TestCase):
         self.assertAlmostEqual(contrast("#000000", "#ffffff"), 21)
         self.assertLess(contrast("#6a6a71", "#1b1b1f"), 3.3)  # the grey before: refused
 
-    def test_the_greys_of_the_dark_theme_are_readable(self):
-        dark = TOKENS["palette"]["dark"]
-        backgrounds = [dark["canvas"], dark["canvas-alt"], dark["canvas-soft"],
-                       over(dark["gray-soft"], dark["canvas"])]
-        for ink in ("ink-1", "ink-2", "ink-3"):
-            for b in backgrounds:
-                self.assertGreaterEqual(contrast(dark[ink], b), 4.5, f"{ink} on {b}")
+    def test_the_text_and_the_links_are_readable(self):
+        for theme in ("light", "dark"):
+            palette = TOKENS["palette"][theme]
+            backgrounds = [palette["canvas"], palette["canvas-alt"], palette["canvas-soft"],
+                           over(palette["gray-soft"], palette["canvas"])]
+            for ink in ("ink-1", "ink-2", "ink-3", "blue-1"):
+                for b in backgrounds:
+                    self.assertGreaterEqual(contrast(palette[ink], b), 4.5, f"{theme}: {ink} on {b}")
 
 
 class TestLinksAndTables(unittest.TestCase):
