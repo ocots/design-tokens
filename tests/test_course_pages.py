@@ -20,8 +20,23 @@ class TestCoursePages(unittest.TestCase):
     def test_every_class_of_the_engine_has_a_rule(self):
         for cls in ("ocots-kicker", "ocots-page-title", "ocots-actions", "ocots-button",
                     "ocots-also", "ocots-cards", "ocots-card", "ocots-card-title",
-                    "ocots-card-links", "ocots-tp-links", "ocots-status", "ocots-version"):
+                    "ocots-card-links", "ocots-tp-links", "ocots-status", "ocots-version",
+                    "ocots-illustration", "ocots-abstract", "ocots-card-objective",
+                    "ocots-card-picture", "ocots-card-practice", "ocots-contribute"):
             self.assertRegex(SCSS, r"\." + cls + r"\b[^{]*\{", cls)
+
+    def test_the_whole_card_is_a_link_and_its_other_links_stay_above(self):
+        self.assertIn("position: relative", rule(".ocots-card"))
+        self.assertIn("inset: 0", rule(".ocots-card-title::after"))
+        self.assertIn("z-index: 1", rule(".ocots-card-objective a, .ocots-card-links a"))
+
+    def test_the_picture_of_a_card_follows_the_theme(self):
+        # it is a figure drawn for paper: as is, it is unreadable on a dark card
+        self.assertIn("var(--ocots-figure-filter)", rule(".ocots-card-picture"))
+
+    def test_the_illustration_leaves_a_phone_to_the_text(self):
+        self.assertIn("display: none",
+                      rule("@media (max-width: 767.98px) { .ocots-illustration"))
 
     def test_a_group_of_the_menu_is_always_open(self):
         self.assertIn("display: none", rule(
