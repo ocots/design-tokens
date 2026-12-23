@@ -163,7 +163,8 @@ viewof u = range([0, 1], { step: 0.05, value: 0, label: tex`u`, play: true })
 - `range([min, max], {step, value, label, digits, unit, play, interval})`: label, slider, number field with step buttons, unit, play/pause (the value runs back and forth) and reset;
 - `format(value, digits)`: `digits` significant digits (3 by default), a true minus sign;
 - `colours(...roles)`: the colours of roles, read from the page (`colours("series-1", "series-ink")`);
-- `scheme()`: `"light"` or `"dark"`, updated when the reader switches; a cell that reads it redraws.
+- `scheme()`: `"light"` or `"dark"`, updated when the reader switches; a cell that reads it redraws;
+- `animation({duration, draw, still, label, rate})`: a figure that starts by itself and loops, with a pause button in its corner (a click on the figure does the same). `draw(t)` gives the picture at `t` seconds, or null when nothing has changed. It stops out of the screen and on a hidden slide; a reader who asked the system for less motion gets the picture at `still` (the last one by default) and may start it. `label` describes it for a screen reader.
 
 ## In LaTeX
 
