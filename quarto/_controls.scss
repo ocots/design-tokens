@@ -26,3 +26,23 @@
   border: 1px solid var(--ocots-button-border); border-radius: var(--ocots-radius-control);
   background: var(--ocots-button-bg); color: var(--ocots-button-text);
   &:hover { color: var(--ocots-button-hover-text); border-color: var(--ocots-button-hover-border); } }
+
+// An animated figure (animation, assets/ocots-interactive.js): a click on it pauses it, and so
+// does the button in its corner, for the keyboard. The button is discreet while it plays.
+.ocots-animation { position: relative; width: fit-content; max-width: 100%; margin-inline: auto; }
+.ocots-animation-picture { cursor: pointer; }
+.ocots-animation-button { position: absolute; top: .4rem; right: .4rem; width: 2.2rem; height: 2.2rem;
+  padding: 0; line-height: 1; border: 1px solid var(--ocots-button-border);
+  border-radius: var(--ocots-radius-pill); background: var(--ocots-page-bg);
+  color: var(--ocots-text-soft); opacity: .75; transition: opacity .2s;
+  &:hover, &:focus-visible { opacity: 1; color: var(--ocots-link); border-color: var(--ocots-link); }
+  &:focus-visible { outline: 2px solid var(--ocots-link); outline-offset: 2px; } }
+// a table that fills in as the figure plays: its cells keep their place, so that nothing moves
+// (the second selector is there to win over the tables of reveal.js, on the slides)
+.ocots-animation-table, .reveal .slides table.ocots-animation-table { width: auto; margin: .2rem auto 0; border-collapse: collapse;
+  font-size: .95rem; font-variant-numeric: tabular-nums;
+  th, td { min-width: 3.4rem; padding: .15rem .6rem; text-align: center; font-weight: 400; line-height: 1.5;
+    border: 0; border-bottom: 1px solid var(--ocots-c-divider); background: none;
+    color: var(--ocots-page-text); }
+  tr:last-child > * { border-bottom: 0; }
+  th { min-width: 2rem; font-style: italic; color: var(--ocots-text-soft); } }

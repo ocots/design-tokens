@@ -133,3 +133,80 @@ export async function* scheme() {
     yield last ? "dark" : "light";
   }
 }
+
+const ANIMATION_WORDS = {
+  fr: { play: "Lancer l’animation", pause: "Mettre en pause" },
+  en: { play: "Play the animation", pause: "Pause" },
+};
+
+// An animated figure: it starts by itself, loops, and the reader can always stop it.
+//
+//   animation({ duration: 12, draw: (t) => Plot.plot({ ... }), label: "What it shows" })
+//
+// `draw(t)` gives the picture at t seconds, 0 <= t <= duration (an element, or null when
+// nothing has changed since the last call). `still` is the time of the picture shown to a
+// reader who asked for less motion (by default the last one), who may still start it.
+// The button in the corner pauses and plays, as does a click on the figure. The clock stops
+// out of the screen and on a hidden slide, and goes on when the figure comes back, unless the
+// reader paused it. Its time is `figure.time`; a change of theme draws the same time again.
+export function animation({ duration, draw, still = duration, label = "", rate = 30 }) {
+  if (!(duration > 0)) throw new Error("animation: duration must be a positive number of seconds");
+  const words = ANIMATION_WORDS[(document.documentElement.lang || "en").slice(0, 2)]
+    ?? ANIMATION_WORDS.en;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const picture = el("div", { class: "ocots-animation-picture",
+    ...(label ? { role: "img", "aria-label": label } : {}) });
+  const button = el("button", { type: "button", class: "ocots-animation-button" });
+  const figure = el("div", { class: "ocots-animation" }, [picture, button]);
+
+  let time = reduced ? still : 0;
+  let wanted = !reduced;  // what the reader wants; it runs only while it is on the screen
+  let visible = false;
+  let frame = null;
+  let last = null;
+  const show = () => { const p = draw(time); if (p) picture.replaceChildren(p); };
+  const step = (now) => {
+    // a frame late (a tab in the background) does not make the figure jump
+    const elapsed = last === null ? 0 : Math.min((now - last) / 1000, 0.25);
+    if (last === null || elapsed >= 1 / rate - 0.002) {
+      last = now;
+      time = (time + elapsed) % duration;
+      show();
+    }
+    frame = requestAnimationFrame(step);
+  };
+  const update = () => {
+    const runs = wanted && visible;
+    if (runs && frame === null) { last = null; frame = requestAnimationFrame(step); }
+    if (!runs && frame !== null) { cancelAnimationFrame(frame); frame = null; }
+    button.textContent = wanted ? "⏸" : "▶";
+    const text = wanted ? words.pause : words.play;
+    button.setAttribute("aria-label", text);
+    button.title = text;
+  };
+  const toggle = () => {
+    wanted = !wanted;
+    if (wanted && time >= duration) time = 0;  // from the last picture, start again
+    update();
+  };
+  button.addEventListener("click", (e) => { e.stopPropagation(); toggle(); });
+  // the space bar on the button must not also turn the slide (reveal.js)
+  button.addEventListener("keydown", (e) => {
+    if (e.key === " " || e.key === "Enter") e.stopPropagation();
+  });
+  picture.addEventListener("click", toggle);
+  new IntersectionObserver((entries) => {
+    visible = entries[entries.length - 1].isIntersecting;
+    update();
+  }, { threshold: 0.2 }).observe(figure);
+  (async () => {
+    const themes = scheme();
+    await themes.next();
+    while (true) { await themes.next(); show(); }
+  })();
+
+  Object.defineProperty(figure, "time", { get: () => time });
+  show();
+  update();
+  return figure;
+}
