@@ -2,14 +2,13 @@
 /* The pages of the site, in the style of VitePress: headings, sidebar, table of contents,
    the toolbar of a page and the light/dark switch. */
 ::selection { background: var(--ocots-selection-bg); }
-// links: the colour changes on hover, no underline; the focus ring only from the keyboard
+// links: the colour changes on hover, no underline at rest; the focus ring only from the keyboard
 a { text-decoration: none; }
 a:hover { color: var(--ocots-link-hover); text-decoration: none; }
-// except in the text, where the colour alone does not tell a link from the words around it: the
-// dotted rule of the references (a.ocots-ref). A link with a class of its own is drawn elsewhere;
-// the path at the top, the cards and the names in the block Explorer are links only, no text around
-main :is(p, li, dd, td, .csl-entry) a:is(:not([class]), .uri, .external):not(.breadcrumb a, .ocots-card a, .ocots-explorer-name a) {
-  border-bottom: 1px dotted var(--ocots-ref-underline); }
+// in the text, a rule under the mouse or the keyboard focus only: at rest, the dotted rule is for the
+// references, which open a preview (a.ocots-ref)
+main :is(p, li, dd, td, .csl-entry) a:is(:not([class]), .uri, .external):not(.breadcrumb a):is(:hover, :focus-visible) {
+  border-bottom: 1px solid currentColor; }
 a:focus { outline: none; }
 a:focus-visible { outline: 2px solid var(--ocots-link); outline-offset: 2px; border-radius: 2px; }
 
