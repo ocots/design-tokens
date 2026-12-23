@@ -277,7 +277,7 @@ function el(tag) {
 }
 var root = el("html"); root.lang = "en"; if (HIDDEN) root.dataset.ocotsSidebar = "hidden";
 var container = el("div"), sidebar = el("nav");
-var document = { documentElement: root,
+var document = { documentElement: root, addEventListener: function () {},
   createElement: el,
   querySelector: function (s) { return s === "#quarto-header .navbar-container" ? container : null; },
   querySelectorAll: function () { return []; },

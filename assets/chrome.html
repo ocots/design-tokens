@@ -86,6 +86,25 @@ var OCOTS_STRINGS = {
     boxesPlainHint: "No rule, no tint", names: { fr: "Français", en: "English" }
   }
 };
+// At each change of anchor, Quarto moves the page up by the height of the bar. The CSS already
+// leaves that room (scroll-padding-top, ocots-site.scss), and going back would move the page the
+// reader had left: the shift is undone, by a listener just before Quarto's and one just after.
+// Quarto adds its own at DOMContentLoaded, from the head: "interactive" comes before, and our
+// DOMContentLoaded, asked for later, comes after.
+function ocotsKeepAnchor(win, doc) {
+  var y = null;
+  doc.addEventListener("readystatechange", function () {
+    if (doc.readyState !== "interactive") return;
+    win.addEventListener("hashchange", function () { y = win.pageYOffset; });
+  });
+  doc.addEventListener("DOMContentLoaded", function () {
+    win.addEventListener("hashchange", function () {
+      if (y !== null) win.scrollTo({ left: win.pageXOffset, top: y, behavior: "instant" });
+      y = null;
+    });
+  });
+}
+if (typeof document !== "undefined") ocotsKeepAnchor(window, document);
 // The monogram of a site without a logo: the initials of the first two words of its title
 // longer than three letters (or of its first two words, when none is), in capitals.
 // "Suites réelles" gives "SR", "Calcul différentiel et intégral" gives "CD".
