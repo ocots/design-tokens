@@ -1,5 +1,5 @@
 """Tests of what a reader with low vision, a keyboard or a screen reader needs from the style: the
-contrast of the text, links that do not rely on their colour, a switch that says its state."""
+contrast of the text, links that answer to the mouse and the keyboard, a switch that says its state."""
 
 import json
 import re
@@ -52,10 +52,12 @@ class TestContrast(unittest.TestCase):
 
 
 class TestLinksAndTables(unittest.TestCase):
-    def test_a_link_in_the_text_has_a_rule(self):
-        rule = re.search(r"main :is\(p, li[^{]*\{([^}]*)\}", SITE)
-        self.assertIsNotNone(rule, "no rule for the links of the text")
-        self.assertIn("border-bottom: 1px dotted var(--ocots-ref-underline)", rule[1])
+    def test_a_link_in_the_text_has_a_rule_only_under_the_mouse_or_the_focus(self):
+        # at rest, the dotted rule says that a link opens a preview (a.ocots-ref)
+        rules = re.findall(r"^main :is\(p, li[^{]*\{[^}]*\}", SITE, re.MULTILINE)
+        self.assertEqual(len(rules), 1)
+        self.assertIn(":is(:hover, :focus-visible) {", rules[0])
+        self.assertIn("border-bottom: 1px solid", rules[0])
 
     def test_the_wide_table_scrolls(self):
         self.assertRegex(SITE, r"\.ocots-formalisation \{[^}]*overflow-x: auto")

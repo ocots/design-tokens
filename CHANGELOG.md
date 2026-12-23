@@ -12,7 +12,7 @@ For ocourses/demo-course.dev#164. Test: `tests/test_accessibility.py`.
 
 - **Visible change**: in the dark theme, the muted grey (the outline "On this page", the small lines) is lighter: its contrast goes from 3.2 to at least 4.5 on every background it is used on.
 - **Visible change**: in the light theme, the blue of the links is a little darker (`#0872b2`, was `#0a7fc6`; contrast on white 5.2, was 4.3), and so is the muted grey (`#6b6b70`, was `#929295`; 5.3, was 3.1). Both reach 4.5 on the grey of the menu too. The PDF, which takes the colours of the light theme, follows.
-- **Visible change**: a link in the text of a page has the dotted rule of the references; only its colour told it from the words around it.
+- **Visible change**: a link in the text of a page has a rule under the mouse or the keyboard focus. At rest its colour alone tells it from the text, by choice: the dotted rule stays the sign of a reference that opens a preview.
 - **Visible change**: on a phone, the table of the page "Formalisation" scrolls instead of widening the page.
 - The switch between light and dark tells a screen reader its name and whether it is on, and answers to the space bar.
 
