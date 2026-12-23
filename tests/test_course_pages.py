@@ -22,13 +22,23 @@ class TestCoursePages(unittest.TestCase):
                     "ocots-also", "ocots-cards", "ocots-card", "ocots-card-title",
                     "ocots-card-links", "ocots-tp-links", "ocots-status", "ocots-version",
                     "ocots-illustration", "ocots-abstract", "ocots-card-objective",
-                    "ocots-card-picture", "ocots-card-practice", "ocots-contribute"):
+                    "ocots-card-picture", "ocots-contribute"):
             self.assertRegex(SCSS, r"\." + cls + r"\b[^{]*\{", cls)
 
     def test_the_whole_card_is_a_link_and_its_other_links_stay_above(self):
         self.assertIn("position: relative", rule(".ocots-card"))
         self.assertIn("inset: 0", rule(".ocots-card-title::after"))
         self.assertIn("z-index: 1", rule(".ocots-card-objective a, .ocots-card-links a"))
+
+    def test_the_cards_have_the_same_width(self):
+        # a tutorial was set in from its chapter: two widths in the same column
+        # (review of ocourses/demo-course.dev#165)
+        self.assertNotRegex(SCSS, r"\.ocots-card-practice[^{]*\{[^}]*margin")
+
+    def test_an_empty_list_of_results_is_not_drawn(self):
+        # Quarto opens it as soon as the field is entered: its two borders made a line
+        # (no-query is the class Quarto gives it then; "no results" for a word stays shown)
+        self.assertIn("visibility: hidden", rule(".aa-Panel:has(.no-query)"))
 
     def test_the_picture_of_a_card_follows_the_theme(self):
         # it is a figure drawn for paper: as is, it is unreadable on a dark card

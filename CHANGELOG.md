@@ -4,6 +4,19 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Changed
+
+- **Visible change**: on the home page of a course, the cards of the tutorials and practical works have the width of the one of their chapter; they were set in from it. For ocourses/demo-course.dev#165.
+
+### Fixed
+
+- **Visible change**: a link to an anchor (an entry of the index, a reference of the bibliography, a statement, a section) lands just under the bar at the top, pinned or not. The target was hidden under the bar, or above the window. The two shifts of Quarto, which would add to this one, are removed; going back no longer moves the page either. Test: `tests/test_anchors.py`.
+- The search showed a line under its field before anything was typed: the borders of an empty list of results.
+
+---
+
 ## v0.20.0 — 2026-12-23
 
 ### Changed

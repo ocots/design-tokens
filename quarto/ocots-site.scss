@@ -8,6 +8,12 @@ a:hover { color: var(--ocots-link-hover); text-decoration: none; }
 a:focus { outline: none; }
 a:focus-visible { outline: 2px solid var(--ocots-link); outline-offset: 2px; border-radius: 2px; }
 
+// a link to an anchor lands just under the bar, pinned or not. Quarto makes that room in two other
+// ways, which would add to this one: a space before a section (removed here) and a shift of the page
+// at each change of anchor (undone by assets/chrome.html)
+html { scroll-padding-top: calc(var(--ocots-navbar-height) + .75rem); }
+html section:target::before { content: none; }
+
 // headings: VitePress sizes; a rule above the sections of a page
 main h1 { font-size: 2rem; line-height: 1.25; letter-spacing: -.02em; margin-bottom: 1.2rem; }
 main h1.ocots-part { font-size: 2.1rem; }
@@ -127,6 +133,8 @@ html.ocots-measuring-brand #quarto-header .navbar-brand-container {
 // the results: a list under the field, the hovered one tinted, not filled
 .aa-Panel { border: 1px solid var(--ocots-panel-border); border-radius: var(--ocots-radius-block);
   box-shadow: var(--ocots-shadow); }
+// nothing typed yet: Quarto opens a list without content, whose borders made a line under the field
+.aa-Panel:has(.no-query) { visibility: hidden; }
 .aa-Panel .aa-Item[aria-selected="true"], .aa-Panel .aa-Item[aria-selected="true"] * {
   background-color: var(--ocots-button-bg) !important; color: var(--ocots-page-text) !important; }
 .aa-Panel mark, .aa-Panel .search-match, .aa-Panel .aa-Item[aria-selected="true"] .search-match {
@@ -319,7 +327,8 @@ nav.page-navigation .nav-page i { display: none; }
 h1.ocots-page-title { margin-top: 0; }
 
 // the home page: the illustration of the course in the corner, its abstract, the buttons, the
-// slides in PDF, then a card per chapter, tutorial and practical work, in the order of work
+// slides in PDF, then a card per chapter, tutorial and practical work, in the order of work, all
+// of the same width
 // the illustration, beside the title: only where the title leaves it the room (not on a phone)
 #quarto-document-content:has(.ocots-illustration) { position: relative; }
 p:has(> .ocots-illustration) { margin: 0; }
@@ -373,9 +382,6 @@ p:has(> .ocots-illustration) { margin: 0; }
   .ocots-card:has(.ocots-card-picture) { flex-direction: row; align-items: center; }
   .ocots-card > p:has(> .ocots-card-picture) { flex: 0 0 34%; padding: 1rem 0 1rem 1rem; }
 }
-// a tutorial or a practical work: what goes with the chapter above, set in from it
-.ocots-card-practice { margin-left: 2rem; }
-@media (max-width: 575.98px) { .ocots-card-practice { margin-left: 1rem; } }
 // the message to the readers, after the cards
 .ocots-contribute { margin-top: 2rem; }
 
