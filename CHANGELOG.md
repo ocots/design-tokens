@@ -4,6 +4,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Fixed
+
+- The window Appearance tells a screen reader the name of each setting and the choice made (`aria-pressed`); only its look said it, except for the models. The three sizes of the text, all written "A", have a name.
+
+---
+
 ## v0.23.0 — 2026-12-23
 
 ### Fixed

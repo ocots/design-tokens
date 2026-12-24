@@ -415,10 +415,13 @@ function ocotsLicense(link, label) {
     g.innerHTML = '<div class="ocots-setting-title">' + title + "</div>";
     var row = document.createElement("div");
     row.className = "ocots-segmented";
+    row.setAttribute("role", "group");
+    row.setAttribute("aria-label", title);
     choices.forEach(function (c) {
       var b = document.createElement("button");
       b.type = "button"; b.textContent = c[1]; b.title = c[2] || c[1];
       b.dataset.value = c[0];
+      if (c[1] === "A") b.setAttribute("aria-label", b.title);  // the sizes: one letter for the three
       if (c[3]) b.className = c[3];
       b.addEventListener("click", function () { set(attr, key, c[0]); mark(); });
       row.appendChild(b);
@@ -426,7 +429,9 @@ function ocotsLicense(link, label) {
     var mark = function () {
       var current = root.dataset[attr] || "";
       row.querySelectorAll("button").forEach(function (b) {
-        b.classList.toggle("active", b.dataset.value === current);
+        var on = b.dataset.value === current;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");  // for a screen reader
       });
     };
     marks.push(mark);
