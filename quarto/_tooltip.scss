@@ -9,3 +9,6 @@
   .ocots-box { margin: .2rem 0; }
   .tippy-arrow { color: var(--ocots-tooltip-bg); }
 }
+// The name of a button of the bar (assets/chrome.html): one short line.
+.tippy-box[data-theme~="ocots-name"] { font-size: .8rem;
+  .tippy-content { padding: .2rem .55rem; } }

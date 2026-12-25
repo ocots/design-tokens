@@ -6,8 +6,11 @@
 //   - on the right, in this order: the versions of the site, when it is published in
 //     versions; the languages of the page; one button that expands or collapses every
 //     foldable block; the palette, which opens the window "Appearance" (model, size and width of
-//     the text, pinning of the bar at the top, width of the menu, form of the boxes); then the
-//     light/dark switch, and GitHub last.
+//     the text, pinning of the bar at the top, width of the menu, form of the boxes), with a
+//     line that explains the choice under the mouse or the focus; then the light/dark switch,
+//     and GitHub last.
+// The name of a button of the bar shows in a tooltip (tippy, loaded by Quarto), under the mouse
+// and at the keyboard focus.
 // Its texts follow the language of the page (<html lang>): OCOTS_STRINGS, French or English.
 //
 // The brand (the title of the site, and its logo when it has one) goes to the top of the
@@ -38,25 +41,33 @@ var OCOTS_STRINGS = {
     reset: "Réinitialiser", versions: "Versions de ce document",
     madeWith: "Fait avec", and: "et", licensed: "Contenu sous licence",
     size: "Taille du texte", sizeSmall: "Petite", sizeNormal: "Normale", sizeLarge: "Grande",
+    sizeWhy: "Agrandit ou réduit le texte de la page, sans toucher aux menus.",
+    sizeSmallHint: "Plus de texte à l'écran.", sizeNormalHint: "La taille du site.",
+    sizeLargeHint: "Pour lire de loin ou se reposer les yeux.",
     width: "Largeur du texte", widthNormal: "Normale", widthWide: "Large", widthFull: "Pleine",
-    widthNormalHint: "Une ligne de longueur de lecture",
-    widthWideHint: "Un texte plus large, les menus aux bords",
-    widthFullHint: "Le texte prend toute la place entre les menus",
+    widthWhy: "La longueur des lignes du texte, entre les menus.",
+    widthNormalHint: "Une ligne de longueur de lecture.",
+    widthWideHint: "Un texte plus large, les menus aux bords.",
+    widthFullHint: "Le texte prend toute la place entre les menus.",
     navbar: "Barre du haut", navbarAuto: "Automatique", navbarPinned: "Épinglée",
-    navbarAutoHint: "Se masque pendant la descente et revient à la remontée",
-    navbarPinnedHint: "Reste visible pendant la lecture",
+    navbarWhy: "Ce que fait la barre des boutons pendant la lecture.",
+    navbarAutoHint: "Se masque pendant la descente et revient à la remontée.",
+    navbarPinnedHint: "Reste visible pendant la lecture.",
     model: "Modèle", modelPoly: "Poly", modelDocs: "Docs", modelSobre: "Sobre",
-    modelPolyHint: "L'aspect du polycopié : sa police, des encadrés à filet",
-    modelDocsHint: "L'aspect d'une documentation : Barlow, des encadrés teintés",
-    modelSobreHint: "Sans cadre, pour lire longtemps",
+    modelWhy: "L'allure générale : la police, l'interligne et les encadrés.",
+    modelPolyHint: "L'aspect du polycopié : sa police, des encadrés à filet.",
+    modelDocsHint: "L'aspect d'une documentation : Barlow, des encadrés teintés.",
+    modelSobreHint: "Sans cadre, pour lire longtemps.",
     menu: "Largeur du menu", menuNarrow: "Étroit", menuNormal: "Normal", menuWide: "Large",
-    menuNarrowHint: "Un menu étroit, plus de place pour le texte",
-    menuNormalHint: "La largeur du site (plus étroite sur tablette)",
-    menuWideHint: "Un menu large, pour les titres longs",
+    menuWhy: "La place du menu de gauche, celui des pages.",
+    menuNarrowHint: "Un menu étroit, plus de place pour le texte.",
+    menuNormalHint: "La largeur du site (plus étroite sur tablette).",
+    menuWideHint: "Un menu large, pour les titres longs.",
     boxes: "Encadrés", boxesDefault: "Modèle", boxesBracket: "Filet", boxesShaded: "Teinte",
-    boxesPlain: "Sans", boxesDefaultHint: "La forme du modèle",
-    boxesBracketHint: "Un filet à gauche et dessous", boxesShadedHint: "Un fond teinté",
-    boxesPlainHint: "Ni filet ni teinte", names: { fr: "Français", en: "English" }
+    boxesPlain: "Sans", boxesWhy: "La forme des définitions, des énoncés et des remarques.",
+    boxesDefaultHint: "La forme du modèle choisi plus haut.",
+    boxesBracketHint: "Un filet à gauche et dessous.", boxesShadedHint: "Un fond teinté.",
+    boxesPlainHint: "Ni filet ni teinte.", names: { fr: "Français", en: "English" }
   },
   en: {
     sidebar: "Fold or unfold the menu", search: "Search",
@@ -65,25 +76,33 @@ var OCOTS_STRINGS = {
     reset: "Reset", versions: "Versions of this document",
     madeWith: "Made with", and: "and", licensed: "Content licensed under",
     size: "Size of the text", sizeSmall: "Small", sizeNormal: "Normal", sizeLarge: "Large",
+    sizeWhy: "Makes the text of the page larger or smaller, not the menus.",
+    sizeSmallHint: "More text on the screen.", sizeNormalHint: "The size of the site.",
+    sizeLargeHint: "To read from afar or to rest your eyes.",
     width: "Width of the text", widthNormal: "Normal", widthWide: "Wide", widthFull: "Full",
-    widthNormalHint: "A line of reading length",
-    widthWideHint: "A wider text, the menus at the edges",
-    widthFullHint: "The text takes all the room between the menus",
+    widthWhy: "The length of the lines of the text, between the menus.",
+    widthNormalHint: "A line of reading length.",
+    widthWideHint: "A wider text, the menus at the edges.",
+    widthFullHint: "The text takes all the room between the menus.",
     navbar: "Top bar", navbarAuto: "Automatic", navbarPinned: "Pinned",
-    navbarAutoHint: "Hides on the way down and returns on the way up",
-    navbarPinnedHint: "Stays visible while reading",
+    navbarWhy: "What the bar of buttons does while you read.",
+    navbarAutoHint: "Hides on the way down and returns on the way up.",
+    navbarPinnedHint: "Stays visible while reading.",
     model: "Model", modelPoly: "Notes", modelDocs: "Docs", modelSobre: "Sober",
-    modelPolyHint: "The look of the lecture notes, their font and ruled boxes",
-    modelDocsHint: "The look of a documentation, Barlow and tinted boxes",
-    modelSobreHint: "No frames, to read for long",
+    modelWhy: "The general look, with its font, its line spacing and its boxes.",
+    modelPolyHint: "The look of the lecture notes, their font and ruled boxes.",
+    modelDocsHint: "The look of a documentation, Barlow and tinted boxes.",
+    modelSobreHint: "No frames, for long reading.",
     menu: "Width of the menu", menuNarrow: "Narrow", menuNormal: "Normal", menuWide: "Wide",
-    menuNarrowHint: "A narrow menu, more room for the text",
-    menuNormalHint: "The width of the site (narrower on a tablet)",
-    menuWideHint: "A wide menu, for long titles",
+    menuWhy: "The room of the menu on the left, the one of the pages.",
+    menuNarrowHint: "A narrow menu, more room for the text.",
+    menuNormalHint: "The width of the site (narrower on a tablet).",
+    menuWideHint: "A wide menu, for long titles.",
     boxes: "Boxes", boxesDefault: "Model", boxesBracket: "Bracket", boxesShaded: "Shaded",
-    boxesPlain: "Plain", boxesDefaultHint: "The form of the model",
-    boxesBracketHint: "A rule on the left and below", boxesShadedHint: "A tinted background",
-    boxesPlainHint: "No rule, no tint", names: { fr: "Français", en: "English" }
+    boxesPlain: "Plain", boxesWhy: "The form of the definitions, statements and remarks.",
+    boxesDefaultHint: "The form of the model chosen above.",
+    boxesBracketHint: "A rule on the left and below.", boxesShadedHint: "A tinted background.",
+    boxesPlainHint: "No rule, no tint.", names: { fr: "Français", en: "English" }
   }
 };
 // At each change of anchor, Quarto moves the page up by the height of the bar. The CSS already
@@ -174,10 +193,28 @@ function ocotsLicense(link, label) {
     return '<svg viewBox="0 0 24 24" aria-hidden="true">' + body + "</svg>";
   };
   var path = function (d) { return icon('<path d="' + d + '"/>'); };
+  // the name of a button, in a tooltip in the style of the previews of references. Without tippy
+  // (a page that does not load it), the title of the browser. Not over an open window, nor
+  // when a click gives the focus back; Escape hides it.
+  var tip = function (el, text) {
+    if (!window.tippy) { el.title = text; return; }
+    el.removeAttribute("title");
+    if (el._tippy) { el._tippy.setContent(text); return; }
+    window.tippy(el, {
+      theme: "ocots ocots-name", content: text, placement: "bottom", delay: [250, 0], touch: false,
+      aria: { content: null, expanded: false },  // the button has its own name and state
+      onShow: function () {
+        if (el.parentNode.querySelector(".ocots-nav-panel:not([hidden])")) return false;
+        if (!el.matches(":hover") && !el.matches(":focus-visible")) return false;
+      }
+    });
+    el.addEventListener("keydown", function (e) { if (e.key === "Escape") el._tippy.hide(); });
+  };
   var button = function (cls, title, svg) {
     var b = document.createElement("button");
     b.type = "button"; b.className = "ocots-nav-button " + cls;
-    b.title = title; b.setAttribute("aria-label", title); b.innerHTML = svg;
+    b.setAttribute("aria-label", title); b.innerHTML = svg;
+    tip(b, title);
     return b;
   };
   var container = document.querySelector("#quarto-header .navbar-container");
@@ -345,7 +382,10 @@ function ocotsLicense(link, label) {
     panel.className = "ocots-nav-panel"; panel.hidden = true;
     b.setAttribute("aria-expanded", "false");
     var show = function (open) {
+      var inside = !open && panel.contains(document.activeElement);
       panel.hidden = !open;
+      if (inside) b.focus({ preventScroll: true });  // the keyboard goes on from the button
+      if (open && b._tippy) b._tippy.hide();
       b.setAttribute("aria-expanded", String(open));
     };
     b.addEventListener("click", function (e) {
@@ -382,12 +422,12 @@ function ocotsLicense(link, label) {
   // --- expand or collapse every foldable block: one button, which says what it will do
   var foldables = document.querySelectorAll("details.ocots-fold");
   if (foldables.length) {
-    var all = button("ocots-fold-all", "", "");
+    var all = button("ocots-fold-all", T.expand, "");
     var update = function () {
       var closed = Array.prototype.some.call(foldables, function (d) { return !d.open; });
       all.dataset.ocotsFold = closed ? "open" : "close";
-      all.title = closed ? T.expand : T.collapse;
-      all.setAttribute("aria-label", all.title);
+      all.setAttribute("aria-label", closed ? T.expand : T.collapse);
+      tip(all, closed ? T.expand : T.collapse);
       all.innerHTML = closed ? path("M7 9l5-5 5 5M7 15l5 5 5-5") : path("M7 4l5 5 5-5M7 20l5-5 5 5");
     };
     foldables.forEach(function (d) { d.addEventListener("toggle", update); });
@@ -407,23 +447,78 @@ function ocotsLicense(link, label) {
   var close = button("ocots-window-close", T.close, path("M6 6l12 12M18 6L6 18"));
   close.addEventListener("click", function () { appearance.show(false); });
   head.appendChild(close);
-  appearance.panel.appendChild(head);
-  var marks = [];
-  var group = function (title, attr, key, choices) {
+  var settings = document.createElement("div");
+  settings.className = "ocots-window-settings";
+  // the line that explains: the choice under the mouse or the focus, else the last one made
+  var line = document.createElement("div");
+  line.className = "ocots-setting-line";
+  line.innerHTML = "<b></b><span></span>";
+  var say = function (title, name, hint) {
+    line.children[0].textContent = title + (name ? (lang === "fr" ? "\u00a0: " : ": ") + name : "");
+    line.children[1].textContent = hint;
+  };
+  var explain = function (el, title, name, hint, rest) {
+    if (hint) el.setAttribute("aria-description", hint);  // for a screen reader
+    ["mouseenter", "focus"].forEach(function (t) {
+      el.addEventListener(t, function () { say(title, name, hint); });
+    });
+    ["mouseleave", "blur"].forEach(function (t) { el.addEventListener(t, rest); });
+  };
+  // the drawings: a page of 46 x 27, in the colour of the text of its button
+  var draw = function (body) {
+    return '<svg class="ocots-drawing" viewBox="0 0 46 27" aria-hidden="true">' + body + "</svg>";
+  };
+  var bar = function (x, y, w, h, o) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h +
+      '" rx="1" fill="currentColor" opacity="' + o + '"/>';
+  };
+  var text = function (x, y, w, n) {  // n lines, the last one shorter
+    var out = "";
+    for (var i = 0; i < n; i++) out += bar(x, y + 4 * i, i === n - 1 ? .65 * w : w, 1.6, .65);
+    return out;
+  };
+  var stroke = function (shape, more) {
+    return "<" + shape + ' fill="none" stroke="currentColor" ' + (more || "") + "/>";
+  };
+  var sheet = stroke('rect x=".6" y=".6" width="44.8" height="25.8" rx="2.5"', 'opacity=".45"');
+  var column = function (w) { return draw(sheet + bar(1, 1, w, 25, .45) + text(w + 5, 6, 36 - w, 4)); };
+  var letter = function (size) {
+    return '<span class="ocots-size-' + size + '" aria-hidden="true">A</span>';
+  };
+  var DRAWINGS = {
+    "ocots-size": { small: letter("small"), "": letter("normal"), large: letter("large") },
+    "ocots-layout": { "": draw(sheet + text(15, 6, 16, 4)), wide: draw(sheet + text(10, 6, 26, 4)),
+                      full: draw(sheet + text(4, 6, 38, 4)) },
+    "ocots-navbar": {
+      "": draw(sheet + stroke('rect x="1.5" y="1.5" width="43" height="5" rx="1.5"',
+                              'stroke-dasharray="2.5 2"') + text(12, 11, 22, 3)),
+      pinned: draw(sheet + bar(1, 1, 44, 6, .5) + text(12, 11, 22, 3)) },
+    "ocots-menu": { narrow: column(6), "": column(11), wide: column(17) },
+    "ocots-boxes": {
+      "": draw(stroke('path d="M5 5v16h36"', 'stroke-width="1.5" stroke-dasharray="3 2"') + text(10, 8, 28, 3)),
+      bracket: draw(stroke('path d="M5 5v16h36"', 'stroke-width="2"') + text(10, 8, 28, 3)),
+      shaded: draw(bar(4, 4, 38, 19, .2) + text(9, 8, 28, 3)), plain: draw(text(6, 8, 34, 3)) }
+  };
+  var marks = [], rests = [];
+  // a setting: its title, explained by `why`, and one button per choice [value, name, hint]
+  var group = function (title, attr, key, choices, why) {
     var g = document.createElement("div");
     g.className = "ocots-setting";
-    g.innerHTML = '<div class="ocots-setting-title">' + title + "</div>";
     var row = document.createElement("div");
     row.className = "ocots-segmented";
     row.setAttribute("role", "group");
     row.setAttribute("aria-label", title);
+    var rest = function () {
+      var c = choices.filter(function (c) { return c[0] === (root.dataset[attr] || ""); })[0];
+      if (c) say(title, c[1], c[2]);
+    };
     choices.forEach(function (c) {
       var b = document.createElement("button");
-      b.type = "button"; b.textContent = c[1]; b.title = c[2] || c[1];
-      b.dataset.value = c[0];
-      if (c[1] === "A") b.setAttribute("aria-label", b.title);  // the sizes: one letter for the three
-      if (c[3]) b.className = c[3];
-      b.addEventListener("click", function () { set(attr, key, c[0]); mark(); });
+      b.type = "button"; b.dataset.value = c[0];
+      b.innerHTML = DRAWINGS[key][c[0]] + (key === "ocots-size" ? "" : "<span>" + c[1] + "</span>");
+      if (key === "ocots-size") b.setAttribute("aria-label", c[1]);  // one letter for the three
+      explain(b, title, c[1], c[2], rest);
+      b.addEventListener("click", function () { set(attr, key, c[0]); mark(); rest(); });
       row.appendChild(b);
     });
     var mark = function () {
@@ -434,10 +529,17 @@ function ocotsLicense(link, label) {
         b.setAttribute("aria-pressed", on ? "true" : "false");  // for a screen reader
       });
     };
-    marks.push(mark);
+    marks.push(mark); rests.push(rest);
     mark();
+    g.appendChild(heading(title, why, rest));
     g.appendChild(row);
-    appearance.panel.appendChild(g);
+    settings.appendChild(g);
+  };
+  var heading = function (title, why, rest) {
+    var h = document.createElement("div");
+    h.className = "ocots-setting-title"; h.textContent = title;
+    explain(h, title, "", why, rest);
+    return h;
   };
   // the model (quarto/_models.scss): one preview per model of the project, read from the
   // style (--model-names, --model-author: the author's); choosing the author's stores nothing
@@ -449,22 +551,27 @@ function ocotsLicense(link, label) {
   if (models) {
     var mg = document.createElement("div");
     mg.className = "ocots-setting";
-    mg.innerHTML = '<div class="ocots-setting-title">' + T.model + "</div>";
     var cards = document.createElement("div");
     cards.className = "ocots-models";
+    cards.setAttribute("role", "group");
+    cards.setAttribute("aria-label", T.model);
+    var restModel = function () {
+      var name = root.dataset.ocotsModel || authors, n = NAMES[name] || [name, ""];
+      say(T.model, n[0], n[1]);
+    };
     models.split(/[\s,]+/).forEach(function (name) {
       var b = document.createElement("button");
       var label = (NAMES[name] || [name])[0];
       b.type = "button"; b.dataset.value = name;
       b.className = "ocots-model-card ocots-model-" + name;
-      b.title = (NAMES[name] || [name, name])[1];
+      explain(b, T.model, label, (NAMES[name] || [name, ""])[1], restModel);
       b.innerHTML = '<span class="ocots-model-sample" aria-hidden="true">Aa</span>' +
         '<span class="ocots-model-box" aria-hidden="true"></span>' +
         '<span class="ocots-model-name"></span>';
       b.querySelector(".ocots-model-name").textContent = label;
       b.addEventListener("click", function () {
         set("ocotsModel", "ocots-model", name === authors ? null : name);
-        markModel();
+        markModel(); restModel();
       });
       cards.appendChild(b);
     });
@@ -476,25 +583,25 @@ function ocotsLicense(link, label) {
         b.setAttribute("aria-pressed", on ? "true" : "false");
       });
     };
-    marks.push(markModel);
+    marks.push(markModel); rests.push(restModel);
     markModel();
-    mg.appendChild(cards);
-    appearance.panel.appendChild(mg);
+    mg.append(heading(T.model, T.modelWhy, restModel), cards);
+    settings.appendChild(mg);
   }
   group(T.size, "ocotsSize", "ocots-size", [
-    ["small", "A", T.sizeSmall, "ocots-size-small"], ["", "A", T.sizeNormal],
-    ["large", "A", T.sizeLarge, "ocots-size-large"]]);
+    ["small", T.sizeSmall, T.sizeSmallHint], ["", T.sizeNormal, T.sizeNormalHint],
+    ["large", T.sizeLarge, T.sizeLargeHint]], T.sizeWhy);
   group(T.width, "ocotsLayout", "ocots-layout", [
     ["", T.widthNormal, T.widthNormalHint], ["wide", T.widthWide, T.widthWideHint],
-    ["full", T.widthFull, T.widthFullHint]]);
+    ["full", T.widthFull, T.widthFullHint]], T.widthWhy);
   group(T.navbar, "ocotsNavbar", "ocots-navbar", [
-    ["", T.navbarAuto, T.navbarAutoHint], ["pinned", T.navbarPinned, T.navbarPinnedHint]]);
+    ["", T.navbarAuto, T.navbarAutoHint], ["pinned", T.navbarPinned, T.navbarPinnedHint]], T.navbarWhy);
   if (sidebar) group(T.menu, "ocotsMenu", "ocots-menu", [
     ["narrow", T.menuNarrow, T.menuNarrowHint], ["", T.menuNormal, T.menuNormalHint],
-    ["wide", T.menuWide, T.menuWideHint]]);
+    ["wide", T.menuWide, T.menuWideHint]], T.menuWhy);
   group(T.boxes, "ocotsBoxes", "ocots-boxes", [
     ["", T.boxesDefault, T.boxesDefaultHint], ["bracket", T.boxesBracket, T.boxesBracketHint],
-    ["shaded", T.boxesShaded, T.boxesShadedHint], ["plain", T.boxesPlain, T.boxesPlainHint]]);
+    ["shaded", T.boxesShaded, T.boxesShadedHint], ["plain", T.boxesPlain, T.boxesPlainHint]], T.boxesWhy);
   var foot = document.createElement("div");
   foot.className = "ocots-window-foot";
   foot.innerHTML = "<span>" + T.kept + "</span>";
@@ -503,9 +610,11 @@ function ocotsLicense(link, label) {
   reset.addEventListener("click", function () {
     KEYS.forEach(function (k) { set(k[0], k[1], null); });
     marks.forEach(function (m) { m(); });
+    rests[0]();
   });
   foot.appendChild(reset);
-  appearance.panel.appendChild(foot);
+  rests[0]();
+  appearance.panel.append(head, settings, line, foot);
   place(appearance.wrap);
 
   // --- separators around the switch, and GitHub (Quarto's tools) last
@@ -515,6 +624,13 @@ function ocotsLicense(link, label) {
     var links = tools.querySelectorAll("a.quarto-navigation-tool:not(.quarto-color-scheme-toggle)");
     if (links.length) tools.appendChild(separator());
     links.forEach(function (a) { tools.appendChild(a); });
+    // the tools of Quarto have a tooltip too: their title, or their name
+    [toggle].concat(Array.prototype.slice.call(links)).forEach(function (a) {
+      var name = a.getAttribute("title") || a.getAttribute("aria-label");
+      if (!name) return;
+      if (!a.getAttribute("aria-label")) a.setAttribute("aria-label", name);
+      tip(a, name);
+    });
   }
 
   // --- the versions, from ../versions.js (gh-pages), when the page is in a version folder
