@@ -38,6 +38,21 @@
 // the site, when the reader chose another than the author's) and data-ocots-boxes (the form
 // of the boxes, when the reader chose another than the model's). Keys "ocots-size",
 // "ocots-layout", "ocots-menu", "ocots-navbar", "ocots-sidebar", "ocots-model", "ocots-boxes".
+//
+// What the page of a chapter shows (the window Reading): data-ocots-reading (focus, results,
+// custom; nothing for the whole page), data-ocots-hide (the kinds of blocks to hide, read by
+// quarto/_reading.scss) and data-ocots-proofs (open, hidden). Keys "ocots-reading",
+// "ocots-reading-hidden" (the kinds that the custom mode hides) and "ocots-proofs". An unknown
+// value shows the whole page: a reader must not miss a block because of an old setting.
+var OCOTS_KINDS = ["text", "examples", "remarks", "figures", "quiz", "activities", "exercises",
+                   "lean", "making-of"];
+function ocotsHidden(mode, custom) {  // the kinds that a mode hides
+  if (mode === "focus") return ["activities", "lean", "making-of"];
+  if (mode === "results") return OCOTS_KINDS.slice();
+  if (mode !== "custom") return [];
+  var list = String(custom || "").split(" ");
+  return OCOTS_KINDS.filter(function (k) { return list.indexOf(k) >= 0; });
+}
 (function () {
   try {
     var root = document.documentElement;
@@ -47,6 +62,11 @@
       var v = localStorage.getItem(k[0]);
       if (v) root.dataset[k[1]] = v;
     });
+    var mode = localStorage.getItem("ocots-reading"), proofs = localStorage.getItem("ocots-proofs");
+    var hide = ocotsHidden(mode, localStorage.getItem("ocots-reading-hidden"));
+    if (["focus", "results", "custom"].indexOf(mode) >= 0) root.dataset.ocotsReading = mode;
+    if (hide.length) root.dataset.ocotsHide = hide.join(" ");
+    if (proofs === "open" || proofs === "hidden") root.dataset.ocotsProofs = proofs;
   } catch (e) { /* no storage: the defaults */ }
 })();
 </script>

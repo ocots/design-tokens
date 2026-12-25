@@ -128,14 +128,15 @@ def node(code):
 
 @unittest.skipUnless(shutil.which("node"), "node is not installed")
 class TestSettings(unittest.TestCase):
-    """A setting of the window Appearance and the line that explains it (chrome.html), on a fake page."""
+    """A setting of a window (Appearance, Reading) and the line that explains it (chrome.html), on a fake page."""
 
     @classmethod
     def setUpClass(cls):
-        start = CHROME.index("  var settings = document.createElement")
+        drawings = CHROME[CHROME.index("  // the drawings: a page of"):CHROME.index("  // --- a window of settings")]
+        start = CHROME.index("    var settings = document.createElement")
         cls.code = FAKE + """
 var lang = "en", set = function (attr, key, value) { root.dataset[attr] = value; };
-""" + CHROME[start:CHROME.index("  // the model (quarto/_models.scss)")].replace(
+""" + drawings + CHROME[start:CHROME.index("    var finish = function (reset)")].replace(
             'line.innerHTML = "<b></b><span></span>";', "line.children = [el('b'), el('span')];") + """
 group("Width", "ocotsLayout", "ocots-layout",
       [["", "Normal", "A line."], ["wide", "Wide", "A wider text."]], "The lines.");

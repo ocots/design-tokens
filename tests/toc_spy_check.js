@@ -3,7 +3,7 @@ const src=fs.readFileSync(process.argv[2],'utf8').replace(/^<script[^>]*>/,'').r
 function run(scrollY, innerH, scrollH, tops){
   const cls=[new Set(['active']),new Set(),new Set()];
   const links=tops.map((t,i)=>({getAttribute:k=>k==='href'?'http://x/p.html#h'+i:'#old',setAttribute(){},classList:{toggle:(c,on)=>on?cls[i].add(c):cls[i].delete(c)},addEventListener(){}}));
-  const heads=tops.map(t=>({getBoundingClientRect:()=>({top:t-scrollY})}));
+  const heads=tops.map(t=>({getBoundingClientRect:()=>({top:t-scrollY}),getClientRects:()=>[1]}));
   const listeners={};
   global.window={innerHeight:innerH,pageYOffset:scrollY,addEventListener:(e,f)=>{listeners[e]=f}};
   global.requestAnimationFrame=f=>f();

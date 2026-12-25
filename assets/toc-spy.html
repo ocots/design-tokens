@@ -23,10 +23,15 @@
     var bar = document.querySelector("#quarto-header");
     var line = (bar ? bar.getBoundingClientRect().bottom : 0) + 32;
     var index = -1;
-    heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top <= line) index = i; });
+    var last = -1;  // the last section shown: the window Reading may hide some (chrome.html)
+    heads.forEach(function (h, i) {
+      if (h && !h.getClientRects().length) return;
+      last = i;
+      if (h && h.getBoundingClientRect().top <= line) index = i;
+    });
     var doc = document.documentElement;
     if (doc.scrollHeight > window.innerHeight + 2 &&
-        window.innerHeight + window.pageYOffset >= doc.scrollHeight - 2) index = links.length - 1;
+        window.innerHeight + window.pageYOffset >= doc.scrollHeight - 2) index = last;
     if (index === current) return;
     current = index;
     links.forEach(function (a, i) { a.classList.toggle("active", i === index); });
