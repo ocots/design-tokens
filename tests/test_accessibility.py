@@ -104,34 +104,124 @@ on.keydown({ key: "Tab", preventDefault: function () { stopped++; } }); seen.pus
         self.assertEqual(out["seen"], ["false", "true", 1, "true", 1])
 
 
+# a fake page: what the functions of chrome.html call
+FAKE = """
+var el = function (tag) {
+  var e = { tag: tag, attributes: {}, children: [], dataset: {}, on: {}, innerHTML: "",
+    classList: { toggle: function () {} },
+    setAttribute: function (k, v) { this.attributes[k] = v; },
+    getAttribute: function (k) { return this.attributes[k] || null; },
+    removeAttribute: function (k) { delete this[k]; delete this.attributes[k]; },
+    addEventListener: function (t, f) { (this.on[t] = this.on[t] || []).push(f); },
+    fire: function (t, event) { (this.on[t] || []).forEach(function (f) { f(event); }); },
+    appendChild: function (c) { this.children.push(c); },
+    querySelectorAll: function () { return this.children; } };
+  return e; };
+var document = { createElement: el }, root = el("html"), window = {};
+"""
+
+
+def node(code):
+    out = subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True)
+    return json.loads(out.stdout)
+
+
 @unittest.skipUnless(shutil.which("node"), "node is not installed")
 class TestSettings(unittest.TestCase):
-    """A setting of the window Appearance (the function `group` of chrome.html, on a fake page)."""
+    """A setting of the window Appearance and the line that explains it (chrome.html), on a fake page."""
+
+    @classmethod
+    def setUpClass(cls):
+        start = CHROME.index("  var settings = document.createElement")
+        cls.code = FAKE + """
+var lang = "en", set = function (attr, key, value) { root.dataset[attr] = value; };
+""" + CHROME[start:CHROME.index("  // the model (quarto/_models.scss)")].replace(
+            'line.innerHTML = "<b></b><span></span>";', "line.children = [el('b'), el('span')];") + """
+group("Width", "ocotsLayout", "ocots-layout",
+      [["", "Normal", "A line."], ["wide", "Wide", "A wider text."]], "The lines.");
+var title = settings.children[0].children[0], row = settings.children[0].children[1];
+var said = function () { return line.children.map(function (c) { return c.textContent; }); };
+var pressed = function () { return row.children.map(function (b) { return b.attributes["aria-pressed"]; }); };
+"""
+
+    def run_js(self, code):
+        return node(self.code + code)
 
     def test_a_setting_says_its_name_and_the_choice_made(self):
-        group = re.search(r"  var group = function .*?\n  \};\n", CHROME, re.DOTALL)[0]
-        code = """
-var el = function (tag) { return { tag: tag, attributes: {}, children: [], dataset: {}, on: {},
-  classList: { toggle: function () {} },
-  setAttribute: function (k, v) { this.attributes[k] = v; },
-  addEventListener: function (t, f) { this.on[t] = f; },
-  appendChild: function (c) { this.children.push(c); },
-  querySelectorAll: function () { return this.children; } }; };
-var document = { createElement: el }, root = el("html"), marks = [], appearance = { panel: el("div") };
-var set = function (attr, key, value) { root.dataset[attr] = value; };
-""" + group + """
-group("Width", "ocotsLayout", "ocots-layout", [["", "Normal"], ["wide", "Wide"]]);
-var row = appearance.panel.children[0].children[0];
-var pressed = function () { return row.children.map(function (b) { return b.attributes["aria-pressed"]; }); };
-var before = pressed(); row.children[1].on.click();
-console.log(JSON.stringify([row.attributes, before, pressed()]));"""
-        out = subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True)
-        self.assertEqual(json.loads(out.stdout), [{"role": "group", "aria-label": "Width"},
-                                                  ["true", "false"], ["false", "true"]])
+        got = self.run_js("""var before = pressed(); row.children[1].fire("click");
+console.log(JSON.stringify([row.attributes, before, pressed()]));""")
+        self.assertEqual(got, [{"role": "group", "aria-label": "Width"},
+                               ["true", "false"], ["false", "true"]])
+
+    def test_the_line_follows_the_mouse_and_the_focus_then_returns_to_the_choice(self):
+        for enter, leave in (("mouseenter", "mouseleave"), ("focus", "blur")):
+            got = self.run_js(f"""row.children[1].fire("{enter}"); var over = said();
+row.children[1].fire("{leave}"); console.log(JSON.stringify([over, said()]));""")
+            self.assertEqual(got, [["Width: Wide", "A wider text."], ["Width: Normal", "A line."]])
+
+    def test_the_line_follows_a_choice(self):
+        got = self.run_js("""row.children[1].fire("click"); row.children[1].fire("mouseleave");
+console.log(JSON.stringify(said()));""")
+        self.assertEqual(got, ["Width: Wide", "A wider text."])
+
+    def test_the_title_explains_the_setting(self):
+        got = self.run_js("""title.fire("mouseenter"); console.log(JSON.stringify(said()));""")
+        self.assertEqual(got, ["Width", "The lines."])
+
+    def test_a_screen_reader_gets_the_sentence_and_no_browser_title(self):
+        got = self.run_js("""console.log(JSON.stringify(row.children.map(function (b) {
+  return [b.attributes["aria-description"], b.title || null]; })));""")
+        self.assertEqual(got, [["A line.", None], ["A wider text.", None]])
 
     def test_the_three_sizes_have_a_name_each(self):
         # their text is the same letter: a screen reader would say "A" three times
-        self.assertIn('if (c[1] === "A") b.setAttribute("aria-label", b.title);', CHROME)
+        got = self.run_js("""group("Size", "ocotsSize", "ocots-size",
+  [["small", "Small", "."], ["", "Normal", "."], ["large", "Large", "."]], ".");
+console.log(JSON.stringify(settings.children[1].children[1].children.map(function (b) {
+  return b.attributes["aria-label"]; })));""")
+        self.assertEqual(got, ["Small", "Normal", "Large"])
+
+    def test_each_choice_has_a_drawing_of_its_own(self):
+        choices = {key: re.findall(r'\["(\w*)", T\.', call) for key, call in re.findall(
+            r' group\(T\.\w+, "\w+", "([\w-]+)", (.*?)\);\n', CHROME, re.DOTALL)}
+        self.assertEqual(set(choices), {"ocots-size", "ocots-layout", "ocots-navbar", "ocots-menu",
+                                        "ocots-boxes"})
+        drawn = self.run_js("console.log(JSON.stringify(DRAWINGS));")
+        for key, values in choices.items():
+            self.assertEqual(set(drawn[key]), set(values), key)
+            self.assertEqual(len(set(drawn[key].values())), len(values), key)
+
+
+@unittest.skipUnless(shutil.which("node"), "node is not installed")
+class TestNames(unittest.TestCase):
+    """The name of a button of the bar, in a tooltip (`tip` of chrome.html)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tip = FAKE + re.search(r"  var tip = function .*?\n  \};\n", CHROME, re.DOTALL)[0]
+
+    def test_without_tippy_the_browser_shows_it(self):
+        got = node(self.tip + """var b = el("a"); tip(b, "Search");
+console.log(JSON.stringify(b.title));""")
+        self.assertEqual(got, "Search")
+
+    def shown(self, panel, state):
+        return node(self.tip + f"""
+window.tippy = function (e, o) {{ e.options = o; e._tippy = {{ setContent: function (t) {{ o.content = t; }} }}; }};
+var b = el("a"); b.title = "Old"; b.matches = function (s) {{ return s === {json.dumps(state)}; }};
+b.parentNode = {{ querySelector: function () {{ return {json.dumps(panel)}; }} }};
+tip(b, "Expand"); tip(b, "Collapse");
+console.log(JSON.stringify([b.title || null, b.options.content, b.options.onShow() !== false]));""")
+
+    def test_it_replaces_the_title_and_follows_the_state(self):
+        self.assertEqual(self.shown(None, ":hover"), [None, "Collapse", True])
+
+    def test_the_keyboard_shows_it(self):
+        self.assertTrue(self.shown(None, ":focus-visible")[2])
+
+    def test_not_over_an_open_window_nor_after_a_click(self):
+        self.assertFalse(self.shown({}, ":hover")[2])
+        self.assertFalse(self.shown(None, ":focus")[2])
 
 
 if __name__ == "__main__":

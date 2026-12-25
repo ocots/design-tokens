@@ -4,6 +4,19 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Changed
+
+For ocourses/demo-course.dev#217. Test: `tests/test_accessibility.py`.
+
+- **Visible change**: the name of a button of the bar shows in a tooltip in the style of the site, under the mouse and at the keyboard focus, instead of the `title` of the browser.
+- **Visible change**: in the window Appearance, a line explains the choice under the mouse or the focus, and the choices of width, bar, menu and boxes have a small drawing. The three sizes of the text have a sentence too. On a low screen the settings scroll, and the line and Reset stay visible.
+- **Visible change**: on a phone, the window Appearance is at the bottom of the screen, with larger buttons; the bar stays in place while it is open.
+- Closing a window of the bar with Escape or its cross gives the focus back to its button.
+
+---
+
 ## v0.23.1 — 2026-12-24
 
 ### Fixed
