@@ -1,0 +1,50 @@
+// "Suggest or report" (assets/explorer.html): a button on every page, a window (_window.scss) that asks
+// what the reader sends and about which statements, and a line in the menu of a block "Explorer".
+.ocots-discuss-line { margin: 1rem 0 0; text-align: left; }
+// the right menu of Quarto is shown from 992px on: the button is in it, or else after the text
+.ocots-discuss-beside { display: none; }
+.ocots-discuss-line:not(.ocots-discuss-beside) { margin-top: 2.5rem; text-align: right; }
+@media (min-width: 992px) {
+  .ocots-discuss-beside { display: block; }
+  .ocots-discuss-line.ocots-discuss-below { display: none; }
+}
+
+.ocots-discuss-form { display: flex; flex-direction: column; flex: 1; min-height: 0; margin: 0; }
+dialog.ocots-discuss { width: min(40rem, calc(100vw - 2.5rem)); }
+.ocots-discuss-body { flex: 1; min-height: 0; padding: .9rem 1.2rem; overflow-y: auto; }
+.ocots-discuss-group { margin: 0; padding: 0; border: 0;
+  & + .ocots-discuss-group { margin-top: 1.1rem; } }
+.ocots-discuss-legend { float: none; width: auto; margin: 0 0 .3rem; padding: 0;
+  color: var(--ocots-text-soft); font-size: .85rem; font-weight: 600; }
+.ocots-discuss-choice { display: flex; align-items: baseline; gap: .55rem; padding: .25rem 0;
+  font-size: .95rem; line-height: 1.4; cursor: pointer;
+  strong { font-weight: 600; }
+  input { flex: none; accent-color: var(--ocots-link);
+    &:focus-visible { outline: 2px solid var(--ocots-link); outline-offset: 2px; } } }
+.ocots-discuss-item { display: flex; align-items: baseline; justify-content: space-between; gap: .2rem 1rem;
+  flex-wrap: wrap;
+  > .ocots-discuss-choice { flex: 1 1 16rem; } }
+.ocots-discuss-see { font-size: .8rem; white-space: nowrap; }
+// on a phone the link is under its statement: in line with its text, and away from the next one
+@media (max-width: 575.98px) {
+  .ocots-discuss-item { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0; padding-bottom: .5rem;
+    > .ocots-discuss-choice { flex: none; padding-bottom: 0; } }
+  .ocots-discuss-see { align-self: flex-start; margin-left: 1.4rem; }
+}
+.ocots-discuss-foot { padding: .8rem 1.2rem 1rem; border-top: 1px solid var(--ocots-panel-border); }
+.ocots-discuss-note { margin: 0 0 .7rem; color: var(--ocots-text-soft); font-size: .85rem; line-height: 1.45;
+  &:empty { display: none; } }
+.ocots-discuss-go { display: inline-block; padding: .35rem .9rem; border: 1px solid var(--ocots-link);
+  border-radius: var(--ocots-radius-control); color: var(--ocots-link); font-size: .95rem; font-weight: 600;
+  text-decoration: none;
+  &:hover { background: var(--ocots-button-bg); text-decoration: underline; }
+  &:focus-visible { outline: 2px solid var(--ocots-link); outline-offset: 2px; } }
+
+// in the block "Explorer": under the entries, or after the content where the menu is a dropdown
+.ocots-discuss-entry { margin-top: 1rem; padding: .5rem .5rem .2rem; border: 0;
+  border-top: 1px solid var(--ocots-panel-border); background: transparent; color: var(--ocots-tab-text);
+  font-size: .85rem; line-height: 1.35; text-align: left;
+  svg { width: 1em; height: 1em; margin-left: .45em; vertical-align: -.12em; opacity: .8; }
+  &:hover { color: var(--ocots-tab-active-text); } }
+.ocots-explorer-menu > .ocots-discuss-entry { width: 100%; }
+@container (min-width: 520px) { .ocots-explorer-content > .ocots-discuss-entry { display: none; } }
