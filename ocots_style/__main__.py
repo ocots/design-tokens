@@ -1,8 +1,9 @@
 """Command line: ocots-style build | lint | styleguide (see the README).
 
     ocots-style build [--tokens FILE]...
-        check the tokens, then write quarto/_tokens.scss and latex/ocots-tokens.tex in this
-        repository (both ignored by git), when they change
+        check the tokens, then write quarto/_tokens.scss, latex/ocots-tokens.tex and
+        vitepress/ocots-tokens.css, and assemble assets/chrome.html from assets/chrome/*.js, in
+        this repository (all ignored by git), when they change
     ocots-style lint [--tokens FILE]... [--root DIR] [--web GLOB]... [--tex GLOB]...
         check that no colour is written outside the tokens, in this repository and in the
         project's files (globs relative to --root, default the current directory)
@@ -20,7 +21,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from . import lint, styleguide, tokens
+from . import chrome, lint, styleguide, tokens
 
 
 def main(argv=None) -> int:
@@ -49,6 +50,8 @@ def main(argv=None) -> int:
     if args.command == "build":
         for path in tokens.write(tok):
             print(f"tokens: {path.relative_to(tokens.HOME)}")
+        for path in chrome.write():
+            print(f"script: {path.relative_to(tokens.HOME)}")
     elif args.command == "lint":
         faults = lint.lint(tok, args.root, args.web, args.tex)
         for f in faults:

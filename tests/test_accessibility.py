@@ -9,11 +9,13 @@ import tomllib
 import unittest
 from pathlib import Path
 
+from ocots_style import chrome
+
 ROOT = Path(__file__).resolve().parents[1]
 TOKENS = tomllib.loads((ROOT / "tokens.toml").read_text())
 SITE = (ROOT / "quarto/ocots-site.scss").read_text()
 SWITCH = (ROOT / "assets/color-switch.html").read_text()
-CHROME = (ROOT / "assets/chrome.html").read_text()
+CHROME = chrome.text()
 
 
 def rgb(colour):
