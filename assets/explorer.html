@@ -56,6 +56,13 @@ function ocotsDiscussLine(key, item, page) {
     " · `" + key + "`";
 }
 
+// The name of a page: its title without the name of the site, which Quarto adds after the last dash
+// ("TD 1. Suites réelles – Cours"). The heading alone does not say which sheet it is.
+function ocotsDiscussPage(title) {
+  var parts = title.replace(/\s+/g, " ").trim().split(" – ");
+  return parts.length > 1 ? parts.slice(0, -1).join(" – ") : parts[0];
+}
+
 // The address of the issue, and how many lines were left out for it to stay short enough.
 function ocotsDiscussAddress(form, version, lines, longest) {
   function address(n) {
@@ -205,8 +212,7 @@ function ocotsDiscussSearch(search, key) {
     var data = JSON.parse(source.textContent);
     var NAME = FR ? "Proposer ou signaler" : "Suggest or report";
     var page = data.page || location.origin + location.pathname;
-    var heading = document.querySelector("main h1");
-    var pageName = ((heading && heading.textContent) || document.title).replace(/\s+/g, " ").trim();
+    var pageName = ocotsDiscussPage(document.title);
     // what the page shows, in its order
     var entries = Object.keys(data.items || {}).map(function (key) {
       return { key: key, item: data.items[key], box: document.getElementById(key) };

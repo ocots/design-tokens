@@ -25,6 +25,12 @@ dialog.ocots-discuss { width: min(40rem, calc(100vw - 2.5rem)); }
   flex-wrap: wrap;
   > .ocots-discuss-choice { flex: 1 1 16rem; } }
 .ocots-discuss-see { font-size: .8rem; white-space: nowrap; }
+// on a phone the link is under its statement: in line with its text, and away from the next one
+@media (max-width: 575.98px) {
+  .ocots-discuss-item { flex-direction: column; gap: 0; padding-bottom: .5rem;
+    > .ocots-discuss-choice { flex: none; padding-bottom: 0; } }
+  .ocots-discuss-see { margin-left: 1.4rem; }
+}
 .ocots-discuss-foot { padding: .8rem 1.2rem 1rem; border-top: 1px solid var(--ocots-panel-border); }
 .ocots-discuss-note { margin: 0 0 .7rem; color: var(--ocots-text-soft); font-size: .85rem; line-height: 1.45;
   &:empty { display: none; } }

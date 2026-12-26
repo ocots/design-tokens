@@ -88,6 +88,11 @@ class TestAddress(unittest.TestCase):
         self.assertEqual(len(place), 100 - a["left"] + 1)
         self.assertEqual(place[-1], f"- … (+ {a['left']})")
 
+    def test_the_name_of_a_page_leaves_the_site_out(self):
+        for title, name in [("TD 1. Suites réelles – Cours", "TD 1. Suites réelles"),
+                            ("A – B – Course", "A – B"), ("Course", "Course")]:
+            self.assertEqual(self.run_js(f"ocotsDiscussPage({json.dumps(title)})"), name)
+
     def test_the_search_of_a_key(self):
         href = self.run_js(f"ocotsDiscussSearch({json.dumps(DATA['search'])}, 'thm:monotone')")
         self.assertEqual(parse_qs(urlsplit(href).query), {"q": ['is:issue "thm:monotone"']})
