@@ -8,6 +8,9 @@
 // Escape, the cross, a click beside the window and the browser's Back close it.
 // In the window, the block "Explorer" is a menu (a list on a wide window, a dropdown on a narrow
 // one) and two tabs, Text and Lean. The tab chosen stays when the entry changes.
+// A third window, "Suggest or report", prepares an issue on the public repository of the document,
+// with the version and links to what the reader ticks. The engine of the courses writes what it needs
+// in the page (script#ocots-discuss, the contract is tests/fixtures/discuss.html).
 
 // The entries of the menu, by group, in the order of the page: [{group, items: [index]}].
 // An entry without a group stands alone.
@@ -37,6 +40,37 @@ function ocotsMakingOfTitle(name, figure, french) {
   figure = (figure || "").trim().replace(/\.$/, "");
   if (!figure) return name;
   return name + (french ? "\u00a0: " : ": ") + figure.charAt(0).toLowerCase() + figure.slice(1);
+}
+
+// --- "Suggest or report"
+// The longest address of an issue: GitHub answers with an error to a reader who is not signed in
+// from 7000 characters on (measured on 2026-12-26), and to anyone from 8200 on.
+var OCOTS_DISCUSS_LONGEST = 5500;
+
+// A line of the field "Where": the name of a statement, and links instead of its text.
+function ocotsDiscussLine(key, item, page) {
+  var links = ["[page](" + page + "#" + key + ")"].concat((item.lean || []).map(function (address, i) {
+    return "[Lean" + (i ? " " + (i + 1) : "") + "](" + address + ")";
+  }));
+  return "- " + item.name + (item.title ? " (" + item.title + ")" : "") + " · " + links.join(" · ") +
+    " · `" + key + "`";
+}
+
+// The address of the issue, and how many lines were left out for it to stay short enough.
+function ocotsDiscussAddress(form, version, lines, longest) {
+  function address(n) {
+    var where = lines.slice(0, n);
+    if (n < lines.length) where.push("- … (+ " + (lines.length - n) + ")");
+    return form + "&version=" + encodeURIComponent(version) + "&place=" + encodeURIComponent(where.join("\n"));
+  }
+  var n = lines.length;
+  while (n > 0 && address(n).length > longest) n--;
+  return { href: address(n), left: lines.length - n };
+}
+
+// The issues, open and closed, that name a key.
+function ocotsDiscussSearch(search, key) {
+  return search + encodeURIComponent('is:issue "' + key + '"');
 }
 
 (function () {
@@ -98,8 +132,9 @@ function ocotsMakingOfTitle(name, figure, french) {
   }
 
   function openWindow(dialog, origin, pushed) {
+    var entry = opened && opened.pushed;  // the entry of a window that this one replaces serves again
     if (opened) close();
-    if (pushed) history.pushState(null, "", location.href);
+    if (pushed && !entry) history.pushState(null, "", location.href);
     opened = { dialog: dialog, origin: origin, pushed: pushed };
     document.documentElement.classList.add("ocots-window-open");
     dialog.showModal();
@@ -150,6 +185,134 @@ function ocotsMakingOfTitle(name, figure, french) {
     p.button.addEventListener("click", function () { openWindow(dialog, p.button, true); });
     block.replaceWith(p.line);
   });
+
+  // --- "Suggest or report": the button of the page, and its window
+  var discuss = makeDiscuss();
+
+  // The number and the name of a statement, as its box writes them (with its formulas).
+  function boxTitle(box) {
+    var out = [];
+    [".ocots-box-title strong", ".ocots-box-name"].forEach(function (part) {
+      var e = box && box.querySelector(part);
+      if (e) out.push(e.cloneNode(true), " ");
+    });
+    return out;
+  }
+
+  function makeDiscuss() {
+    var source = document.getElementById("ocots-discuss");
+    if (!source) return null;
+    var data = JSON.parse(source.textContent);
+    var NAME = FR ? "Proposer ou signaler" : "Suggest or report";
+    var page = data.page || location.origin + location.pathname;
+    var heading = document.querySelector("main h1");
+    var pageName = ((heading && heading.textContent) || document.title).replace(/\s+/g, " ").trim();
+    // what the page shows, in its order
+    var entries = Object.keys(data.items || {}).map(function (key) {
+      return { key: key, item: data.items[key], box: document.getElementById(key) };
+    }).filter(function (e) { return e.box; }).sort(function (a, b) {
+      return a.box.compareDocumentPosition(b.box) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+    });
+
+    function choice(type, name, value, label) {
+      var line = el("label", "ocots-discuss-choice"), input = el("input");
+      input.type = type;
+      input.name = name;
+      input.value = value;
+      var text = el("span");
+      text.append.apply(text, label);
+      line.append(input, text);
+      return { line: line, input: input };
+    }
+    function group(legend) {
+      var g = el("fieldset", "ocots-discuss-group");
+      g.append(el("legend", "ocots-discuss-legend", legend));
+      return g;
+    }
+
+    var body = el("div", "ocots-discuss-body");
+    var kinds = group(FR ? "Que voulez-vous envoyer\u00a0?" : "What would you like to send?");
+    var error = choice("radio", "ocots-discuss-kind", "error", [FR ? "Une erreur" : "An error"]);
+    var question = choice("radio", "ocots-discuss-kind", "question", [FR ? "Une question, une idée" : "A question, an idea"]);
+    error.input.checked = true;
+    kinds.append(error.line, question.line);
+    body.append(kinds);
+    if (entries.length) {
+      var list = group(FR ? "Sur quoi\u00a0? (rien de coché\u00a0: toute la page)" : "About what? (nothing ticked: the whole page)");
+      entries.forEach(function (e) {
+        var title = boxTitle(e.box);
+        if (!title.length) title = [e.item.name + (e.item.title ? " (" + e.item.title + ")" : "")];
+        e.tick = choice("checkbox", "ocots-discuss-item", e.key, title);
+        var see = el("a", "ocots-discuss-see", FR ? "Voir les discussions" : "See the discussions");
+        see.href = ocotsDiscussSearch(data.search, e.key);
+        see.target = "_blank";
+        see.rel = "noopener";
+        see.setAttribute("aria-label", see.textContent + (FR ? "\u00a0: " : ": ") + e.item.name);
+        var line = el("div", "ocots-discuss-item");
+        line.append(e.tick.line, see);
+        list.append(line);
+      });
+      body.append(list);
+    }
+
+    var foot = el("div", "ocots-discuss-foot");
+    var note = el("p", "ocots-discuss-note", FR ?
+      "GitHub s’ouvre dans un nouvel onglet, sur un message prérempli\u00a0: vous le complétez, puis vous l’envoyez. Il sera public. Il faut un compte GitHub." :
+      "GitHub opens in a new tab, on a prefilled message: you complete it, then you send it. It will be public. You need a GitHub account.");
+    var left = el("p", "ocots-discuss-note");
+    left.setAttribute("role", "status");
+    var go = el("a", "ocots-discuss-go", FR ? "Continuer sur GitHub" : "Continue on GitHub");
+    go.target = "_blank";
+    go.rel = "noopener";
+    foot.append(note, left, go);
+    var form = el("div", "ocots-discuss-form");
+    form.append(body, foot);
+    form.addEventListener("change", update);
+
+    function update() {
+      var lines = entries.filter(function (e) { return e.tick.input.checked; })
+        .map(function (e) { return ocotsDiscussLine(e.key, e.item, page); });
+      if (!lines.length) lines = ["- [" + pageName + "](" + page + ")"];
+      var a = ocotsDiscussAddress(data.forms[question.input.checked ? "question" : "error"], data.version, lines, OCOTS_DISCUSS_LONGEST);
+      go.href = a.href;
+      left.textContent = !a.left ? "" : FR ?
+        "La liste est trop longue pour être transmise en entier\u00a0: " + a.left + " de vos choix manqueront dans le message." :
+        "The list is too long to be sent in full: " + a.left + " of your choices will be missing in the message.";
+    }
+
+    var dialog = makeWindow(NAME, el("p", "", NAME), form, "ocots-discuss");
+    function open(origin, keys) {
+      if (keys) entries.forEach(function (e) { e.tick.input.checked = keys.indexOf(e.key) >= 0; });
+      update();
+      openWindow(dialog, origin, true);
+      body.scrollTop = 0;
+      var first = keys && entries.filter(function (e) { return e.tick.input.checked; })[0];
+      if (first) first.tick.line.scrollIntoView({ block: "nearest" });
+      (question.input.checked ? question : error).input.focus({ preventScroll: true });
+    }
+
+    // The button, twice: under "On this page" and at the end of the text; CSS shows the first where
+    // Quarto shows its right menu, and the second elsewhere.
+    function button(cls) {
+      var p = pill(NAME);
+      p.line.classList.add("ocots-discuss-line");
+      if (cls) p.line.classList.add(cls);
+      p.button.addEventListener("click", function () { open(p.button); });
+      return p.line;
+    }
+    var menu = document.querySelector('#quarto-margin-sidebar nav[role="doc-toc"]');
+    if (menu) menu.append(button("ocots-discuss-beside"));
+    (document.querySelector("main") || document.body).append(button(menu ? "ocots-discuss-below" : ""));
+
+    return {
+      name: NAME,
+      // the key of the entry shown, or that of the statement of the block
+      open: function (keys, origin) {
+        var known = keys.filter(function (k) { return entries.some(function (e) { return e.key === k; }); });
+        open(origin, known.slice(0, 1));
+      },
+    };
+  }
 
   // --- the block "Explorer"
   // the children of an element with a class (an entry may hold tabs or drawers of its own)
@@ -259,6 +422,17 @@ function ocotsMakingOfTitle(name, figure, french) {
     var content = el("div", "ocots-explorer-content");
     content.append(tabs);
     items.forEach(function (item) { content.append(item); });
+    // "Suggest or report" about the entry shown: the last line of the menu, or of the content where
+    // the menu is a dropdown
+    if (discuss) [nav, content].forEach(function (place) {
+      var b = el("button", "ocots-discuss-entry", discuss.name);
+      b.type = "button";
+      b.insertAdjacentHTML("beforeend", SIGN);
+      b.addEventListener("click", function () {
+        discuss.open([items[current].dataset.item, items[0].dataset.item], p.button);
+      });
+      place.append(b);
+    });
     var layout = el("div", "ocots-explorer-layout");
     layout.append(nav, select, content);
     body.append(layout);
@@ -268,10 +442,7 @@ function ocotsMakingOfTitle(name, figure, french) {
     // the title of the statement, above its entries
     var title = el("p");
     var box = document.getElementById(items[0].dataset.item || "");
-    [".ocots-box-title strong", ".ocots-box-name"].forEach(function (part) {
-      var e = box && box.querySelector(part);
-      if (e) title.append(e.cloneNode(true), " ");
-    });
+    title.append.apply(title, boxTitle(box));
     var name = block.querySelector("summary").textContent;
     if (!title.textContent) title.textContent = name;
     var p = pill(name);
