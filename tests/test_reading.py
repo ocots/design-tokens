@@ -152,6 +152,16 @@ class TestStyle(unittest.TestCase):
         self.assertNotIn("[open]", STYLE)
         self.assertIn(".ocots-proof-wrap", between(STYLE, '[data-ocots-proofs="hidden"]', "\n}"))
 
+    def test_the_pill_of_a_hidden_proof_has_its_own_line(self):
+        # the pill Explorer is laid over the line of the title of the proof (_window.scss): without
+        # the proof, it would cover the text that follows
+        proofs = between(STYLE, '[data-ocots-proofs="hidden"]', "\n}")
+        self.assertRegex(proofs, r"\.ocots-with-explorer[^{]*\.ocots-window-line \{\s*position: static;")
+        # a proof still on the page (asked for by an address, or a solution) keeps the pill beside it
+        pill = between(proofs, ".ocots-with-explorer", "{")
+        for kept in (".ocots-shown", "[data-solution-of]", "> .ocots-solution"):
+            self.assertIn(".ocots-proof-wrap" + (" " if kept[0] == ">" else "") + kept, pill)
+
     def test_the_block_an_address_asks_for_is_shown(self):
         self.assertIn(".ocots-shown", STYLE)
         self.assertIn('classList.add("ocots-shown")', CHROME)

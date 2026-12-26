@@ -4,6 +4,16 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Fixed
+
+For ocourses/demo-course.dev#218. Test: `tests/test_reading.py`.
+
+- **Visible change**: when the window Reading hides the proofs, the pill "Explorer" of a statement has a line of its own, under the statement; it covered the first line of the text that follows.
+
+---
+
 ## v0.25.0 — 2026-12-26
 
 ### Added

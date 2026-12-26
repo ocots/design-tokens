@@ -39,6 +39,10 @@ $ocots-parts: 'h1, h2, h3, h4, h5, h6, section, header, footer, nav, dialog, scr
 }
 html[data-ocots-proofs="hidden"] #{$ocots-chapter} {
   .ocots-proof-wrap:not([data-solution-of], :has(> .ocots-solution), .ocots-shown, dialog *) { display: none; }
+  // the pill Explorer was at the end of the line of the title of the proof (_window.scss): without
+  // the proof it takes a line of its own, instead of covering the text that follows
+  .ocots-with-explorer:not(:has(.ocots-proof-wrap.ocots-shown, .ocots-proof-wrap[data-solution-of], .ocots-proof-wrap > .ocots-solution)) .ocots-window-line {
+    position: static; margin: .4rem 0 1.2rem; }
 }
 // a section left without content loses its title and its entry in the outline (chrome.html)
 [data-ocots-empty] { display: none; }
