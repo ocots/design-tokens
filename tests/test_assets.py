@@ -151,6 +151,12 @@ class TestModelSetting(unittest.TestCase):
         # so that the reader follows the author when the author changes the default
         self.assertIn('set("ocotsModel", "ocots-model", name === authors ? null : name)', self.script)
 
+    def test_the_explanations_hold_for_any_document(self):
+        hints = re.findall(r'model\w+Hint: "([^"]*)"', self.script)
+        self.assertEqual(len(hints), 6)  # three models, two languages
+        for hint in hints:
+            self.assertNotRegex(hint.lower(), r"polycopié|cours|lecture notes|course")
+
     def test_every_model_of_the_repository_has_a_name(self):
         names = re.search(r"var NAMES = \{(.*?)\};", self.script, re.S).group(1)
         for model in ("poly", "docs", "sobre"):
