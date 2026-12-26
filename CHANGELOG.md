@@ -4,6 +4,17 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Added
+
+For ocourses/demo-course.dev#218. Test: `tests/test_reading.py`.
+
+- **Visible change**: on a chapter, a button of the bar opens the window Reading, which chooses what the page shows: complete, focused, results or custom, and the proofs folded, open or hidden. The numbers do not change. A dot on the button and a reminder at the bottom of the screen say that something is hidden, and « Show all » brings it back. A reference, an address or a search result that leads to a hidden block shows it. Without a choice of the reader, the page is as before.
+- The outline and the button that expands or collapses every block ignore what is hidden.
+
+---
+
 ## v0.24.0 — 2026-12-25
 
 ### Changed

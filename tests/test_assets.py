@@ -226,7 +226,7 @@ class TestLayoutAndOutline(unittest.TestCase):
 
     def test_the_outline_lights_nothing_at_the_top_and_the_last_section_at_the_bottom(self):
         self.assertIn("var index = -1;", self.spy)
-        self.assertIn("index = links.length - 1;", self.spy)
+        self.assertIn("index = last;", self.spy)
 
     @unittest.skipUnless(shutil.which("node"), "node is not installed")
     def test_the_outline_follows_the_scroll(self):

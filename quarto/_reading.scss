@@ -1,0 +1,72 @@
+// What the page of a chapter shows (the window Reading, assets/chrome.html). On <html>, before the
+// first paint (assets/color-scheme.html): data-ocots-hide, the kinds of blocks to hide, and
+// data-ocots-proofs ("hidden"; "open" is for the script). Only on a chapter (its title is
+// chap:...), and only in the page: the preview of a reference shows a block that the page hides.
+//
+// A statement is shown whole or not at all: what is inside a box or a proof stays with it.
+// .ocots-shown: a block that an address asks for, shown with all it holds.
+$ocots-chapter: '#quarto-document-content:has(> h1[id^="chap:"])';
+$ocots-kept: '.ocots-shown, .ocots-shown *, dialog *, .ocots-box-body *, .ocots-proof *';
+@mixin hide($kind) {
+  html[data-ocots-hide~="#{$kind}"] #{$ocots-chapter} { @content; }
+}
+
+// the text is the rest: what is neither a title, nor a part of the page, nor a block of a known
+// class, nor a frame around such a block
+$ocots-known: '.ocots-box, .ocots-proof-wrap, .ocots-figure, .ocots-quiz, .activite-bloc, .ocots-activities, .ocots-with-explorer, .ocots-explorer, .ocots-window-line';
+$ocots-parts: 'h1, h2, h3, h4, h5, h6, section, header, footer, nav, dialog, script, style, link, template, .ocots-macros, .ocots-kicker, [class*="ocots-rv"], #quarto-appendix, #quarto-appendix *, .footnotes, .footnotes *';
+@include hide("text") {
+  &, section { > *:not(#{$ocots-known}, #{$ocots-parts}, #{$ocots-kept}, :has(#{$ocots-known})) { display: none; } }
+}
+@include hide("examples") { .ocots-box.ocots-example:not(#{$ocots-kept}) { display: none; } }
+@include hide("remarks") { .ocots-box.ocots-remark:not(#{$ocots-kept}) { display: none; } }
+@include hide("figures") { .ocots-figure:not(#{$ocots-kept}) { display: none; } }
+@include hide("quiz") { .ocots-quiz:not(#{$ocots-kept}) { display: none; } }
+@include hide("activities") { .activite-bloc, .ocots-activities { &:not(#{$ocots-kept}) { display: none; } } }
+// a solution has the class of a proof: it goes with its exercise
+@include hide("exercises") {
+  .ocots-box.ocots-exercise, .ocots-proof-wrap[data-solution-of], .ocots-proof-wrap:has(> .ocots-solution) {
+    &:not(#{$ocots-kept}) { display: none; } }
+}
+// the block Explorer, as written and as the script changes it (explorer.html), and the badge
+@include hide("lean") {
+  .ocots-explorer, .ocots-with-explorer .ocots-window-line, .ocots-lean-badge {
+    &:not(.ocots-shown, .ocots-shown *, dialog *) { display: none; } }
+}
+@include hide("making-of") {
+  .ocots-making-of, .ocots-figure .ocots-window-line {
+    &:not(.ocots-shown, .ocots-shown *, dialog *) { display: none; } }
+}
+html[data-ocots-proofs="hidden"] #{$ocots-chapter} {
+  .ocots-proof-wrap:not([data-solution-of], :has(> .ocots-solution), .ocots-shown, dialog *) { display: none; }
+}
+// a section left without content loses its title and its entry in the outline (chrome.html)
+[data-ocots-empty] { display: none; }
+
+// the window: the modes two by two, then one box to tick per kind
+.ocots-reading .ocots-segmented.ocots-modes { display: grid; grid-template-columns: 1fr 1fr; }
+.ocots-kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 0 .75rem;
+  label { display: flex; align-items: center; gap: .45rem; min-height: 28px; line-height: 1.2;
+    color: var(--ocots-text-soft); font-size: .8rem; }
+  label:first-child { grid-column: 1 / -1; color: var(--ocots-text-muted); }
+  input { flex: none; margin: 0; accent-color: var(--ocots-link); } }
+// the dot of the button, when something is hidden
+.ocots-reading > .ocots-nav-button { position: relative; }
+.ocots-reading.ocots-partial > .ocots-nav-button::after { content: ""; position: absolute; top: 6px; right: 5px;
+  width: 8px; height: 8px; border: 1px solid var(--ocots-page-bg); border-radius: 50%; background: var(--ocots-link); }
+// the reminder, at the bottom of the window of the browser as long as something is hidden
+.ocots-reading-note { position: fixed; left: 50%; bottom: 1rem; z-index: 1000; transform: translateX(-50%);
+  display: flex; align-items: center; gap: .25rem; width: max-content; max-width: calc(100vw - 2rem);
+  padding: .1rem .35rem .1rem 1rem; border: 1px solid var(--ocots-panel-border); border-radius: 999px;
+  background: var(--ocots-panel-bg); box-shadow: var(--ocots-shadow); color: var(--ocots-text-soft);
+  font-size: .82rem;
+  button { flex: none; min-height: 32px; padding: 0 .65rem; border: 0; background: none;
+    color: var(--ocots-link); font-weight: 600; } }
+.ocots-reading-note[hidden] { display: none; }
+@media (max-width: 767.98px) {
+  .ocots-kinds label, .ocots-reading-note button { min-height: 44px; }
+}
+// on paper it is said once, under the text, without its button
+@media print {
+  .ocots-reading-note { position: static; transform: none; box-shadow: none; button { display: none; } }
+}
