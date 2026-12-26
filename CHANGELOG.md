@@ -4,6 +4,21 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Added
+
+For ocourses/demo-course.dev#200. Tests: `tests/test_accessibility.py`, `tests/test_figures.py`, `tests/test_tokens.py`.
+
+- **Visible change**: a setting « Links » in the window Appearance underlines the links of the text (« Colour » by default). They are also underlined when the system asks for more contrast. The references keep their dotted rule.
+- `curves` (`assets/ocots-interactive.js`), and the TikZ styles `ocots series 1` to `4` and `ocots series name`: several curves of a figure have each a colour, a line type and a name at the end, on the site and on paper.
+
+### Changed
+
+- **Visible change**: the four colours of the curves (`series-1` to `series-4`) are further apart, in light and in dark, for a reader who confuses some colours. Orange and blue have a contrast of 3 with a light page: right for a line or a mark, too low for text. The right answer of a quiz takes the new green.
+
+---
+
 ## v0.25.1 — 2026-12-26
 
 ### Fixed

@@ -30,6 +30,19 @@ def table(title: str, rows: list[tuple[str, str, str]]) -> list[str]:
     return out
 
 
+def curves() -> str:
+    """The four curves of a figure: colour, line type, and the name at the end of each."""
+    out = '<svg viewBox="0 0 330 110" width="330" role="img" aria-label="Four curves">'
+    for k in range(1, 5):
+        y = 25 * k - 8
+        out += (f'<path d="M5 {y + 10}Q140 {y - 25} 270 {y}" fill="none" style="stroke: '
+                f'var(--ocots-c-series-{k}); stroke-width: var(--ocots-series-width); '
+                f'stroke-dasharray: var(--ocots-series-dash-{k})"/><text x="278" y="{y + 4}" '
+                f'font-size="13" font-weight="600" style="fill: var(--ocots-c-series-ink)">'
+                f"curve {k}</text>")
+    return out + "</svg>"
+
+
 SAMPLE = """
 <div class="ocots-box ocots-theorem"><div class="ocots-box-title"><strong>Theorem 1.4</strong>
 <span class="ocots-box-name">A statement</span><span class="ocots-box-actions">
@@ -83,7 +96,7 @@ class="activite-titre">An activity</span><span class="activite-resume">What it m
 <div class="ocots-control-host"></div>
 <div class="ocots-toolbar"><button type="button">Expand all</button>
 <button type="button">Collapse all</button></div>
-<div class="ocots-figure"><p>(a figure)</p>
+<div class="ocots-figure"><p>CURVES</p>
 <div class="ocots-caption"><strong>Figure 1.</strong> A caption, and <a href="#">a link</a>.</div>
 <details class="ocots-making-of" open><summary>Behind the scenes</summary>
 <div class="ocots-making-of-body"><div class="ocots-making-of-part">
@@ -94,7 +107,7 @@ class="activite-titre">An activity</span><span class="activite-resume">What it m
 <div class="ocots-rv-bar"><code>thm:sample</code> · Theorem 1.4 · <span class="ocots-rv-view">article</span>
 full · <span class="ocots-rv-view">site</span> full</div>
 <div class="ocots-rv-page"><p><strong>Draft:</strong> not in the public edition.</p></div>
-"""
+""".replace("CURVES", curves())
 
 SCRIPT = """
 <script type="module">

@@ -164,6 +164,22 @@ class TestLint(unittest.TestCase):
         self.assertFalse(lint.XCOLOR.search("\\addplot[ocots-c-series-1, thick]"))
 
 
+class TestCurves(unittest.TestCase):
+    def test_the_line_types_differ(self):
+        sizes = load().sizes
+        self.assertEqual(len({sizes[f"series-dash-{k}"] for k in range(1, 5)}), 4)
+
+    def test_the_styles_for_tikz(self):
+        out = tokens.tex(load())
+        for line in ("ocots series 1/.style={ocots-c-series-1, line width=1.25pt, solid, mark=none}",
+                     "ocots series 2/.style={ocots-c-series-2, line width=1.25pt, "
+                     "dash pattern=on 4.5pt off 2.5pt, mark=none}",
+                     "ocots series name/.style={pos=1, anchor=west, text=ocots-c-series-ink}"):
+            self.assertIn(line, out)
+        # the colours alone may be read by a file without TikZ
+        self.assertTrue(out.endswith("\\ifdefined\\tikzset\\ocotsseriesstyles\\fi\n"))
+
+
 class TestStyleguide(unittest.TestCase):
     def test_every_token_in_both_themes(self):
         tok = load()

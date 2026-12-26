@@ -9,6 +9,15 @@ a:hover { color: var(--ocots-link-hover); text-decoration: none; }
 // references, which open a preview (a.ocots-ref)
 main :is(p, li, dd, td, .csl-entry) a:is(:not([class]), .uri, .external):not(.breadcrumb a):is(:hover, :focus-visible) {
   border-bottom: 1px solid currentColor; }
+// the reader's choice (window Appearance, Links), or a system that asks for more contrast: the same
+// links are underlined at rest; the references keep their dotted rule
+@mixin ocots-underlined-links {
+  main :is(p, li, dd, td, .csl-entry, .ocots-caption) a:is(:not([class]), .uri, .external):not(.breadcrumb a) {
+    text-decoration: underline; text-underline-offset: 3px;
+    &:is(:hover, :focus-visible) { border-bottom: 0; text-decoration-thickness: 2px; } }
+}
+html[data-ocots-links="underlined"] { @include ocots-underlined-links; }
+@media (prefers-contrast: more) { @include ocots-underlined-links; }
 a:focus { outline: none; }
 a:focus-visible { outline: 2px solid var(--ocots-link); outline-offset: 2px; border-radius: 2px; }
 

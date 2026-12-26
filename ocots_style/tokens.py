@@ -260,6 +260,23 @@ def scss(tok: Tokens) -> str:
     return "\n".join(out) + "\n"
 
 
+def tex_curves(sizes: dict[str, str]) -> list[str]:
+    """The TikZ styles of the curves, "ocots series 1" to 4 (colour, width, line type), and of the
+    name at the end of a curve, "ocots series name". A px of the site is half a point on paper."""
+    pt = lambda v: f"{float(v) / 2:g}pt"
+    out = ["% The curves of a figure: \\addplot[ocots series 2] {...} node[ocots series name] {$v_n$};",
+           "\\def\\ocotsseriesstyles{\\tikzset{"]
+    for k in range(1, 5):
+        dash = sizes[f"series-dash-{k}"]
+        pattern = "solid" if dash == "none" else "dash pattern=" + " ".join(
+            f"{'off' if i % 2 else 'on'} {pt(v)}" for i, v in enumerate(dash.split()))
+        out.append(f"  ocots series {k}/.style={{ocots-c-series-{k}, "
+                   f"line width={pt(sizes['series-width'])}, {pattern}, mark=none}},")
+    return out + ["  ocots series name/.style={pos=1, anchor=west, text=ocots-c-series-ink}}}",
+                  "% at once in a file that has TikZ; else at the start of the document (the theme)",
+                  "\\ifdefined\\tikzset\\ocotsseriesstyles\\fi"]
+
+
 def tex(tok: Tokens) -> str:
     bg = tok.palette["light"]["canvas"]
     out = [f"% {HEADER}",
@@ -274,6 +291,8 @@ def tex(tok: Tokens) -> str:
     for n, v in tok.style.items():
         if n in STYLE:
             out.append(f"\\def\\ocotstoken{n.replace('-', '')}{{{v}}}")
+    if "series-width" in tok.sizes:
+        out += tex_curves(tok.sizes)
     return "\n".join(out) + "\n"
 
 

@@ -112,6 +112,26 @@ export function colours(...names) {
   return Object.fromEntries(names.map((n) => [n, style.getPropertyValue(`--ocots-c-${n}`).trim()]));
 }
 
+// The marks of several curves of one figure (Observable Plot), told apart without their colours:
+// each has its colour, its line type and its name, in ink, at its end.
+//
+//   Plot.plot({ marginRight: 60, marks: curves(Plot, [{ name: "u_n", data: u }, { name: "v_n", data: v }],
+//     { x: "n", y: "value" }) })
+//
+// Leave room for the names on the right (marginRight). A reference (a limit, an index N) is not
+// a curve: a thinner line in ink. Colours are read now: draw again when scheme() changes.
+export function curves(Plot, list, { x = "x", y = "y" } = {}) {
+  if (list.length > 4) throw new Error("curves: at most 4 curves in a figure");
+  const style = getComputedStyle(document.documentElement);
+  const token = (name) => style.getPropertyValue(`--ocots-${name}`).trim();
+  return list.flatMap(({ name, data }, i) => [
+    Plot.line(data, { x, y, stroke: token(`c-series-${i + 1}`), strokeWidth: Number(token("series-width")),
+      strokeDasharray: token(`series-dash-${i + 1}`) }),
+    ...(name ? [Plot.text([data.at(-1)], { x, y, text: [name], fill: token("c-series-ink"),
+      fontWeight: 600, textAnchor: "start", dx: 6 })] : []),
+  ]);
+}
+
 const isDark = () => document.body.classList.contains("quarto-dark")
   || document.documentElement.classList.contains("ocots-dark");
 
