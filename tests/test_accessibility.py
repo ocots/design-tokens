@@ -51,8 +51,30 @@ class TestContrast(unittest.TestCase):
                 for b in backgrounds:
                     self.assertGreaterEqual(contrast(palette[ink], b), 4.5, f"{theme}: {ink} on {b}")
 
+    def test_the_curves_stand_out_on_the_page(self):
+        # 3 is the minimum of WCAG 2 for a drawing; the text beside a curve is in ink
+        for theme in ("light", "dark"):
+            palette = TOKENS["palette"][theme]
+            for k in range(1, 5):
+                colour = palette[TOKENS["roles"][f"series-{k}"]]
+                self.assertGreaterEqual(contrast(colour, palette["canvas"]), 3, f"{theme}: series-{k}")
+
+    def test_the_colours_of_the_quiz_are_readable_as_text(self):
+        for theme in ("light", "dark"):
+            palette = TOKENS["palette"][theme]
+            for role in ("right", "wrong"):
+                self.assertGreaterEqual(contrast(palette[TOKENS["roles"][role]], palette["canvas"]), 4.5,
+                                        f"{theme}: {role}")
+
 
 class TestLinksAndTables(unittest.TestCase):
+    def test_the_links_are_underlined_when_the_reader_or_the_system_asks(self):
+        rule = SITE[SITE.index("@mixin ocots-underlined-links {"):]
+        self.assertIn("text-decoration: underline", rule[:rule.index("\n}\n")])
+        self.assertNotIn("ocots-ref", rule[:rule.index("\n}\n")])  # they keep their dotted rule
+        for when in ('html[data-ocots-links="underlined"]', "@media (prefers-contrast: more)"):
+            self.assertIn(when + " { @include ocots-underlined-links; }", SITE)
+
     def test_a_link_in_the_text_has_a_rule_only_under_the_mouse_or_the_focus(self):
         # at rest, the dotted rule says that a link opens a preview (a.ocots-ref)
         rules = re.findall(r"^main :is\(p, li[^{]*\{[^}]*\}", SITE, re.MULTILINE)
@@ -186,7 +208,7 @@ console.log(JSON.stringify(settings.children[1].children[1].children.map(functio
         choices = {key: re.findall(r'\["(\w*)", T\.', call) for key, call in re.findall(
             r' group\(T\.\w+, "\w+", "([\w-]+)", (.*?)\);\n', CHROME, re.DOTALL)}
         self.assertEqual(set(choices), {"ocots-size", "ocots-layout", "ocots-navbar", "ocots-menu",
-                                        "ocots-boxes"})
+                                        "ocots-boxes", "ocots-links"})
         drawn = self.run_js("console.log(JSON.stringify(DRAWINGS));")
         for key, values in choices.items():
             self.assertEqual(set(drawn[key]), set(values), key)

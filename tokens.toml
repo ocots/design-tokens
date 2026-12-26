@@ -50,10 +50,10 @@ teal = "#1f6f78"
 teal-soft = "#1f6f78/0.07"
 ochre = "#8a5a17"
 ochre-soft = "#8a5a17/0.08"
-chart-orange = "#c2410c"
-chart-blue = "#1d4ed8"
-chart-green = "#047857"
-chart-purple = "#7e22ce"
+chart-orange = "#dc7a18"
+chart-blue = "#008ff5"
+chart-green = "#0c6e56"
+chart-purple = "#77008f"
 chart-ink = "#1b1b1f"
 
 [palette.dark]
@@ -88,10 +88,10 @@ teal = "#7cc8d1"
 teal-soft = "#7cc8d1/0.12"
 ochre = "#e3b46c"
 ochre-soft = "#e3b46c/0.12"
-chart-orange = "#fb923c"
-chart-blue = "#60a5fa"
-chart-green = "#34d399"
-chart-purple = "#c084fc"
+chart-orange = "#ff5f0f"
+chart-blue = "#4c67eb"
+chart-green = "#2eb87e"
+chart-purple = "#f9b2ff"
 chart-ink = "#dfdfd6"
 
 # Themed values that are not colours.
@@ -151,6 +151,12 @@ heading-rule = "none"
 line-height = "1.8"
 
 [sizes]
+# the curves of a figure, as in SVG (stroke-width, stroke-dasharray; in LaTeX, half of it in points)
+series-width = "2.5"
+series-dash-1 = "none"
+series-dash-2 = "9 5"
+series-dash-3 = "2 4"
+series-dash-4 = "12 4 2 4"
 radius-block = "8px"
 radius-control = "6px"
 radius-pill = "999px"
@@ -208,7 +214,9 @@ lean = "purple-1"               # what is formalised in Lean
 lean-soft = "purple-soft"
 review = "yellow-1"             # what only the author sees (review build)
 review-soft = "yellow-soft"
-series-1 = "chart-orange"       # curves of the figures, in this order
+# curves of the figures, in this order: for lines and marks, not for text (orange and blue have a
+# contrast of 3 only). Each has a line type too (sizes, series-dash-*), and its name in ink
+series-1 = "chart-orange"
 series-2 = "chart-blue"
 series-3 = "chart-green"
 series-4 = "chart-purple"

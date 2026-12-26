@@ -2,7 +2,10 @@
 interactive version centred, and the making-of of a figure, read from the HTML that the engine
 of the courses writes (tests/fixtures/figure-making-of.html, the contract)."""
 
+import json
 import re
+import shutil
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -21,6 +24,38 @@ class TestInteractive(unittest.TestCase):
 
     def test_the_controls_are_centred(self):
         self.assertIn(".ocots-control { justify-content: center; }", FIGURES)
+
+
+@unittest.skipUnless(shutil.which("node"), "node is not installed")
+class TestCurves(unittest.TestCase):
+    """The marks of several curves (curves, assets/ocots-interactive.js), with a fake Plot."""
+
+    def curves(self, number, name='"f"'):
+        code = (ROOT / "assets/ocots-interactive.js").read_text() + f"""
+globalThis.document = {{ documentElement: {{}} }};
+const values = {{ "--ocots-series-width": " 2.5" }};
+globalThis.getComputedStyle = () => ({{ getPropertyValue: (n) => values[n] ?? " <" + n.slice(8) + ">" }});
+const Plot = {{ line: (data, o) => ["line", data, o], text: (data, o) => ["text", data, o] }};
+const list = Array.from({{ length: {number} }}, () => ({{ name: {name}, data: [[0, 1], [2, 3]] }}));
+let out; try {{ out = curves(Plot, list, {{ x: "n", y: "u" }}); }} catch (e) {{ out = e.message; }}
+console.log(JSON.stringify(out));"""
+        done = subprocess.run(["node", "--input-type=module", "-e", code], capture_output=True,
+                              text=True, check=True)
+        return json.loads(done.stdout)
+
+    def test_each_curve_has_its_colour_its_line_and_its_name_at_its_end(self):
+        marks = self.curves(2)
+        self.assertEqual([m[0] for m in marks], ["line", "text", "line", "text"])
+        self.assertEqual(marks[2][2], {"x": "n", "y": "u", "stroke": "<c-series-2>", "strokeWidth": 2.5,
+                                       "strokeDasharray": "<series-dash-2>"})
+        kind, data, options = marks[3]
+        self.assertEqual((data, options["text"], options["fill"]), ([[2, 3]], ["f"], "<c-series-ink>"))
+
+    def test_a_curve_without_a_name(self):
+        self.assertEqual([m[0] for m in self.curves(1, "null")], ["line"])
+
+    def test_a_fifth_curve_is_refused(self):
+        self.assertIn("at most 4", self.curves(5))
 
 
 class TestMakingOf(unittest.TestCase):

@@ -6,7 +6,7 @@
 //   - on the right, in this order: the versions of the site, when it is published in
 //     versions; the languages of the page; one button that expands or collapses every
 //     foldable block; the palette, which opens the window "Appearance" (model, size and width of
-//     the text, pinning of the bar at the top, width of the menu, form of the boxes), with a
+//     the text, pinning of the bar at the top, width of the menu, form of the boxes, links), with a
 //     line that explains the choice under the mouse or the focus; on a chapter, the open book,
 //     which opens the window "Reading" (what the page shows); then the light/dark switch, and
 //     GitHub last.
@@ -69,6 +69,10 @@ var OCOTS_STRINGS = {
     boxesDefaultHint: "La forme du modèle choisi plus haut.",
     boxesBracketHint: "Un filet à gauche et dessous.", boxesShadedHint: "Un fond teinté.",
     boxesPlainHint: "Ni filet ni teinte.",
+    links: "Liens", linksColour: "Couleur", linksUnderlined: "Soulignés",
+    linksWhy: "Ce qui distingue un lien dans le texte.",
+    linksColourHint: "La couleur seule ; soulignés si le système demande plus de contraste.",
+    linksUnderlinedHint: "Un trait sous chaque lien, en plus de la couleur.",
     reading: "Lecture", all: "Tout afficher",
     mode: "Mode de lecture", modeAll: "Complet", modeFocus: "Concentré", modeResults: "Résultats",
     modeCustom: "Personnalisé",
@@ -130,6 +134,10 @@ var OCOTS_STRINGS = {
     boxesDefaultHint: "The form of the model chosen above.",
     boxesBracketHint: "A rule on the left and below.", boxesShadedHint: "A tinted background.",
     boxesPlainHint: "No rule, no tint.",
+    links: "Links", linksColour: "Colour", linksUnderlined: "Underlined",
+    linksWhy: "What tells a link from the text.",
+    linksColourHint: "The colour only; underlined if the system asks for more contrast.",
+    linksUnderlinedHint: "A line under each link, with the colour.",
     reading: "Reading", all: "Show all",
     mode: "Reading mode", modeAll: "Complete", modeFocus: "Focused", modeResults: "Results",
     modeCustom: "Custom",
@@ -254,7 +262,8 @@ function ocotsEmptied(section, state) {
   var T = OCOTS_STRINGS[lang] || OCOTS_STRINGS.en;
   var KEYS = [["ocotsModel", "ocots-model"], ["ocotsSize", "ocots-size"],
               ["ocotsLayout", "ocots-layout"], ["ocotsNavbar", "ocots-navbar"],
-              ["ocotsMenu", "ocots-menu"], ["ocotsBoxes", "ocots-boxes"]];
+              ["ocotsMenu", "ocots-menu"], ["ocotsBoxes", "ocots-boxes"],
+              ["ocotsLinks", "ocots-links"]];
   // the settings of the window Appearance
   var store = function (key, value) {
     try { value ? localStorage.setItem(key, value) : localStorage.removeItem(key); } catch (e) {}
@@ -552,7 +561,11 @@ function ocotsEmptied(section, state) {
     "ocots-boxes": {
       "": draw(stroke('path d="M5 5v16h36"', 'stroke-width="1.5" stroke-dasharray="3 2"') + text(10, 8, 28, 3)),
       bracket: draw(stroke('path d="M5 5v16h36"', 'stroke-width="2"') + text(10, 8, 28, 3)),
-      shaded: draw(bar(4, 4, 38, 19, .2) + text(9, 8, 28, 3)), plain: draw(text(6, 8, 34, 3)) }
+      shaded: draw(bar(4, 4, 38, 19, .2) + text(9, 8, 28, 3)), plain: draw(text(6, 8, 34, 3)) },
+    "ocots-links": {
+      "": draw(bar(6, 8, 34, 1.6, .35) + bar(6, 14, 8, 1.6, .35) + bar(16, 13.6, 14, 2.4, 1) + bar(32, 14, 8, 1.6, .35)),
+      underlined: draw(bar(6, 8, 34, 1.6, .35) + bar(6, 14, 8, 1.6, .35) + bar(16, 13.6, 14, 2.4, 1) +
+        bar(32, 14, 8, 1.6, .35) + stroke('path d="M16 19h14"', 'stroke-width="1.5"')) }
   };
   // --- a window of settings (Appearance, Reading): a title and a close button, the settings, the
   // line that explains, then a note and Reset
@@ -714,6 +727,8 @@ function ocotsEmptied(section, state) {
   group(T.boxes, "ocotsBoxes", "ocots-boxes", [
     ["", T.boxesDefault, T.boxesDefaultHint], ["bracket", T.boxesBracket, T.boxesBracketHint],
     ["shaded", T.boxesShaded, T.boxesShadedHint], ["plain", T.boxesPlain, T.boxesPlainHint]], T.boxesWhy);
+  group(T.links, "ocotsLinks", "ocots-links", [
+    ["", T.linksColour, T.linksColourHint], ["underlined", T.linksUnderlined, T.linksUnderlinedHint]], T.linksWhy);
   appearance.finish(function () { KEYS.forEach(function (k) { set(k[0], k[1], null); }); });
 
   // --- the window Reading, behind the open book: what the page of a chapter shows. The style hides

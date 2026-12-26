@@ -7,6 +7,7 @@
 % form of the boxes chosen in the tokens, ink headings, links in the brand colour.
 % Selected with \usepackage[theme=tokens]{ocots}. Light theme only: the PDF is for paper.
 \input{ocots-tokens.tex}
+\AtBeginDocument{\ifdefined\tikzset\ocotsseriesstyles\fi} % TikZ may come after the theme
 
 % --- text, links, headings
 \ocotssetcolor{emph-a}{ocots-page-text}
