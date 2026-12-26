@@ -18,7 +18,7 @@ import unittest.mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from ocots_style import tokens  # noqa: E402
+from ocots_style import chrome, tokens  # noqa: E402
 from ocots_style.__main__ import main  # noqa: E402
 
 LAUNCHER = Path(__file__).resolve().parents[1] / "bin" / "ocots-style"
@@ -62,7 +62,9 @@ class Write(Temporary):
 class Build(Write):
     def build(self, *argv):
         redirected = functools.partial(tokens.write, **self.outputs())
+        assembled = functools.partial(chrome.write, out=self.dir / "chrome.html")
         with unittest.mock.patch.object(tokens, "write", redirected), \
+                unittest.mock.patch.object(chrome, "write", assembled), \
                 unittest.mock.patch.object(tokens, "HOME", self.dir):
             return self.run_main("build", *argv)
 
@@ -70,7 +72,8 @@ class Build(Write):
         code, out, _ = self.build()
         self.assertEqual(code, 0)
         self.assertEqual(out.splitlines(),
-                         ["tokens: q/_tokens.scss", "tokens: l/t.tex", "tokens: v/t.css"])
+                         ["tokens: q/_tokens.scss", "tokens: l/t.tex", "tokens: v/t.css",
+                          "script: chrome.html"])
         self.assertEqual(self.build(), (0, "", ""))
 
     def test_bad_tokens_stop_before_writing(self):
@@ -79,6 +82,7 @@ class Build(Write):
         self.assertIn("error: tokens: ", err)
         self.assertIn("never a palette colour", err)
         self.assertFalse(any(p.exists() for p in self.outputs().values()))
+        self.assertFalse((self.dir / "chrome.html").exists())
 
 
 class Lint(Temporary):

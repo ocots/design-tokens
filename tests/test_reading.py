@@ -7,8 +7,10 @@ import subprocess
 import unittest
 from pathlib import Path
 
+from ocots_style import chrome
+
 ROOT = Path(__file__).resolve().parents[1]
-CHROME = (ROOT / "assets/chrome.html").read_text()
+CHROME = chrome.text()
 SCHEME = (ROOT / "assets/color-scheme.html").read_text()
 SPY = (ROOT / "assets/toc-spy.html").read_text()
 STYLE = (ROOT / "quarto/_reading.scss").read_text()

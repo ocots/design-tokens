@@ -4,6 +4,16 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Changed
+
+For ocourses/demo-course.dev#177. Test: `tests/test_chrome.py`.
+
+- The script of the bar is written in ten files, `assets/chrome/*.js`. `ocots-style build` assembles them into `assets/chrome.html`, which is no longer committed. A project loads the same file as before, byte for byte; it must run `build` before rendering, as it already does for the colours.
+
+---
+
 ## v0.26.0 — 2026-12-26
 
 ### Added

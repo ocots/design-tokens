@@ -9,8 +9,10 @@ import subprocess
 import unittest
 from pathlib import Path
 
+from ocots_style import chrome
+
 HERE = Path(__file__).resolve().parent
-SCRIPT = (HERE.parent / "assets/chrome.html").read_text()
+SCRIPT = chrome.text()
 EXAMPLE = (HERE / "fixtures/page-titles.html").read_text()
 ELEMENT = re.compile(r'<script type="application/json" id="([\w-]+)">(.*?)</script>', re.S)
 

@@ -8,6 +8,8 @@ import subprocess
 import unittest
 from pathlib import Path
 
+from ocots_style import chrome
+
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 
 
@@ -33,7 +35,7 @@ def settings(script: str) -> set[str]:
 class TestChrome(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.script = (ASSETS / "chrome.html").read_text()
+        cls.script = chrome.text()
 
     def test_french_and_english(self):
         langs = strings(self.script)
@@ -64,7 +66,7 @@ class TestMenuWidth(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.script = (ASSETS / "chrome.html").read_text()
+        cls.script = chrome.text()
         cls.early = (ASSETS / "color-scheme.html").read_text()
         cls.site = (ASSETS.parent / "quarto/ocots-site.scss").read_text()
 
@@ -101,7 +103,7 @@ class TestPinnedNavbar(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.script = (ASSETS / "chrome.html").read_text()
+        cls.script = chrome.text()
         cls.early = (ASSETS / "color-scheme.html").read_text()
         cls.site = (ASSETS.parent / "quarto/ocots-site.scss").read_text()
 
@@ -133,7 +135,7 @@ class TestModelSetting(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.script = (ASSETS / "chrome.html").read_text()
+        cls.script = chrome.text()
         cls.models = (ASSETS.parent / "quarto/_models.scss").read_text()
 
     def test_the_models_are_read_from_the_style(self):
@@ -168,7 +170,7 @@ class TestMonogram(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.source = function((ASSETS / "chrome.html").read_text(), "ocotsMonogram")
+        cls.source = function(chrome.text(), "ocotsMonogram")
 
     def monogram(self, title: str) -> str:
         code = self.source + f"\nprocess.stdout.write(ocotsMonogram({json.dumps(title)}));"
@@ -197,7 +199,7 @@ class TestLayoutAndOutline(unittest.TestCase):
     def setUpClass(cls):
         cls.site = (ASSETS.parent / "quarto/ocots-site.scss").read_text()
         cls.tokens = (ASSETS.parent / "tokens.toml").read_text()
-        cls.chrome = (ASSETS / "chrome.html").read_text()
+        cls.chrome = chrome.text()
         cls.spy = (ASSETS / "toc-spy.html").read_text()
 
     def size(self, name: str) -> int:
@@ -295,7 +297,7 @@ b.listeners.click();
 observers.forEach(function (f) { f(); });
 process.stdout.write(JSON.stringify({ before: before, after: snap() }));
 """
-    script = (ASSETS / "chrome.html").read_text()
+    script = chrome.text()
     script = script[script.index("<script>") + 8:script.rindex("</script>")]
     code = (f"var SCRIPT = {json.dumps(script)}, HIDDEN = {json.dumps(hidden)};\n" + harness)
     out = subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True)
@@ -342,7 +344,7 @@ class TestLicense(unittest.TestCase):
     """
 
     def license(self, attributes, label="Contenu sous licence"):
-        source = function((ASSETS / "chrome.html").read_text(), "ocotsLicense")
+        source = function(chrome.text(), "ocotsLicense")
         code = (self.DOM + source + "\nprocess.stdout.write(JSON.stringify(ocotsLicense(link("
                 + json.dumps(attributes) + "), " + json.dumps(label) + ")));")
         return json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True,
@@ -360,9 +362,9 @@ class TestLicense(unittest.TestCase):
         self.assertIsNone(self.license({"href": "https://example.org/by"}))
 
     def test_the_words_exist_in_each_language(self):
-        chrome = (ASSETS / "chrome.html").read_text()
+        script = chrome.text()
         for language in ("fr", "en"):
-            self.assertIn("licensed", strings(chrome)[language])
+            self.assertIn("licensed", strings(script)[language])
 
 
 @unittest.skipUnless(shutil.which("node"), "node is not installed")
@@ -371,7 +373,7 @@ class TestBrandInTheBar(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.source = function((ASSETS / "chrome.html").read_text(), "ocotsBrandState")
+        cls.source = function(chrome.text(), "ocotsBrandState")
 
     def state(self, *args) -> str:
         code = (self.source + "\nprocess.stdout.write(ocotsBrandState("

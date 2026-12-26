@@ -2,5 +2,6 @@
 quarto/_tokens.scss
 latex/ocots-tokens.tex
 vitepress/ocots-tokens.css
+assets/chrome.html
 __pycache__/
 .DS_Store

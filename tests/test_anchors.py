@@ -8,9 +8,11 @@ import subprocess
 import unittest
 from pathlib import Path
 
+from ocots_style import chrome
+
 ROOT = Path(__file__).resolve().parents[1]
 SCSS = (ROOT / "quarto/ocots-site.scss").read_text()
-CHROME = (ROOT / "assets/chrome.html").read_text()
+CHROME = chrome.text()
 
 # a page: its events in the order of a browser, the scroll of a link, and Quarto's own shift
 PAGE = """

@@ -5,7 +5,8 @@ Checks the files of this repository (quarto/, assets/, latex/) and those a proje
     scripts, HTML, filters, interactive figures); no xcolor name (red, blue!70!black...) and
     no literal colour in the LaTeX files;
   - every CSS variable --ocots-... and every LaTeX colour ocots-... that is used is a token.
-Files generated from the tokens (first line containing MARK) are skipped.
+Files generated from the tokens (first line containing MARK) are skipped, and so is
+assets/chrome.html: its sources (assets/chrome/) are read instead.
 """
 
 from __future__ import annotations
@@ -13,10 +14,11 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+from .chrome import OUT as CHROME
 from .tokens import HOME, MARK, Tokens
 
 # the files of this repository
-OWN_WEB = ["quarto/*.scss", "assets/*.html", "assets/*.js"]
+OWN_WEB = ["quarto/*.scss", "assets/*.html", "assets/*.js", "assets/chrome/*.js"]
 OWN_TEX = ["latex/*.sty"]
 
 LITERAL = re.compile(r"(?<![\w&])#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b|\b(?:rgba?|hsla?)\(")
@@ -34,7 +36,7 @@ NOT_COLOURS = ("ocots-theme", "ocots-paper", "ocots-tokens", "ocots-mode")
 
 def files(root: Path, patterns: list[str]) -> list[Path]:
     found = sorted({p.resolve() for pat in patterns for p in Path(root).glob(pat) if p.is_file()})
-    return [p for p in found if MARK not in p.read_text().split("\n", 1)[0]]
+    return [p for p in found if p != CHROME and MARK not in p.read_text().split("\n", 1)[0]]
 
 
 def _name(path: Path, root: Path) -> str:
