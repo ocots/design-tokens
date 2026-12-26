@@ -4,6 +4,16 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Fixed
+
+For ocourses/demo-course.dev#177. Test: `tests/test_assets.py`.
+
+- **Visible change**: in the window Appearance, the line that explains the model Poly (Notes in English) speaks of a printed document. It spoke of lecture notes, even on a site that is not a course.
+
+---
+
 ## v0.26.1 — 2026-12-26
 
 ### Changed
