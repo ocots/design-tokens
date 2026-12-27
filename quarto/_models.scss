@@ -3,9 +3,11 @@
 // height; the bar, the menu, the colours and the code do not change. The model of the
 // project is $ocots-model; the reader may choose another (assets/chrome.html), written on
 // <html data-ocots-model="...">. A form of the boxes chosen by the reader
-// (data-ocots-boxes, _boxes.scss) wins over the model's.
+// (data-ocots-boxes, _boxes.scss) wins over the model's, and so does a font of the text
+// chosen by the reader (data-ocots-font).
 
 @import url($ocots-font-serif-url);
+@import url($ocots-font-legible-url);
 
 @mixin ocots-model($name) {
   $m: map-get($ocots-models, $name);
@@ -14,6 +16,7 @@
     main h2 { border-top: 0; padding-top: 0; }
   }
   &:not([data-ocots-boxes]) { @include ocots-box-form(map-get($m, box-form)); }
+  .ocots-font-model { font-family: map-get($m, font); }  // the sample of the model's font
 }
 
 @if length($ocots-models) > 0 {
@@ -21,6 +24,13 @@
   @each $name, $m in $ocots-models {
     html[data-ocots-model="#{$name}"] { @include ocots-model($name); }
   }
+}
+
+// the fonts that the reader may choose in the window Appearance: after the models, with the
+// same specificity, so that the choice wins
+@each $name in serif, base, legible {
+  html[data-ocots-font="#{$name}"] #quarto-document-content { font-family: var(--ocots-font-#{$name}); }
+  .ocots-font-#{$name} { font-family: var(--ocots-font-#{$name}); }
 }
 
 // for the window Appearance (assets/chrome.html): the models of the project and the

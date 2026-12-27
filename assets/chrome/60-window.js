@@ -20,7 +20,12 @@
   var letter = function (size) {
     return '<span class="ocots-size-' + size + '" aria-hidden="true">A</span>';
   };
+  var sample = function (font) {  // two letters in the font (quarto/_models.scss)
+    return '<span class="ocots-font-sample ocots-font-' + font + '" aria-hidden="true">Aa</span>';
+  };
   var DRAWINGS = {
+    "ocots-font": { "": sample("model"), serif: sample("serif"), base: sample("base"),
+                    legible: sample("legible") },
     "ocots-size": { small: letter("small"), "": letter("normal"), large: letter("large") },
     "ocots-layout": { "": draw(sheet + text(15, 6, 16, 4)), wide: draw(sheet + text(10, 6, 26, 4)),
                       full: draw(sheet + text(4, 6, 38, 4)) },

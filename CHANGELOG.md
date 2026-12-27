@@ -4,6 +4,20 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+For ocourses/demo-course.dev#273. Test: `tests/test_font_setting.py`, `tests/test_accessibility.py`.
+
+### Added
+
+- A setting **Font** in the window Appearance: the font of the model (the default, as before), Computer Modern, Barlow or Atkinson Hyperlegible. Kept by the browser (key `ocots-font`). New font of the tokens: `legible`.
+
+### Changed
+
+- **Visible change**: the text of the light theme is darker (`ink-1`, from `#3c3c43` to `#1b1b1f`), on the site and the slides, on the VitePress sites, and in the PDF for the colours taken from the text (emphasis, proofs). A link now stands out from the text around it (contrast 3.3 instead of 2.1). The dark theme does not change.
+
+---
+
 ## v0.28.0 — 2026-12-27
 
 For ocourses/demo-course.dev#187. Test: `tests/test_course_elements.py`.
