@@ -1,0 +1,32 @@
+// The list of results of the search, written by Quarto, and its filter, written by the engine of
+// the courses.
+
+// On a computer, the list is twice as wide as Quarto's 400px, and the rest of the page is dimmed
+// while it is open. The pseudo-element is transparent and only filters its backdrop, so the
+// dimming follows the light and dark themes without a colour of its own. It does not intercept
+// the click that closes the search.
+@media (min-width: 992px) {
+  #quarto-search-results .aa-Panel { width: 800px; max-width: calc(100vw - 2rem); }
+  #quarto-search-results .aa-SourceNoResults { width: auto; }
+  body:has(#quarto-search-results .aa-Panel)::before { content: ""; position: fixed; inset: 0;
+    z-index: 1500; pointer-events: none; background: transparent;
+    -webkit-backdrop-filter: brightness(.6); backdrop-filter: brightness(.6); }
+}
+
+// the filter above the list: everything, the course, the exercises, the practical works, each
+// with its count
+.ocots-search-filter { display: flex; flex-wrap: wrap; gap: .4rem; padding: .6rem .8rem .2rem; }
+.ocots-search-filter[hidden] { display: none; }
+.ocots-search-filter button { border: 1px solid var(--ocots-button-border); border-radius: 999px;
+  background: none; color: var(--ocots-text-muted); padding: .15rem .7rem; font-size: .85rem; }
+.ocots-search-filter button:hover, .ocots-search-filter button:focus-visible {
+  color: var(--ocots-c-text-1); border-color: var(--ocots-link); }
+.ocots-search-filter button[aria-pressed="true"] { color: var(--ocots-link);
+  border-color: var(--ocots-link); font-weight: 600; }
+
+// A phone in landscape is wider than 576px, where Algolia's modal is centred 100px below the
+// top. With so little height, it stays at the top as in portrait.
+@media (max-height: 500px) and (orientation: landscape) {
+  .aa-DetachedContainer--modal { top: 0; width: 100%; max-width: none; margin: 0;
+    border: 0; border-radius: 0; }
+}

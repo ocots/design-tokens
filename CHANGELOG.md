@@ -4,6 +4,20 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+For ocourses/demo-course.dev#187. Test: `tests/test_course_elements.py`.
+
+### Added
+
+- The styles that the demo course kept in its own sheets (`site-elements.scss`, `slides-elements.scss`, `proof-elements.scss`): the wide list of results of the search and its filter, the title of a practical work with the logos of its languages, the tables of the notations, and the recurring elements of the slides. A course that has these sheets removes them from its themes; until then, the rules are only written twice.
+
+### Changed
+
+- **Visible change**, for a project without `proof-elements.scss`: an open proof or solution has no rule on its left, on the site and on the slides. The indentation is enough. The PDF keeps its rule (token `proof-rule`).
+
+---
+
 ## v0.27.0 — 2026-12-27
 
 ### Added
