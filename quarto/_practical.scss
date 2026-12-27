@@ -1,0 +1,30 @@
+// The title of a practical work and the selector of its programming languages: the logos on the
+// line of the title, on its right. The logos are transparent SVG on a pill that follows the
+// theme: the language of the page in colour, the others greyed until hovered.
+
+// The title is stated in the front matter of the page (so that Quarto's Jupyter engine takes none
+// from the text) but written by the page, in two steps: Quarto's block is hidden, there only
+// (title-block-style: none; elsewhere the block has the class default).
+#title-block-header:not(.default) h1.title { display: none; }
+.ocots-title-row { display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 1rem; flex-wrap: wrap; margin: 1rem 0 1.2rem; }
+// the kicker of the other pages has this margin above it, which a flex item does not merge
+.ocots-title-row .ocots-kicker { margin-top: 0; }
+// the space under the title moves to the row, so that the logos stand level with the title
+.ocots-title-row h1.ocots-page-title { margin-bottom: 0; }
+.ocots-title-row .ocots-title-text { flex: 1 1 auto; min-width: 0; }
+.ocots-tp-langs { display: inline-flex; gap: .25rem; padding: .25rem; border-radius: 999px;
+  background: var(--ocots-c-neutral-soft); }
+.ocots-tp-langs p { display: contents; margin: 0; }
+.ocots-tp-langs a.ocots-proglang { display: inline-flex; align-items: center; gap: .4rem;
+  padding: .25rem .75rem .25rem .5rem; border-radius: 999px; text-decoration: none;
+  color: var(--ocots-text-muted); font-size: .9rem; font-weight: 500; }
+.ocots-tp-langs a.ocots-proglang img.ocots-proglang-logo { height: 1.5rem; width: auto; margin: 0;
+  filter: grayscale(1); opacity: .55; transition: filter .15s, opacity .15s; }
+.ocots-tp-langs a.ocots-proglang:hover, .ocots-tp-langs a.ocots-proglang:focus-visible {
+  color: var(--ocots-c-text-1); }
+.ocots-tp-langs a.ocots-proglang:hover img.ocots-proglang-logo,
+.ocots-tp-langs a.ocots-proglang:focus-visible img.ocots-proglang-logo { filter: none; opacity: 1; }
+.ocots-tp-langs a.ocots-proglang-current { background: var(--ocots-c-bg); color: var(--ocots-c-text-1);
+  box-shadow: var(--ocots-shadow); cursor: default; }
+.ocots-tp-langs a.ocots-proglang-current img.ocots-proglang-logo { filter: none; opacity: 1; }

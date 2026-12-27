@@ -41,6 +41,8 @@ main h3 { font-size: 1.2rem; }
 mjx-container[display="true"] { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 // and so does the table of the page "Formalisation", whose names in Lean do not break
 .ocots-formalisation { max-width: 100%; overflow-x: auto; }
+// the page of notations: the same columns in the table of every group
+.ocots-notations td:first-child { width: 30%; }
 
 // sidebar and table of contents
 #quarto-sidebar { border-right: 1px solid var(--ocots-sidebar-border); }
@@ -443,3 +445,7 @@ p:has(> .ocots-illustration) { margin: 0; }
   background: var(--ocots-page-bg); font-weight: 600; }
 .ocots-model-sample { font-size: 1.25rem; line-height: 1.1; color: var(--ocots-navbar-text); }
 .ocots-model-box { display: block; height: 12px; margin: 0 .15rem; }
+
+// last, over the rules above: the results of the search, the title of a practical work
+@import "search";
+@import "practical";
