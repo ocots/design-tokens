@@ -49,12 +49,17 @@ class TestCoursePages(unittest.TestCase):
                       rule("@media (max-width: 767.98px) { .ocots-illustration"))
 
     def test_a_group_of_the_menu_is_always_open(self):
+        group = ".sidebar-navigation .sidebar-item-section > .sidebar-item-container "
         self.assertIn("display: none", rule(
-            ".sidebar-navigation .sidebar-item-section > .sidebar-item-container .sidebar-item-toggle"))
+            group + ".sidebar-item-toggle:not(.sidebar-item-text),\n"
+            + group + ".sidebar-item-toggle > .bi"))
         self.assertIn("display: block", rule(".sidebar-navigation .sidebar-section.collapse"))
         # its title does not fold it; the title of a part keeps its link (no data-bs-toggle)
-        self.assertIn("pointer-events: none", rule(
-            ".sidebar-navigation .sidebar-item-section > .sidebar-item-container a[data-bs-toggle]"))
+        self.assertIn("pointer-events: none", rule(group + "[data-bs-toggle]"))
+
+    def test_the_title_of_a_group_is_not_hidden_with_its_chevron(self):
+        # regression: with Quarto 1.11 the title is a button that has the class of the chevron
+        self.assertNotRegex(SCSS, r"\.sidebar-item-toggle\s*\{[^}]*display: none")
 
     def test_the_trail_is_hidden_over_bootstrap(self):
         # regression: Quarto gives the trail d-lg-block, display: block !important

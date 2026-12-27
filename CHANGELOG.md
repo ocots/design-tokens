@@ -4,6 +4,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Fixed
+
+- With Quarto 1.11 the titles of the groups of the menu ("Lectures", "Tutorials"…) were hidden: Quarto now writes the title as a button with the class of the chevron, which the style hides. Nothing changes with Quarto 1.6. Test: `tests/test_course_pages.py`.
+
+---
+
 ## v0.29.0 — 2026-12-27
 
 For ocourses/demo-course.dev#273. Test: `tests/test_font_setting.py`, `tests/test_accessibility.py`.
