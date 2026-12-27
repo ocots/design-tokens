@@ -53,6 +53,12 @@ class TestContrast(unittest.TestCase):
                 for b in backgrounds:
                     self.assertGreaterEqual(contrast(palette[ink], b), 4.5, f"{theme}: {ink} on {b}")
 
+    def test_a_link_stands_out_from_the_light_text(self):
+        # WCAG 1.4.1: a link told by its colour needs 3 with the text around it; in the dark
+        # theme this is not reached, and the reader has the setting of the links
+        palette = TOKENS["palette"]["light"]
+        self.assertGreaterEqual(contrast(palette["blue-1"], palette["ink-1"]), 3)
+
     def test_the_curves_stand_out_on_the_page(self):
         # 3 is the minimum of WCAG 2 for a drawing; the text beside a curve is in ink
         for theme in ("light", "dark"):
@@ -210,7 +216,7 @@ console.log(JSON.stringify(settings.children[1].children[1].children.map(functio
         choices = {key: re.findall(r'\["(\w*)", T\.', call) for key, call in re.findall(
             r' group\(T\.\w+, "\w+", "([\w-]+)", (.*?)\);\n', CHROME, re.DOTALL)}
         self.assertEqual(set(choices), {"ocots-size", "ocots-layout", "ocots-navbar", "ocots-menu",
-                                        "ocots-boxes", "ocots-links"})
+                                        "ocots-boxes", "ocots-links", "ocots-font"})
         drawn = self.run_js("console.log(JSON.stringify(DRAWINGS));")
         for key, values in choices.items():
             self.assertEqual(set(drawn[key]), set(values), key)

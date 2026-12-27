@@ -24,7 +24,7 @@ white = "#ffffff"
 canvas-alt = "#f6f6f7"
 canvas-soft = "#f6f6f7"
 canvas-elv = "#ffffff"
-ink-1 = "#3c3c43"
+ink-1 = "#1b1b1f"
 ink-2 = "#67676c"
 ink-3 = "#6b6b70"
 line = "#c2c2c4"
@@ -114,6 +114,10 @@ mono-url = "https://cdn.jsdelivr.net/gh/cormullion/juliamono@0.061/webfonts/juli
 # reader has it, else Computer Modern Serif (CM Unicode, SIL Open Font License), pinned
 serif = '"Latin Modern Roman", "Computer Modern Serif", "Latin Modern", Georgia, serif'
 serif-url = "https://cdn.jsdelivr.net/gh/aaaakshat/cm-web-fonts@333f55ec19733c28cdc43567ecf72eafd6b0af61/font/Serif/cmun-serif.css"
+# Atkinson Hyperlegible (Braille Institute, SIL Open Font License), drawn for low vision: one
+# of the fonts that the reader may choose in the window Appearance
+legible = '"Atkinson Hyperlegible", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'
+legible-url = "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap"
 
 # Choices of drawing, not colours.
 [style]

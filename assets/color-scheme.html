@@ -36,9 +36,11 @@
 // data-ocots-navbar ("pinned": the bar at the top always visible),
 // data-ocots-sidebar ("hidden": the menu on the left folded), data-ocots-model (the model of
 // the site, when the reader chose another than the author's), data-ocots-boxes (the form
-// of the boxes, when the reader chose another than the model's) and data-ocots-links
-// ("underlined": the links of the text). Keys "ocots-size", "ocots-layout", "ocots-menu",
-// "ocots-navbar", "ocots-sidebar", "ocots-model", "ocots-boxes", "ocots-links".
+// of the boxes, when the reader chose another than the model's), data-ocots-links
+// ("underlined": the links of the text) and data-ocots-font (serif, base, legible: the font
+// of the text, when the reader chose another than the model's). Keys "ocots-size",
+// "ocots-layout", "ocots-menu", "ocots-navbar", "ocots-sidebar", "ocots-model",
+// "ocots-boxes", "ocots-links", "ocots-font".
 //
 // What the page of a chapter shows (the window Reading): data-ocots-reading (focus, results,
 // custom; nothing for the whole page), data-ocots-hide (the kinds of blocks to hide, read by
@@ -60,7 +62,7 @@ function ocotsHidden(mode, custom) {  // the kinds that a mode hides
     [["ocots-size", "ocotsSize"], ["ocots-layout", "ocotsLayout"], ["ocots-menu", "ocotsMenu"],
      ["ocots-navbar", "ocotsNavbar"], ["ocots-sidebar", "ocotsSidebar"],
      ["ocots-model", "ocotsModel"], ["ocots-boxes", "ocotsBoxes"],
-     ["ocots-links", "ocotsLinks"]].forEach(function (k) {
+     ["ocots-links", "ocotsLinks"], ["ocots-font", "ocotsFont"]].forEach(function (k) {
       var v = localStorage.getItem(k[0]);
       if (v) root.dataset[k[1]] = v;
     });

@@ -54,6 +54,9 @@
     mg.append(heading(T.model, T.modelWhy, restModel), cards);
     settings.appendChild(mg);
   }
+  group(T.font, "ocotsFont", "ocots-font", [
+    ["", T.fontModel, T.fontModelHint], ["serif", T.fontSerif, T.fontSerifHint],
+    ["base", T.fontBase, T.fontBaseHint], ["legible", T.fontLegible, T.fontLegibleHint]], T.fontWhy);
   group(T.size, "ocotsSize", "ocots-size", [
     ["small", T.sizeSmall, T.sizeSmallHint], ["", T.sizeNormal, T.sizeNormalHint],
     ["large", T.sizeLarge, T.sizeLargeHint]], T.sizeWhy);
