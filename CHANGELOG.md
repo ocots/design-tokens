@@ -4,7 +4,7 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
-## Unreleased
+## v0.28.0 — 2026-12-27
 
 For ocourses/demo-course.dev#187. Test: `tests/test_course_elements.py`.
 
