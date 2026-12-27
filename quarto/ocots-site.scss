@@ -327,9 +327,12 @@ nav.page-navigation .nav-page i { display: none; }
 // between groups; a part keeps its link to its page
 .sidebar-navigation .sidebar-item-section > .sidebar-item-container .sidebar-link {
   color: var(--ocots-page-text); font-weight: 600; }
-.sidebar-navigation .sidebar-item-section > .sidebar-item-container a[data-bs-toggle] {
+.sidebar-navigation .sidebar-item-section > .sidebar-item-container [data-bs-toggle] {
   pointer-events: none; }
-.sidebar-navigation .sidebar-item-section > .sidebar-item-container .sidebar-item-toggle {
+// With Quarto 1.6 the chevron is a link of its own; with Quarto 1.11 the title is a button
+// that has the class of the chevron and holds its icon.
+.sidebar-navigation .sidebar-item-section > .sidebar-item-container .sidebar-item-toggle:not(.sidebar-item-text),
+.sidebar-navigation .sidebar-item-section > .sidebar-item-container .sidebar-item-toggle > .bi {
   display: none; }
 .sidebar-navigation .sidebar-section.collapse { display: block; }
 .sidebar-navigation li.sidebar-item-section { margin-top: .6rem; padding-top: .6rem;
