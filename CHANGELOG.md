@@ -4,6 +4,16 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Added
+
+For ocourses/demo-course.dev#213. Test: `tests/test_discuss.py`.
+
+- **Visible change**: a button "Suggest or report" on every page of a document with a public repository, and in the block "Explorer". Its window prepares an issue on GitHub with the version of the document and links to the statements ticked. It appears only if the engine of the courses writes its data in the page (ocots/doc-engine, `script#ocots-discuss`).
+
+---
+
 ## v0.26.2 — 2026-12-26
 
 ### Fixed

@@ -1,0 +1,23 @@
+<!-- What the engine of the courses writes in a page of a site whose document has a public repository,
+     for the button "Suggest or report" (assets/explorer.html): the version, as the reader would
+     write it; the two forms; the beginning of a search in the issues; the address of the page on the
+     public site (optional: without it, the address of the page read); the statements, examples,
+     figures and exercises of the page, by their id in the page, in no order (optional), with a title
+     and links to their Lean declarations when they have some. -->
+<script type="application/json" id="ocots-discuss">{
+  "version": "développement, après 0.3.0",
+  "forms": {
+    "error": "https://github.com/owner/course/issues/new?template=1-erreur.yml",
+    "question": "https://github.com/owner/course/issues/new?template=4-suggestion.yml"
+  },
+  "search": "https://github.com/owner/course/issues?q=",
+  "page": "https://owner.github.io/course/chap.html",
+  "items": {
+    "thm:monotone": {
+      "name": "Théorème 1.3.2",
+      "title": "Convergence monotone",
+      "lean": ["https://github.com/owner/course/blob/HEAD/lean/Suites/Monotone.lean#L12-L18"]
+    },
+    "def:bornee": {"name": "Définition 1.1.1"}
+  }
+}</script>
