@@ -314,9 +314,11 @@ nav.page-navigation .nav-page i { display: none; }
 }
 
 // a figure opened in the lightbox of Quarto (class "lightbox"): a SVG has no size of its
-// own beyond the one it was compiled at, so it is given the room of the screen
+// own beyond the one it was compiled at, so it is given the room of the screen; its colours are
+// those it has in the page: drawn on white paper, then the filter of the theme
 .gslide-image img[src$=".svg"] { width: min(92vw, 1100px) !important; height: auto !important;
-  max-height: 86vh !important; object-fit: contain; background: var(--ocots-page-bg); }
+  max-height: 86vh !important; object-fit: contain; background: var(--ocots-figure-bg);
+  filter: var(--ocots-figure-filter); }
 
 // ------------------------------------------------------------------ the pages of a course
 // The classes written by the engine of the courses (the assembler and the filter of

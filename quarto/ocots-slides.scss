@@ -83,6 +83,9 @@ html.ocots-dark { @include ocots-palette-dark; color-scheme: dark; }
 .reveal #title-slide .ocots-title-logo { height: 2.5em; max-width: 30%; object-fit: contain;
   background: var(--ocots-logo-bg); padding: .3em .55em; border-radius: var(--ocots-radius-control); }
 .reveal .ocots-box, .reveal .ocots-figure { margin-top: .6rem; }
+// a tall figure leaves room for the title and the caption (720px in all; the length is also
+// multiplied by figure-zoom)
+.reveal .ocots-figure img.ocots-figure-img { max-height: 300px; }
 .reveal .ocots-box-title, .reveal .ocots-box-body { text-align: left; }
 .reveal h1 .ocots-secnum { color: var(--ocots-heading-number); margin-right: .4em; }
 .reveal h1 { color: var(--ocots-slide-title); }
