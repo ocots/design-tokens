@@ -4,6 +4,18 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Changed
+
+- **Visible change**: a static figure is one and a half times larger on the site and on the web slides, and never wider than the text. The PDF does not change. New token: `figure-zoom`. For ocourses/controle-optimal.dev#5. Test: `tests/test_figures.py`.
+
+### Fixed
+
+- In the dark theme, a figure opened in the lightbox had black axes and texts on a dark background. It now has the same colours as in the page. New token: `figure-bg`. Test: `tests/test_figures.py`.
+
+---
+
 ## v0.29.1 — 2026-12-27
 
 ### Fixed

@@ -15,6 +15,25 @@ DRAWERS = (ROOT / "quarto/_drawers.scss").read_text()
 EXAMPLE = (ROOT / "tests/fixtures/figure-making-of.html").read_text()
 
 
+class TestSizeAndLightbox(unittest.TestCase):
+    """For ocourses/controle-optimal.dev#5."""
+
+    def test_a_static_figure_is_larger_than_in_the_pdf(self):
+        self.assertIn("img.ocots-figure-img { zoom: var(--ocots-figure-zoom); }", FIGURES)
+
+    def test_a_tall_figure_fits_on_a_slide(self):
+        slides = (ROOT / "quarto/ocots-slides.scss").read_text()
+        self.assertIn(".reveal .ocots-figure img.ocots-figure-img { max-height: 300px; }", slides)
+
+    def test_the_lightbox_keeps_the_colours_of_the_page(self):
+        # it had the background of the page without the filter: in the dark theme, the black axes
+        # and texts of the figure were on a dark background
+        site = (ROOT / "quarto/ocots-site.scss").read_text()
+        rule = re.search(r'\.gslide-image img\[src\$="\.svg"\] \{[^}]*\}', site).group()
+        self.assertIn("background: var(--ocots-figure-bg)", rule)
+        self.assertIn("filter: var(--ocots-figure-filter)", rule)
+
+
 class TestInteractive(unittest.TestCase):
     def test_the_plot_is_centred(self):
         # regression (ocourses/demo-course.dev#63): Observable Plot's SVG is a block, which

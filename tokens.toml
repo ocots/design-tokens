@@ -164,6 +164,7 @@ series-dash-4 = "12 4 2 4"
 radius-block = "8px"
 radius-control = "6px"
 radius-pill = "999px"
+figure-zoom = "1.5"             # a static figure on the site and the web slides, against its size in the PDF
 content-width = "760px"         # the text, normal width (the reader may widen it)
 content-width-wide = "1100px"   # the text, wide
 sidebar-width = "272px"         # the menu on the left, normal: 208px of text between two paddings of 32px (VitePress)
@@ -304,6 +305,7 @@ slide-number = "accent"         # the arc of the ring: the progress
 slide-number-track = "divider"  # the rest of the ring
 slide-controls = "text-3"       # the arrows and the buttons at the bottom
 slide-link-hover = "brand"
+figure-bg = "paper"            # a static figure opened alone, drawn for white paper; figure-filter then darkens both
 logo-bg = "paper"              # institutional logos are drawn for white paper
 
 switch-bg = "neutral-soft"
