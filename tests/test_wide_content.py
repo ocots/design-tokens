@@ -31,6 +31,10 @@ class TestWideContent(unittest.TestCase):
         self.assertIn(".ocots-notations col { width: auto !important; }", SITE)
         self.assertIn(".ocots-notations table.table { display: table; }", SITE)
 
+    def test_a_separator_of_the_menu_is_not_drawn(self):
+        # the groups have their own rule; the separator only stops "Next" and "Previous"
+        self.assertIn(".sidebar-navigation li:has(> hr.sidebar-divider) { display: none; }", SITE)
+
 
 if __name__ == "__main__":
     unittest.main()

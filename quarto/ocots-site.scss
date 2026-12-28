@@ -341,6 +341,9 @@ nav.page-navigation .nav-page i { display: none; }
 // ocourses): the menu in groups, the title of a page in two steps, the home page, the
 // buttons of a practical work.
 
+// a separator of the menu ("---") only stops the links "Next" and "Previous": the groups have
+// their own rule
+.sidebar-navigation li:has(> hr.sidebar-divider) { display: none; }
 // the menu: the title of a group in ink and bold, always open (no chevron), a thin rule
 // between groups; a part keeps its link to its page
 .sidebar-navigation .sidebar-item-section > .sidebar-item-container .sidebar-link {

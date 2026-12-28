@@ -17,6 +17,7 @@ One section per version, the most recent first. The section "Unreleased" collect
 - The text that follows a table no longer touches it.
 - On a wide screen, an inline formula is no longer cut at the end of a line: it goes to the next line whole.
 - The tables of the page of notations have the same columns.
+- A separator of the menu (`text: "---"`), which stops the links "Next" and "Previous", draws no second rule between two groups.
 
 ---
 
