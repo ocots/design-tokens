@@ -13,6 +13,10 @@ One section per version, the most recent first. The section "Unreleased" collect
 ### Fixed
 
 - In the dark theme, a figure opened in the lightbox had black axes and texts on a dark background. It now has the same colours as in the page. New token: `figure-bg`. Test: `tests/test_figures.py`.
+- On a phone, a numbered formula or a wide table widened the whole page. They now scroll in the column. Test: `tests/test_wide_content.py`, as for the three below.
+- The text that follows a table no longer touches it.
+- On a wide screen, an inline formula is no longer cut at the end of a line: it goes to the next line whole.
+- The tables of the page of notations have the same columns.
 
 ---
 
