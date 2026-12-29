@@ -4,6 +4,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Fixed
+
+- **Visible change**: on the web slides, the opening of a chapter is in the middle of the slide, whatever its length. It had a fixed margin above, so that a long one went too low. For ocourses/controle-optimal.dev#6. Test: `tests/test_course_elements.py`.
+
+---
+
 ## v0.30.0 — 2026-12-28
 
 ### Changed
