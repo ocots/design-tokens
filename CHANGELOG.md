@@ -9,6 +9,7 @@ One section per version, the most recent first. The section "Unreleased" collect
 ### Added
 
 - The height of a figure on a web slide: `.ocots-figure-sized` and `--figure-height`, a percentage of the height of the slide, written by doc-engine for `::: {include="fig:..." height="45%"}`. For ocourses/controle-optimal.dev#6. Test: `tests/test_figures.py`.
+- An animated picture on a card of the home page: `.ocots-card-animation`, written by doc-engine for `picture = "fig:..."`. The animation takes the place of the still image once it is drawn, and its button works although the whole card is a link. For ocourses/controle-optimal.dev#6. Test: `tests/test_course_pages.py`.
 
 ### Fixed
 

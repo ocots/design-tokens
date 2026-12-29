@@ -445,10 +445,17 @@ p:has(> .ocots-illustration) { margin: 0; }
 // the picture of a chapter: on the left of its card, above it on a phone. It is a figure drawn
 // for paper: whole, never cropped, in the dark theme with the colours of the figures
 .ocots-card > p:has(> .ocots-card-picture) { margin: 0; padding: 1rem 1rem 0; text-align: center; }
+.ocots-card > .ocots-card-animation { padding: 1rem 1rem 0; text-align: center;
+  // the still image leaves its place to the animation once it is drawn; it stays without JavaScript
+  p, .cell, .cell-output { margin: 0; }
+  &:has(.ocots-animation) > p { display: none; } }
+// the whole card leads to its page, but the button that pauses the animation is above that link
+.ocots-card .ocots-animation-button { z-index: 2; }
 .ocots-card-picture { max-width: 100%; max-height: 9rem; filter: var(--ocots-figure-filter); }
 @media (min-width: 576px) {
   .ocots-card:has(.ocots-card-picture) { flex-direction: row; align-items: center; }
   .ocots-card > p:has(> .ocots-card-picture) { flex: 0 0 34%; padding: 1rem 0 1rem 1rem; }
+  .ocots-card > .ocots-card-animation { flex: 0 0 34%; min-width: 0; padding: 1rem 0 1rem 1rem; }
 }
 // the message to the readers, after the cards
 .ocots-contribute { margin-top: 2rem; }
