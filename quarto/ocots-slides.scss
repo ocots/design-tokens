@@ -86,6 +86,8 @@ html.ocots-dark { @include ocots-palette-dark; color-scheme: dark; }
 // a tall figure leaves room for the title and the caption (720px in all; the length is also
 // multiplied by figure-zoom)
 .reveal .ocots-figure img.ocots-figure-img { max-height: 300px; }
+// a slide is a layer of its own: the background of the page is not in it, nothing to blend with
+.reveal .ocots-figure img { filter: var(--ocots-figure-filter); mix-blend-mode: normal; }
 // the height that a slide asks for (--figure-height, in percent of the 720px, written by the
 // engine of the courses): the figure is whole, and never wider than the text
 .reveal .ocots-figure-sized img.ocots-figure-img { zoom: 1; width: auto; max-width: 100%;

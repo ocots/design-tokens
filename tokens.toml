@@ -97,11 +97,17 @@ chart-ink = "#dfdfd6"
 # Themed values that are not colours.
 [effects.light]
 figure-filter = "none"          # the static figures are drawn for paper
+figure-page-filter = "none"
+figure-page-blend = "normal"
 shadow = "0 2px 8px rgba(0, 0, 0, 0.08)"
 veil = "rgba(0, 0, 0, 0.55)"     # over the page, behind a window
 
 [effects.dark]
 figure-filter = "invert(0.88) hue-rotate(180deg)"   # inverted, hues kept
+# in a page: its white is then black, which the blend makes exactly the background, so that the
+# white under a label, which hides a line, does not show
+figure-page-filter = "invert(1) hue-rotate(180deg) brightness(0.88)"
+figure-page-blend = "screen"
 shadow = "0 2px 8px rgba(0, 0, 0, 0.35)"
 veil = "rgba(0, 0, 0, 0.65)"
 

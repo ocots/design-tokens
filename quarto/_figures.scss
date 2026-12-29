@@ -1,6 +1,7 @@
 // Figures, equations, references.
 .ocots-figure { margin: 1.5rem 0; text-align: center;
-  img { max-width: 100%; height: auto; filter: var(--ocots-figure-filter); }
+  img { max-width: 100%; height: auto; filter: var(--ocots-figure-page-filter);
+    mix-blend-mode: var(--ocots-figure-page-blend); }
   // a figure is drawn at the size of the PDF, too small on a screen; never wider than the text
   img.ocots-figure-img { zoom: var(--ocots-figure-zoom); }
   .ocots-caption { text-align: left; font-size: .9rem; color: var(--ocots-caption-text);
