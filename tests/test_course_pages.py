@@ -90,5 +90,20 @@ class TestCoursePages(unittest.TestCase):
         self.assertIn("var(--ocots-button-border)", pill)
 
 
+
+class TestAnimatedCard(unittest.TestCase):
+    """The animated picture of a card of the home page, written by the engine of the courses:
+    .ocots-card-animation holds the still image, in a paragraph, then the cell."""
+
+    def test_the_animation_takes_the_place_of_the_image(self):
+        site = (Path(__file__).resolve().parents[1] / "quarto/ocots-site.scss").read_text()
+        self.assertIn("&:has(.ocots-animation) > p { display: none; }", site)
+        self.assertEqual(site.count(".ocots-card > .ocots-card-animation {"), 2)  # phone, screen
+
+    def test_its_button_is_above_the_link_of_the_card(self):
+        site = (Path(__file__).resolve().parents[1] / "quarto/ocots-site.scss").read_text()
+        self.assertIn(".ocots-card .ocots-animation-button { z-index: 2; }", site)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -4,6 +4,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Added
+
+- An animated picture on a card of the home page: `.ocots-card-animation`, written by doc-engine for `picture = "fig:..."`. The animation takes the place of the still image once it is drawn, and its button works although the whole card is a link. For ocourses/controle-optimal.dev#6. Test: `tests/test_course_pages.py`.
+
+---
+
 ## v0.30.0 — 2026-12-28
 
 ### Changed
