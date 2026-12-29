@@ -31,10 +31,11 @@ a.activite { display: flex; flex-direction: column; color: var(--ocots-page-text
   }
 }
 
-// the page "Activities": a grid per chapter. The title of a card is a true heading (the outline
+// the page "Activities": a grid per chapter, three cards on a line at most, from the width of the
+// text on a laptop (one pixel less, so that rounding does not lose the third). The title of a card is a true heading (the outline
 // shows it), after the picture and the type in the look; its link covers the whole card.
 section.activites-grille { display: grid; gap: 1rem; margin: 1rem 0 2rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(11rem, (100% - 2rem) / 3 - 1px)), 1fr));
   > h2 { grid-column: 1 / -1; margin-bottom: 0; } }
 section.activite-carte { position: relative; display: flex; flex-direction: column;
   padding-bottom: 1rem; // not a margin of the last child: Quarto puts scripts in the last section

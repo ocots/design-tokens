@@ -42,6 +42,16 @@ class TestContract(unittest.TestCase):
         key = re.search(r'getItem\("([\w-]+)"\)', PAGE)[1]
         self.assertIn(key, (ROOT / "assets/color-scheme.html").read_text())
 
+    def test_three_cards_on_a_line_on_a_laptop(self):
+        rem, least = 17, float(re.search(r"minmax\(min\(100%, max\((\d+)rem, "
+                                         r"\(100% - 2rem\) / 3 - 1px\)\), 1fr\)", STYLE)[1])
+
+        def columns(width):  # what auto-fill gives, with a gap of 1rem (17px)
+            card = min(width, max(least * rem, (width - 2 * rem) / 3 - 1))
+            return int((width + rem) // (card + rem))
+        # the width of the text: a phone, a tablet, a 13-inch laptop (1280 and 1440), a large screen
+        self.assertEqual([columns(w) for w in (328, 500, 625, 760, 1100)], [1, 2, 3, 3, 3])
+
     def test_it_is_loaded(self):
         self.assertIn('@import "activities";', (ROOT / "quarto/ocots.scss").read_text())
 

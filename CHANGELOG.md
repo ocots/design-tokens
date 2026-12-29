@@ -4,6 +4,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Changed
+
+- **Visible change**: on the page "Activities", three cards on a line instead of two on a laptop, and never more on a large screen; their pictures are smaller. On a phone, still one. For ocourses/controle-optimal.dev#6. Test: `tests/test_activities.py`.
+
+---
+
 ## v0.31.0 — 2026-12-29
 
 ### Added
