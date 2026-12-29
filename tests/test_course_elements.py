@@ -62,6 +62,14 @@ class TestSlides(unittest.TestCase):
             self.assertRegex(css, r"\.reveal (?:h2 )?\." + cls + r"\b[^{}]*\{", cls)
 
 
+    def test_an_opening_is_in_the_middle_whatever_its_length(self):
+        # it had a fixed margin above: a long one went down to the foot of the slide
+        opening = rule(read("ocots-slides.scss"), ".reveal .ocots-opening")
+        self.assertIn("justify-content: center", opening)
+        self.assertIn("min-height: 680px", opening)
+        self.assertNotIn("margin-top", opening)
+
+
 class TestProof(unittest.TestCase):
     def test_an_open_proof_has_no_rule_on_its_left(self):
         css = read("_drawers.scss")

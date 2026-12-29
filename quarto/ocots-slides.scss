@@ -92,8 +92,11 @@ html.ocots-dark { @include ocots-palette-dark; color-scheme: dark; }
 
 // The recurring elements of the slides of a course, written by its engine.
 
-// the opening of a chapter: a sentence and a formula, in the middle of the slide
-.reveal .ocots-opening { font-size: 1.25em; margin-top: 28vh; text-align: center; }
+// the opening of a chapter: in the middle of the slide, whatever its length (680px: the 720px of
+// the format, less the padding of a slide)
+.reveal .ocots-opening { display: flex; flex-direction: column; justify-content: center;
+  align-items: center; gap: .9em; min-height: 680px; font-size: 1.25em; text-align: center; }
+.reveal .ocots-opening > * { margin: 0; }
 .reveal .ocots-opening p { text-align: center; }
 
 // a time to work: the prompt, centred and large, to mark the stop
