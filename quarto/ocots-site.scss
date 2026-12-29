@@ -451,7 +451,8 @@ p:has(> .ocots-illustration) { margin: 0; }
   &:has(.ocots-animation) > p { display: none; } }
 // the whole card leads to its page, but the button that pauses the animation is above that link
 .ocots-card .ocots-animation-button { z-index: 2; }
-.ocots-card-picture { max-width: 100%; max-height: 9rem; filter: var(--ocots-figure-filter); }
+.ocots-card-picture { max-width: 100%; max-height: 9rem; filter: var(--ocots-figure-page-filter);
+  mix-blend-mode: var(--ocots-figure-page-blend); }
 @media (min-width: 576px) {
   .ocots-card:has(.ocots-card-picture) { flex-direction: row; align-items: center; }
   .ocots-card > p:has(> .ocots-card-picture) { flex: 0 0 34%; padding: 1rem 0 1rem 1rem; }

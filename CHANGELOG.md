@@ -4,6 +4,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Fixed
+
+- Dark theme: the white under the label of a figure, which hides a line, is exactly the background of the page or of the card; it was a rectangle a little lighter. Two tokens, `figure-page-filter` and `figure-page-blend`; `figure-filter` stays for the lightbox, the activities and the slides. For ocourses/controle-optimal.dev#6. Test: `tests/test_figures.py`.
+
+---
+
 ## v0.32.0 — 2026-12-29
 
 ### Changed

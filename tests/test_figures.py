@@ -6,6 +6,7 @@ import json
 import re
 import shutil
 import subprocess
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -36,6 +37,23 @@ class TestSizeAndLightbox(unittest.TestCase):
         for declaration in ("zoom: 1", "calc(var(--figure-height) * 7.2px)",
                             "max-height: none", "max-width: 100%", "object-fit: contain"):
             self.assertIn(declaration, rule)
+
+    def test_the_white_of_a_figure_is_the_background_of_the_page(self):
+        # regression: in the dark theme, the white under a label made a rectangle lighter than
+        # the page. Its filter gives black, that "screen" makes the background, whatever it is
+        dark = tomllib.loads((ROOT / "tokens.toml").read_text())["effects"]["dark"]
+        self.assertEqual(dark["figure-page-blend"], "screen")
+        self.assertIn("invert(1) ", dark["figure-page-filter"])
+        site = (ROOT / "quarto/ocots-site.scss").read_text()
+        for rule in (FIGURES, site[site.index(".ocots-card-picture { max-width"):]):
+            self.assertRegex(rule, r"filter: var\(--ocots-figure-page-filter\);\s*"
+                                   r"mix-blend-mode: var\(--ocots-figure-page-blend\)")
+
+    def test_a_slide_does_not_blend_its_figures(self):
+        # there, the white would be black: the slide is a layer without a background
+        slides = (ROOT / "quarto/ocots-slides.scss").read_text()
+        self.assertIn(".reveal .ocots-figure img { filter: var(--ocots-figure-filter); "
+                      "mix-blend-mode: normal; }", slides)
 
     def test_the_lightbox_keeps_the_colours_of_the_page(self):
         # it had the background of the page without the filter: in the dark theme, the black axes
