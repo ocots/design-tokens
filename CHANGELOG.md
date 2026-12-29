@@ -6,6 +6,10 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ## Unreleased
 
+### Added
+
+- The height of a figure on a web slide: `.ocots-figure-sized` and `--figure-height`, a percentage of the height of the slide, written by doc-engine for `::: {include="fig:..." height="45%"}`. For ocourses/controle-optimal.dev#6. Test: `tests/test_figures.py`.
+
 ### Fixed
 
 - **Visible change**: on the web slides, the opening of a chapter is in the middle of the slide, whatever its length. It had a fixed margin above, so that a long one went too low. For ocourses/controle-optimal.dev#6. Test: `tests/test_course_elements.py`.
