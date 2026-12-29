@@ -86,14 +86,21 @@ html.ocots-dark { @include ocots-palette-dark; color-scheme: dark; }
 // a tall figure leaves room for the title and the caption (720px in all; the length is also
 // multiplied by figure-zoom)
 .reveal .ocots-figure img.ocots-figure-img { max-height: 300px; }
+// the height that a slide asks for (--figure-height, in percent of the 720px, written by the
+// engine of the courses): the figure is whole, and never wider than the text
+.reveal .ocots-figure-sized img.ocots-figure-img { zoom: 1; width: auto; max-width: 100%;
+  height: calc(var(--figure-height) * 7.2px); max-height: none; object-fit: contain; }
 .reveal .ocots-box-title, .reveal .ocots-box-body { text-align: left; }
 .reveal h1 .ocots-secnum { color: var(--ocots-heading-number); margin-right: .4em; }
 .reveal h1 { color: var(--ocots-slide-title); }
 
 // The recurring elements of the slides of a course, written by its engine.
 
-// the opening of a chapter: a sentence and a formula, in the middle of the slide
-.reveal .ocots-opening { font-size: 1.25em; margin-top: 28vh; text-align: center; }
+// the opening of a chapter: in the middle of the slide, whatever its length (680px: the 720px of
+// the format, less the padding of a slide)
+.reveal .ocots-opening { display: flex; flex-direction: column; justify-content: center;
+  align-items: center; gap: .9em; min-height: 680px; font-size: 1.25em; text-align: center; }
+.reveal .ocots-opening > * { margin: 0; }
 .reveal .ocots-opening p { text-align: center; }
 
 // a time to work: the prompt, centred and large, to mark the stop

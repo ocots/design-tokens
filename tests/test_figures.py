@@ -25,6 +25,18 @@ class TestSizeAndLightbox(unittest.TestCase):
         slides = (ROOT / "quarto/ocots-slides.scss").read_text()
         self.assertIn(".reveal .ocots-figure img.ocots-figure-img { max-height: 300px; }", slides)
 
+    def test_the_height_that_a_slide_asks_for(self):
+        # the contract with the engine: class="ocots-figure ocots-figure-sized"
+        # style="--figure-height: 45"
+        slides = (ROOT / "quarto/ocots-slides.scss").read_text()
+        common = slides.index(".reveal .ocots-figure img.ocots-figure-img {")
+        sized = slides.index(".reveal .ocots-figure-sized img.ocots-figure-img {")
+        self.assertLess(common, sized)  # the same weight: the last one wins
+        rule = slides[sized:slides.index("}", sized)]
+        for declaration in ("zoom: 1", "calc(var(--figure-height) * 7.2px)",
+                            "max-height: none", "max-width: 100%", "object-fit: contain"):
+            self.assertIn(declaration, rule)
+
     def test_the_lightbox_keeps_the_colours_of_the_page(self):
         # it had the background of the page without the filter: in the dark theme, the black axes
         # and texts of the figure were on a dark background
