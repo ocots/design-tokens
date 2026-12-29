@@ -4,6 +4,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Added
+
+- The height of a figure on a web slide: `.ocots-figure-sized` and `--figure-height`, a percentage of the height of the slide, written by doc-engine for `::: {include="fig:..." height="45%"}`. For ocourses/controle-optimal.dev#6. Test: `tests/test_figures.py`.
+
+---
+
 ## v0.30.0 — 2026-12-28
 
 ### Changed
