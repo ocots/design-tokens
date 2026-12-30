@@ -28,6 +28,15 @@ function ocotsMonogram(title) {
     return letters(w).charAt(0).toUpperCase();
   }).join("");
 }
+// The file of a page in an address, and whether two addresses are the same page (their anchors
+// and their queries apart).
+function ocotsPageName(href) {
+  return new URL(href).pathname.split("/").pop();
+}
+function ocotsSamePage(a, b) {
+  a = new URL(a); b = new URL(b);
+  return a.origin === b.origin && a.pathname === b.pathname;
+}
 // The full title of the page that a link of previous or next leads to, from the titles of
 // the page (page -> title, the pages beside it), or null. Links and pages are compared as
 // addresses resolved from the page (base): Quarto makes the links absolute once the page is
