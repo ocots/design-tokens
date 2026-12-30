@@ -4,6 +4,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Added
+
+- **Visible change**: a button of the bar, beside the one that folds the menu, opens the table of contents of the course in a window over the page: the chapter of the page is marked and its sections are unfolded. A site without the page `sommaire.html` (doc-engine) has no button. The page itself has tighter lines. Test: `tests/test_contents.py`.
+
+---
+
 ## v0.33.0 — 2026-12-29
 
 ### Fixed

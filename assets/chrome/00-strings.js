@@ -1,7 +1,8 @@
 // The bar at the top of the site, as on the documentations of control-toolbox.org
 // (DocumenterVitepress). Quarto writes the title, the search field, the tools (GitHub) and
 // the light/dark switch; this script arranges them and adds
-//   - on the left, a button that folds the menu on the left (key "ocots-sidebar");
+//   - on the left, a button that folds the menu on the left (key "ocots-sidebar"), then one that
+//     opens the table of contents of the course in a window, when the site has that page;
 //   - on the right, in this order: the versions of the site, when it is published in
 //     versions; the languages of the page; one button that expands or collapses every
 //     foldable block; the palette, which opens the window "Appearance" (model, size and width of
@@ -35,7 +36,7 @@
 // names of the folders, newest first. Without it (a local build), there is no menu.
 var OCOTS_STRINGS = {
   fr: {
-    sidebar: "Replier ou déplier le menu", search: "Rechercher",
+    sidebar: "Replier ou déplier le menu", contents: "Table des matières", search: "Rechercher",
     language: "Langue de la page", expand: "Tout déplier", collapse: "Tout replier",
     appearance: "Apparence", close: "Fermer", kept: "Gardé sur cet appareil",
     reset: "Réinitialiser", versions: "Versions de ce document",
@@ -105,7 +106,7 @@ var OCOTS_STRINGS = {
     names: { fr: "Français", en: "English" }
   },
   en: {
-    sidebar: "Fold or unfold the menu", search: "Search",
+    sidebar: "Fold or unfold the menu", contents: "Table of contents", search: "Search",
     language: "Language of the page", expand: "Expand all", collapse: "Collapse all",
     appearance: "Appearance", close: "Close", kept: "Kept on this device",
     reset: "Reset", versions: "Versions of this document",
