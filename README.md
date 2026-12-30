@@ -177,7 +177,7 @@ viewof u = range([0, 1], { step: 0.05, value: 0, label: tex`u`, play: true })
 
 ## In LaTeX
 
-`latex/ocots-theme-tokens.sty` is a theme of `latex-template`, selected with `\usepackage[theme=tokens]{ocots}`: the boxes of the site (key colours, form `box-form`), statements and definitions never split across pages, proofs with a thin rule. Put `latex/` on `TEXINPUTS`; figures may `\input{ocots-tokens.tex}` and draw with the roles (`ocots-c-series-1`…). Several curves have a style each, the same as on the site, and their names at their ends: `\addplot[ocots series 1] {...} node[ocots series name] {$u_n$};`, then `ocots series 2` to `4` (with `clip=false` or some room on the right of the axis).
+`latex/ocots-theme-tokens.sty` is a theme of `latex-template`, selected with `\usepackage[theme=tokens]{ocots}`: the boxes of the site (key colours, form `box-form`), statements and definitions never split across pages (a page may be two lines longer to keep one), proofs with a thin rule. Put `latex/` on `TEXINPUTS`; figures may `\input{ocots-tokens.tex}` and draw with the roles (`ocots-c-series-1`…). Several curves have a style each, the same as on the site, and their names at their ends: `\addplot[ocots series 1] {...} node[ocots series name] {$u_n$};`, then `ocots series 2` to `4` (with `clip=false` or some room on the right of the axis).
 
 ## Tests
 
