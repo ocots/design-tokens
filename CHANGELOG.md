@@ -10,6 +10,10 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 - **Visible change**: a button of the bar, beside the one that folds the menu, opens the table of contents of the course in a window over the page: the chapter of the page is marked and its sections are unfolded. A site without the page `sommaire.html` (doc-engine) has no button. The page itself has tighter lines. Test: `tests/test_contents.py`.
 
+### Fixed
+
+- **Visible change**: in a PDF, a statement or a definition that lacks at most two lines of room stays on its page, which is that much longer; it went to the next page and left a large blank. The boxes are still never split, except one longer than a page. The slides do not change. For ocourses/controle-optimal.dev. Test: `tests/test_latex_theme.py`.
+
 ---
 
 ## v0.33.0 — 2026-12-29
