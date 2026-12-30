@@ -66,14 +66,20 @@
 \ocotsusetitles{plain}
 \ocotsusemathbox{none}
 \ocotsuselisting{lines}
-% statements and definitions are short: never split, so that a title is never left alone
-% at the bottom of a page
-% (the environment asks for breakable after the style: that key does nothing in these boxes)
-\newcommand{\ocots@tokenunbreakable}[1]{%
-  \tcbset{ocots@box@#1/.append style={unbreakable, breakable/.code={}}}}
-\ocots@tokenunbreakable{theorem}\ocots@tokenunbreakable{proposition}
-\ocots@tokenunbreakable{corollary}\ocots@tokenunbreakable{conjecture}
-\ocots@tokenunbreakable{definition}
+% Statements and definitions are short: never split, so that a title is never left alone at the
+% bottom of a page. A box that lacks at most two lines of room stays, on a page that much longer;
+% it went to the next page and left a blank as high as itself. "lines before break" asks for more
+% room than a page has, so tcolorbox moves the box whole; it splits only one longer than a page.
+% The slides have no page to make longer: there the boxes stay unbreakable (the environment asks
+% for breakable after the style: that key does nothing in these boxes).
+\newcommand{\ocots@tokenwhole}[1]{%
+  \tcbset{ocots@box@#1/.append style={breakable,
+    lines before break=99, enlargepage flexible=2\baselineskip}}}
+\@ifclassloaded{beamer}{\renewcommand{\ocots@tokenwhole}[1]{%
+  \tcbset{ocots@box@#1/.append style={unbreakable, breakable/.code={}}}}}{}
+\ocots@tokenwhole{theorem}\ocots@tokenwhole{proposition}
+\ocots@tokenwhole{corollary}\ocots@tokenwhole{conjecture}
+\ocots@tokenwhole{definition}
 % proofs: "Proof." and a thin rule on the left, as on the site
 \renewcommand{\ocotsproofname}{\ocotsstring{proof}}
 \ocotssetboxstyle{proof}{enhanced jigsaw, breakable, blanker, left=3mm,
