@@ -4,6 +4,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Added
+
+- **Visible change**: on a site, the bibliography and the preview of a citation have a style: the title in bold, the authors and the publication quieter, a rule between the entries, and the entry that a link leads to marked. It styles the classes `ocots-bib-title`, `ocots-bib-authors` and `ocots-bib-details`, that doc-engine writes. Test: `tests/test_bibliography.py`.
+
+---
+
 ## v0.34.0 — 2026-12-30
 
 ### Added

@@ -476,6 +476,7 @@ p:has(> .ocots-illustration) { margin: 0; }
 // the models of the site: font, boxes, headings, line height (tokens [models])
 @import "models";
 @import "reading";
+@import "bibliography";
 // the models in the window Appearance: one card per model, a sample of its font and a box
 // of its form (their per-model rules: _models.scss)
 .ocots-models { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
