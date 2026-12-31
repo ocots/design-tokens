@@ -4,6 +4,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Fixed
+
+- **Visible change**: in the menu of a site, the title of a group that has no page no longer shows a hand under the pointer (Quarto put it on the whole container); the hand stays on the links. A part, which has a page, turns blue under the pointer like a chapter.
+
+---
+
 ## v0.37.0 — 2026-12-31
 
 ### Changed
