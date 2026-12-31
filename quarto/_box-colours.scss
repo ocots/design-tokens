@@ -21,6 +21,10 @@ $ocots-swatches: definition, theorem, proposition, exercise;
 
 @if length($ocots-box-colours) > 0 {
   :root { --box-colour-names: "#{map-keys($ocots-box-colours)}"; }
+  :root {
+    --box-colour-label-default: "#{$ocots-box-colours-default-label}";
+    --box-colour-hint-default: "#{$ocots-box-colours-default-hint}";
+  }
   .ocots-swatch-default { @include ocots-swatches($ocots-box-colours-default); }
   .ocots-swatches { display: flex; justify-content: center; gap: 3px; }
   .ocots-swatches i { width: 8px; height: 14px; border-radius: 2px; }

@@ -42,6 +42,12 @@ class TestBoxColourTokens(unittest.TestCase):
         self.assertIn("$ocots-box-colours-default: (proposition: pine, "
                       "proposition-soft: pine-soft);", css)
 
+    def test_the_default_may_have_a_name(self):
+        self.assertIn('$ocots-box-colours-default-label: "";', tokens.scss(self.load(CHOICE)))
+        css = tokens.scss(self.load(CHOICE + '[box-colours.default]\nlabel = "Lagoon"\n'))
+        self.assertIn('$ocots-box-colours-default-label: "Lagoon";', css)
+        self.assertNotIn("  default: (label", css)          # not a choice of its own
+
     def test_the_default_colours_and_latex_do_not_change(self):
         self.assertEqual(tokens.tex(self.load(CHOICE)), tokens.tex(load()))
 
@@ -52,7 +58,7 @@ class TestBoxColourTokens(unittest.TestCase):
                 (("proposition =", "lemon ="), "'lemon' is not a role"),
                 (('"ochre"', '"lemon"'), "'lemon' is not a palette colour"),
                 (('"ochre"', '"white"'), "has no tint white-soft"),
-                (("[box-colours.warm]", "[box-colours.default]"), "default is taken")):
+                (("[box-colours.warm]", "[box-colours.default]"), "the default colours are those of .roles.")):
             with self.subTest(wrong=wrong[1]):
                 with self.assertRaisesRegex(TokenError, message):
                     self.load(CHOICE.replace(*wrong))

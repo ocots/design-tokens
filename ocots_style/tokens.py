@@ -195,12 +195,13 @@ def check(data: dict, unused: bool = True) -> Tokens:
 
 def check_box_colours(data: dict, roles: dict, palette: dict, errors: list[str]) -> dict:
     """[box-colours.<name>]: a label, an optional hint, and roles that take another colour of
-    the palette. A role with a tint (<role>-soft) takes the tint of the colour with it."""
+    the palette. A role with a tint (<role>-soft) takes the tint of the colour with it.
+    [box-colours.default] only names the colours of [roles]: it takes no role."""
     out = {}
     for name, table in data.items():
         where = f"box-colours.{name}"
-        if not NAME.match(name) or name == "default":
-            errors.append(f"box-colours: {name!r} is not a lower-case name (default is taken)")
+        if not NAME.match(name):
+            errors.append(f"box-colours: {name!r} is not a lower-case name")
         texts = {"label": table.get("label", ""), "hint": table.get("hint", "")}
         if not texts["label"]:
             errors.append(f"{where}: label is missing")
@@ -211,7 +212,9 @@ def check_box_colours(data: dict, roles: dict, palette: dict, errors: list[str])
         for role, ref in table.items():
             if role in texts:
                 continue
-            if role not in roles:
+            if name == "default":
+                errors.append(f"{where}: {role!r}: the default colours are those of [roles]")
+            elif role not in roles:
                 errors.append(f"{where}: {role!r} is not a role")
             elif ref not in palette:
                 errors.append(f"{where}: {role} = {ref!r} is not a palette colour")
@@ -279,6 +282,8 @@ def scss(tok: Tokens) -> str:
     out.append("// The other colours of the boxes, that the reader may choose (quarto/_box-colours.scss).")
     out.append("$ocots-box-colours: (")
     for name, choice in tok.box_colours.items():
+        if name == "default":
+            continue
         roles = ", ".join(f"{r}: {c}" for r, c in choice["roles"].items())
         out.append(f'  {name}: (label: "{choice["label"]}", hint: "{choice["hint"]}", '
                    f"roles: ({roles})),")
@@ -286,6 +291,10 @@ def scss(tok: Tokens) -> str:
     out.append("// the colour of each role that they may change, without a choice of the reader")
     changed = dict.fromkeys(r for c in tok.box_colours.values() for r in c["roles"])
     out.append(f"$ocots-box-colours-default: ({', '.join(f'{r}: {tok.roles[r]}' for r in changed)});")
+    named = tok.box_colours.get("default", {"label": "", "hint": ""})
+    out.append("// their name, when the project gives one (else the window says Default)")
+    out.append(f'$ocots-box-colours-default-label: "{named["label"]}";')
+    out.append(f'$ocots-box-colours-default-hint: "{named["hint"]}";')
     out.append("")
     for t in THEMES:
         out.append(f"// The palette and the effects of the {t} theme.")

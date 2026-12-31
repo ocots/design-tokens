@@ -79,7 +79,8 @@
     // a choice that the project no longer has: its own colours
     if (colours.indexOf(root.dataset.ocotsBoxColours) < 0) delete root.dataset.ocotsBoxColours;
     var row = group(T.colours, "ocotsBoxColours", "ocots-box-colours",
-      [["", T.coloursDefault, T.coloursDefaultHint]].concat(colours.map(function (n) {
+      [["", cssText("--box-colour-label-default") || T.coloursDefault,
+        cssText("--box-colour-hint-default") || T.coloursDefaultHint]].concat(colours.map(function (n) {
         return [n, cssText("--box-colour-label-" + n), cssText("--box-colour-hint-" + n)];
       })), T.coloursWhy);
     row.querySelectorAll("button").forEach(function (b) {
