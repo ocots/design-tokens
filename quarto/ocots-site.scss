@@ -356,6 +356,10 @@ nav.page-navigation .nav-page i { display: none; }
 // between groups; a part keeps its link to its page
 .sidebar-navigation .sidebar-item-section > .sidebar-item-container .sidebar-link {
   color: var(--ocots-page-text); font-weight: 600; }
+// a group inside a group (a part of the course): bold, in the colour of the menu, so that the
+// titles in ink are those of the groups only
+.sidebar-navigation .sidebar-section .sidebar-item-section > .sidebar-item-container .sidebar-link:not(.active) {
+  color: var(--ocots-sidebar-text); font-weight: 700; }
 .sidebar-navigation .sidebar-item-section > .sidebar-item-container [data-bs-toggle] {
   pointer-events: none; }
 // With Quarto 1.6 the chevron is a link of its own; with Quarto 1.11 the title is a button
