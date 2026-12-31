@@ -4,6 +4,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Changed
+
+- **Visible change**: on a site, the title of a group of the menu that is inside another group (a part of a course, with doc-engine) is bold in the colour of the menu, not in ink. Test: `tests/test_wide_content.py`.
+
+---
+
 ## v0.36.0 — 2026-12-31
 
 ### Added

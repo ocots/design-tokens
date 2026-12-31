@@ -35,6 +35,12 @@ class TestWideContent(unittest.TestCase):
         # the groups have their own rule; the separator only stops "Next" and "Previous"
         self.assertIn(".sidebar-navigation li:has(> hr.sidebar-divider) { display: none; }", SITE)
 
+    def test_a_group_inside_a_group_is_not_in_ink(self):
+        # a part of the course, inside the group of the course (doc-engine)
+        self.assertIn(".sidebar-navigation .sidebar-section .sidebar-item-section > "
+                      ".sidebar-item-container .sidebar-link:not(.active) {\n"
+                      "  color: var(--ocots-sidebar-text); font-weight: 700; }", SITE)
+
 
 if __name__ == "__main__":
     unittest.main()
