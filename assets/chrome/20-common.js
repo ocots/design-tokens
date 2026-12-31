@@ -6,7 +6,8 @@
   var KEYS = [["ocotsModel", "ocots-model"], ["ocotsSize", "ocots-size"],
               ["ocotsLayout", "ocots-layout"], ["ocotsNavbar", "ocots-navbar"],
               ["ocotsMenu", "ocots-menu"], ["ocotsBoxes", "ocots-boxes"],
-              ["ocotsLinks", "ocots-links"], ["ocotsFont", "ocots-font"]];
+              ["ocotsLinks", "ocots-links"], ["ocotsFont", "ocots-font"],
+              ["ocotsBoxColours", "ocots-box-colours"]];
   // the settings of the window Appearance
   var store = function (key, value) {
     try { value ? localStorage.setItem(key, value) : localStorage.removeItem(key); } catch (e) {}

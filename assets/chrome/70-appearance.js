@@ -71,6 +71,26 @@
   group(T.boxes, "ocotsBoxes", "ocots-boxes", [
     ["", T.boxesDefault, T.boxesDefaultHint], ["bracket", T.boxesBracket, T.boxesBracketHint],
     ["shaded", T.boxesShaded, T.boxesShadedHint], ["plain", T.boxesPlain, T.boxesPlainHint]], T.boxesWhy);
+  // the other colours of the boxes, when the project declares some (tokens [box-colours],
+  // quarto/_box-colours.scss: --box-colour-names, and a label and a hint for each)
+  var cssText = function (name) { return style.getPropertyValue(name).trim().replace(/^["']|["']$/g, ""); };
+  var colours = cssText("--box-colour-names").split(/[\s,]+/).filter(Boolean);
+  if (colours.length) {
+    // a choice that the project no longer has: its own colours
+    if (colours.indexOf(root.dataset.ocotsBoxColours) < 0) delete root.dataset.ocotsBoxColours;
+    var row = group(T.colours, "ocotsBoxColours", "ocots-box-colours",
+      [["", cssText("--box-colour-label-default") || T.coloursDefault,
+        cssText("--box-colour-hint-default") || T.coloursDefaultHint]].concat(colours.map(function (n) {
+        return [n, cssText("--box-colour-label-" + n), cssText("--box-colour-hint-" + n)];
+      })), T.coloursWhy);
+    row.querySelectorAll("button").forEach(function (b) {
+      var s = document.createElement("span");
+      s.className = "ocots-swatches ocots-swatch-" + (b.dataset.value || "default");
+      s.setAttribute("aria-hidden", "true");
+      s.innerHTML = "<i></i><i></i><i></i><i></i>";
+      b.prepend(s);
+    });
+  }
   group(T.links, "ocotsLinks", "ocots-links", [
     ["", T.linksColour, T.linksColourHint], ["underlined", T.linksUnderlined, T.linksUnderlinedHint]], T.linksWhy);
   appearance.finish(function () { KEYS.forEach(function (k) { set(k[0], k[1], null); }); });
