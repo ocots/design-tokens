@@ -248,6 +248,26 @@ class TestLayoutAndOutline(unittest.TestCase):
         self.assertEqual(got["bottom"], [False, False, True])
         self.assertEqual(got["fits"], [False, False, False])
 
+    @unittest.skipUnless(shutil.which("node"), "node is not installed")
+    def test_the_outline_opens_the_list_of_the_section_lit(self):
+        check = Path(__file__).with_name("toc_spy_check.js")
+        got = json.loads(subprocess.run(["node", str(check), str(ASSETS / "toc-spy.html")],
+                                        capture_output=True, text=True, check=True).stdout)
+        self.assertEqual(got["open"]["top"], [False, False])
+        self.assertEqual(got["open"]["mid"], [True, False])
+
+    @unittest.skipUnless(shutil.which("node"), "node is not installed")
+    def test_a_click_lands_under_the_bar_plus_its_height_going_down_when_it_hides(self):
+        check = Path(__file__).with_name("toc_spy_check.js")
+        got = json.loads(subprocess.run(["node", str(check), str(ASSETS / "toc-spy.html")],
+                                        capture_output=True, text=True, check=True).stdout)
+        self.assertEqual(got["down"], 900 - 63 + 64)
+        self.assertEqual(got["downPinned"], 900 - 63)
+        self.assertEqual(got["up"], 900 - 63)
+        self.assertEqual(got["highest"], 400 - 63)
+        self.assertEqual(got["nearTop"], 400 - 63 + 64)
+        self.assertEqual(got["bottomEnd"], 2000 - 700)
+
     def test_the_section_read_is_in_the_ink_the_others_in_grey(self):
         self.assertRegex(self.site, r"doc-toc\"\] > ul a\.active \{ color: var\(--ocots-page-text\)")
         self.assertRegex(self.site, r"doc-toc\"\] > ul a \{ color: var\(--ocots-text-muted\);\s+border-left: 1px solid var\(--ocots-c-divider\)")

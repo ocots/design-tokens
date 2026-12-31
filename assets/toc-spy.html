@@ -3,11 +3,17 @@
 // Quarto's own follow-up decides with offsetTop (relative to the nearest positioned parent,
 // not to the page) and a margin of 200px: nothing is lit at the top of a page, the section
 // comes late, and the last one is missed when it is short. Here the section is the last one
-// whose heading has passed a line under the bar at the top; none before any has (as in
+// whose heading has passed a line under the bar at the top (its height, not its position: the bar
+// that hides and shows would move the line, and light another section); none before any has (as in
 // VitePress, nothing is lit at the top); the last one when the page cannot scroll further (a
 // page that fits the window lights nothing).
 // Quarto's follow-up is switched off by giving it targets that do not exist (before it reads them);
 // its own scrolling at the bottom of the page lights the last link, as here.
+// The outline folds itself too (Quarto does it at its own scroll, before the link has changed): a
+// list is open when it holds the link lit or follows it.
+// A click on a link scrolls here, to the place the CSS gives (scroll-padding-top: the rule of the
+// section hides under the bar), plus the height of the bar when the page goes down with a bar that
+// hides (Headroom): the bar is not there, and the title would stay under the line that lights it.
 (function () {
   var nav = document.querySelector('nav[role="doc-toc"]');
   if (!nav) return;
@@ -19,9 +25,15 @@
     return href.indexOf("#") >= 0 && hash ? document.getElementById(decodeURIComponent(hash)) : null;
   });
   var current = null;
+  var fold = function () {
+    Array.prototype.forEach.call(nav.querySelectorAll("ul ul"), function (ul) {
+      var before = ul.previousElementSibling;
+      ul.classList.toggle("collapse", !(ul.querySelector("a.active") || (before && before.classList.contains("active"))));
+    });
+  };
   var update = function () {
     var bar = document.querySelector("#quarto-header");
-    var line = (bar ? bar.getBoundingClientRect().bottom : 0) + 32;
+    var line = (bar ? bar.getBoundingClientRect().height : 0) + 32;
     var index = -1;
     var last = -1;  // the last section shown: the window Reading may hide some (chrome.html)
     heads.forEach(function (h, i) {
@@ -35,6 +47,7 @@
     if (index === current) return;
     current = index;
     links.forEach(function (a, i) { a.classList.toggle("active", i === index); });
+    fold();
   };
   var pending = false;
   var schedule = function () {
@@ -45,7 +58,22 @@
   window.addEventListener("scroll", schedule, { passive: true });
   window.addEventListener("resize", schedule);
   window.addEventListener("load", update);
-  links.forEach(function (a) { a.addEventListener("click", function () { setTimeout(update, 400); }); });
+  var go = function (event, head) {
+    if (!head || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    var root = document.documentElement;
+    var bar = document.querySelector("#quarto-header");
+    var space = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+    var margin = parseFloat(getComputedStyle(head).scrollMarginTop) || 0;
+    var top = head.getBoundingClientRect().top + window.pageYOffset - space - margin;
+    var most = Math.max(0, root.scrollHeight - window.innerHeight);
+    var height = bar ? bar.getBoundingClientRect().height : 0;
+    var hides = root.dataset.ocotsNavbar !== "pinned" && top > window.pageYOffset && top + height > height;
+    top = Math.min(most, Math.max(0, top + (hides ? height : 0)));
+    event.preventDefault();
+    window.scrollTo({ left: window.pageXOffset, top: top, behavior: "instant" });
+    if (window.history && history.pushState) history.pushState(null, "", event.currentTarget.getAttribute("href"));
+  };
+  links.forEach(function (a, i) { a.addEventListener("click", function (event) { go(event, heads[i]); }); });
   update();
 }());
 </script>

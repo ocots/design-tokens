@@ -21,10 +21,12 @@ html[data-ocots-links="underlined"] { @include ocots-underlined-links; }
 a:focus { outline: none; }
 a:focus-visible { outline: 2px solid var(--ocots-link); outline-offset: 2px; border-radius: 2px; }
 
-// a link to an anchor lands just under the bar, pinned or not. Quarto makes that room in two other
+// a link to an anchor lands under the bar, pinned or not, and the rule above a section is hidden by
+// the bar (assets/toc-spy.html adds the height of the bar when it hides). Quarto makes that room in two other
 // ways, which would add to this one: a space before a section (removed here) and a shift of the page
 // at each change of anchor (undone by assets/chrome.html)
-html { scroll-padding-top: calc(var(--ocots-navbar-height) + .75rem); }
+html { scroll-padding-top: calc(var(--ocots-navbar-height) - 1px); }
+main section.level3, main section.level4 { scroll-margin-top: .75rem; }
 html section:target::before { content: none; }
 
 // headings: VitePress sizes; a rule above the sections of a page
