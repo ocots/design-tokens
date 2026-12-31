@@ -12,6 +12,8 @@ The layers and their names (see tokens.toml):
     style       $ocots-<name>                       choices of drawing (the form of the boxes,
                                                     the model of the site)
     models      $ocots-models                       the models of the site, a Sass map
+    box-colours $ocots-box-colours                  other colours of the boxes, that the reader
+                                                    of a site may choose, a Sass map
 
 In CSS a role and a component are var() of the layer above, so that the dark theme only
 redefines the palette. In LaTeX (light theme only, for paper), every colour is resolved, a
@@ -61,6 +63,7 @@ class Tokens:
     components: dict[str, str]           # name -> role name
     style: dict[str, str]                # choice -> value (STYLE, model)
     models: dict[str, dict[str, str]]    # model -> choice -> value (MODEL)
+    box_colours: dict[str, dict]         # name -> label, hint, roles (role -> palette name)
 
     def role_colour(self, role: str, theme: str) -> str:
         return self.palette[theme][self.roles[role]]
@@ -83,10 +86,11 @@ class Tokens:
                 | {f"ocots-{n}" for n in self.components})
 
 
-SECTIONS = ("palette", "effects", "fonts", "sizes", "style", "models", "roles", "components")
+SECTIONS = ("palette", "effects", "fonts", "sizes", "style", "models", "box-colours",
+            "roles", "components")
 BY_THEME = ("palette", "effects")
 # the sections of tables: an override replaces entries inside each table
-NESTED = BY_THEME + ("models",)
+NESTED = BY_THEME + ("models", "box-colours")
 
 
 def merge(base: dict, override: dict) -> dict:
@@ -165,6 +169,7 @@ def check(data: dict, unused: bool = True) -> Tokens:
             errors.append(f"style: unknown choice {n!r} (known: {', '.join(STYLE)}, model)")
         elif v not in STYLE[n]:
             errors.append(f"style: {n} = {v!r} is not one of {', '.join(STYLE[n])}")
+    box_colours = check_box_colours(data.get("box-colours", {}), roles, palette["light"], errors)
     for section, names in (("palette", palette["light"]), ("effects", effects["light"]),
                            ("fonts", fonts), ("sizes", sizes), ("roles", roles),
                            ("components", components)):
@@ -176,6 +181,7 @@ def check(data: dict, unused: bool = True) -> Tokens:
     for n in sorted(clash):
         errors.append(f"{n}: the same CSS variable --ocots-{n} for two kinds of tokens")
     used = set(roles.values()) if unused else set(palette["light"])
+    used |= {ref for choice in box_colours.values() for ref in choice["roles"].values()}
     for n in sorted(set(palette["light"]) - used):
         errors.append(f"palette: {n} is used by no role")
     for n in sorted(set(roles) - set(components.values()) if unused else ()):
@@ -184,7 +190,42 @@ def check(data: dict, unused: bool = True) -> Tokens:
     if errors:
         raise TokenError("\n".join(errors))
     return Tokens(palette, effects, fonts, sizes, roles, components, style,
-                  {n: {k: str(v) for k, v in m.items()} for n, m in models.items()})
+                  {n: {k: str(v) for k, v in m.items()} for n, m in models.items()}, box_colours)
+
+
+def check_box_colours(data: dict, roles: dict, palette: dict, errors: list[str]) -> dict:
+    """[box-colours.<name>]: a label, an optional hint, and roles that take another colour of
+    the palette. A role with a tint (<role>-soft) takes the tint of the colour with it."""
+    out = {}
+    for name, table in data.items():
+        where = f"box-colours.{name}"
+        if not NAME.match(name) or name == "default":
+            errors.append(f"box-colours: {name!r} is not a lower-case name (default is taken)")
+        texts = {"label": table.get("label", ""), "hint": table.get("hint", "")}
+        if not texts["label"]:
+            errors.append(f"{where}: label is missing")
+        for key, value in texts.items():
+            if any(c in str(value) for c in '"\\\n') or "#{" in str(value):
+                errors.append(f"{where}: {key} = {value!r} holds a quote, a backslash or #{{")
+        chosen = {}
+        for role, ref in table.items():
+            if role in texts:
+                continue
+            if role not in roles:
+                errors.append(f"{where}: {role!r} is not a role")
+            elif ref not in palette:
+                errors.append(f"{where}: {role} = {ref!r} is not a palette colour")
+            else:
+                chosen[role] = ref
+        for role, ref in list(chosen.items()):
+            soft = f"{role}-soft"
+            if soft in roles and soft not in chosen:
+                if f"{ref}-soft" in palette:
+                    chosen[soft] = f"{ref}-soft"
+                else:
+                    errors.append(f"{where}: {role} = {ref!r} has no tint {ref}-soft in the palette")
+        out[name] = {**texts, "roles": chosen}
+    return out
 
 
 # ---------------------------------------------------------------- colours
@@ -234,6 +275,17 @@ def scss(tok: Tokens) -> str:
         out.append(f"  {name}: (font: var(--ocots-font-{m['font']}), box-form: {m['box-form']}, "
                    f"heading-rule: {m['heading-rule']}, line-height: {m['line-height']}),")
     out.append(");")
+    out.append("")
+    out.append("// The other colours of the boxes, that the reader may choose (quarto/_box-colours.scss).")
+    out.append("$ocots-box-colours: (")
+    for name, choice in tok.box_colours.items():
+        roles = ", ".join(f"{r}: {c}" for r, c in choice["roles"].items())
+        out.append(f'  {name}: (label: "{choice["label"]}", hint: "{choice["hint"]}", '
+                   f"roles: ({roles})),")
+    out.append(");")
+    out.append("// the colour of each role that they may change, without a choice of the reader")
+    changed = dict.fromkeys(r for c in tok.box_colours.values() for r in c["roles"])
+    out.append(f"$ocots-box-colours-default: ({', '.join(f'{r}: {tok.roles[r]}' for r in changed)});")
     out.append("")
     for t in THEMES:
         out.append(f"// The palette and the effects of the {t} theme.")

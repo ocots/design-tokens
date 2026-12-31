@@ -4,6 +4,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Added
+
+- **Visible change** for a project that declares it: other colours of the boxes, that the reader of a site chooses in the window Appearance (tokens `[box-colours.<name>]`, `quarto/_box-colours.scss`, key `ocots-box-colours`). Without the tables, nothing changes. For ocourses/controle-optimal.dev. Test: `tests/test_box_colours.py`.
+
+---
+
 ## v0.35.0 — 2026-12-31
 
 ### Added

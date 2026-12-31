@@ -1,0 +1,42 @@
+// The other colours of the boxes (tokens [box-colours]), that the reader of the site may
+// choose in the window Appearance (assets/chrome.html), written on
+// <html data-ocots-box-colours="...">: some roles take another colour of the palette, and the
+// components, declared on :root too, follow. Without such tokens, nothing is written here and
+// the window has no setting. The slides and the PDF keep the colours of [roles].
+
+// the families that the drawing of a choice shows, in this order
+$ocots-swatches: definition, theorem, proposition, exercise;
+
+@mixin ocots-swatches($roles) {
+  $i: 0;
+  @each $family in $ocots-swatches {
+    $i: $i + 1;
+    $colour: map-get($roles, $family);
+    i:nth-child(#{$i}) {
+      @if $colour { background: var(--ocots-p-#{$colour}); }
+      @else { background: var(--ocots-box-#{$family}); }
+    }
+  }
+}
+
+@if length($ocots-box-colours) > 0 {
+  :root { --box-colour-names: "#{map-keys($ocots-box-colours)}"; }
+  .ocots-swatch-default { @include ocots-swatches($ocots-box-colours-default); }
+  .ocots-swatches { display: flex; justify-content: center; gap: 3px; }
+  .ocots-swatches i { width: 8px; height: 14px; border-radius: 2px; }
+}
+
+@each $name, $choice in $ocots-box-colours {
+  :root {
+    --box-colour-label-#{$name}: "#{map-get($choice, label)}";
+    --box-colour-hint-#{$name}: "#{map-get($choice, hint)}";
+  }
+  html[data-ocots-box-colours="#{$name}"] {
+    @each $role, $colour in map-get($choice, roles) {
+      --ocots-c-#{$role}: var(--ocots-p-#{$colour});
+    }
+  }
+  .ocots-swatch-#{$name} {
+    @include ocots-swatches(map-merge($ocots-box-colours-default, map-get($choice, roles)));
+  }
+}

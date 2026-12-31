@@ -56,7 +56,8 @@ class TestChrome(unittest.TestCase):
         early = (ASSETS / "color-scheme.html").read_text()
         keys = settings(self.script)
         self.assertEqual(keys, {"ocots-model", "ocots-size", "ocots-layout", "ocots-navbar",
-                                "ocots-menu", "ocots-boxes", "ocots-links", "ocots-font"})
+                                "ocots-menu", "ocots-boxes", "ocots-links", "ocots-font",
+                                "ocots-box-colours"})
         for key in keys:
             self.assertIn(f'"{key}"', early)
 
