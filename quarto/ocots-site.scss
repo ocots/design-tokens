@@ -358,8 +358,21 @@ nav.page-navigation .nav-page i { display: none; }
 // between groups; a part keeps its link to its page
 .sidebar-navigation .sidebar-item-section > .sidebar-item-container .sidebar-link {
   color: var(--ocots-page-text); font-weight: 600; }
+// a group inside a group (a part of the course): bold, in the colour of the menu, so that the
+// titles in ink are those of the groups only
+.sidebar-navigation .sidebar-section .sidebar-item-section > .sidebar-item-container .sidebar-link:not(.active) {
+  color: var(--ocots-sidebar-text); font-weight: 700; }
 .sidebar-navigation .sidebar-item-section > .sidebar-item-container [data-bs-toggle] {
   pointer-events: none; }
+// the title of a group has no page: no hand over it (Quarto puts the hand on the whole
+// container, which the title lets through), and the hand only over a link
+.sidebar-navigation .sidebar-item-section > .sidebar-item-container { cursor: default; }
+.sidebar-navigation .sidebar-item-container a.sidebar-link { cursor: pointer; }
+// a part, a link, turns blue under the pointer like a chapter: the rule above, more specific,
+// would keep it in ink
+.sidebar-navigation .sidebar-item-section > .sidebar-item-container a.sidebar-link:hover,
+.sidebar-navigation .sidebar-section .sidebar-item-section > .sidebar-item-container a.sidebar-link:not(.active):hover {
+  color: var(--ocots-sidebar-active); }
 // With Quarto 1.6 the chevron is a link of its own; with Quarto 1.11 the title is a button
 // that has the class of the chevron and holds its icon.
 .sidebar-navigation .sidebar-item-section > .sidebar-item-container .sidebar-item-toggle:not(.sidebar-item-text),
