@@ -31,7 +31,8 @@ on("DOMContentLoaded", function () {
 
 class TestAnchors(unittest.TestCase):
     def test_a_target_lands_under_the_bar(self):
-        self.assertRegex(SCSS, r"html \{ scroll-padding-top: calc\(var\(--ocots-navbar-height\) \+ [\d.]+rem\); \}")
+        self.assertRegex(SCSS, r"html \{ scroll-padding-top: calc\(var\(--ocots-navbar-height\) - 1px\); \}")
+        self.assertRegex(SCSS, r"main section\.level3, main section\.level4 \{ scroll-margin-top: [\d.]+rem; \}")
 
     def test_the_space_quarto_adds_before_a_section_is_removed(self):
         # its rule, section:target::before, is written later in the page: ours must be stronger

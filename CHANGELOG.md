@@ -4,6 +4,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Fixed
+
+- **Visible change**: the outline "On this page" (`assets/toc-spy.html`, `quarto/ocots-site.scss`). A click on a link lands so that the rule above a section hides under the bar (`scroll-padding-top` is the height of the bar minus 1px; a level 3 or 4 section keeps `.75rem`), and, when the bar hides while the page goes down, the page goes further by the height of the bar. The section lit is the one clicked (the line that lights it follows the height of the bar, not its position), and the lists of the outline open for it, not for the previous one. Tests: `tests/test_assets.py`, `tests/test_anchors.py`.
+
+---
+
 ## v0.36.0 — 2026-12-31
 
 ### Added
