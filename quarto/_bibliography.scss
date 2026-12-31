@@ -1,0 +1,13 @@
+// The bibliography, and the preview of a citation. An entry has a title that leads to its DOI, then
+// its authors and where it was published, on lines of their own (doc-engine); the title stands out,
+// the rest is quieter, and a rule separates the entries of the page.
+.csl-entry { line-height: 1.5; }
+#refs .csl-entry { padding: .8rem 0; margin-bottom: 0; border-bottom: 1px solid var(--ocots-c-divider);
+  &:last-child { border-bottom: 0; }
+  &:target { background: var(--ocots-selection-bg); } }
+.csl-entry .csl-left-margin { color: var(--ocots-text-muted); font-variant-numeric: tabular-nums; }
+.ocots-bib-title, .ocots-bib-title a { font-weight: 600; }
+.ocots-bib-authors { color: var(--ocots-text-soft); font-size: .95em; }
+.ocots-bib-details { color: var(--ocots-text-muted); font-size: .9em; overflow-wrap: anywhere;
+  // a DOI goes to the next line whole, with the word "DOI"; on a phone a long one is cut
+  @media (min-width: 576px) { a { white-space: nowrap; } } }
