@@ -53,7 +53,7 @@ class TestModelTokens(unittest.TestCase):
     def test_the_repository_has_poly_docs_and_sobre(self):
         tok = load()
         self.assertEqual(list(tok.models), ["poly", "docs", "sobre"])
-        self.assertEqual(tok.style["model"], "poly")          # D6: Poly by default
+        self.assertEqual(tok.style["model"], "docs")          # Docs by default
         self.assertEqual(tok.models["poly"]["font"], "serif")
         self.assertEqual({m["box-form"] for m in tok.models.values()},
                          {"bracket", "shaded", "plain"})

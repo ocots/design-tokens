@@ -32,8 +32,8 @@ The slides and the PDF (theme `tokens`) follow this choice; the site takes the f
 
 | model | font | boxes | headings | line height |
 |---|---|---|---|---|
-| `poly` (default) | `serif`: Latin Modern, else Computer Modern Serif (as the PDF) | `bracket` | no rule | 1.6 |
-| `docs` | `base`: Barlow | `shaded` | a rule above the sections | 1.7 |
+| `poly` | `serif`: Latin Modern, else Computer Modern Serif (as the PDF) | `bracket` | no rule | 1.6 |
+| `docs` (default) | `base`: Barlow | `shaded` | a rule above the sections | 1.7 |
 | `sobre` | `base`: Barlow | `plain` | no rule | 1.8 |
 
 A project overrides one choice of a model with `[models.<name>]` in its file (the other choices are kept), and chooses its model with `[style] model`.

@@ -4,6 +4,15 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Changed
+
+- **Visible change**: the default model of a site is `docs` (Barlow, tinted boxes, a rule above the sections) instead of `poly`. A project that wants the look of the PDF keeps it with `[style] model = "poly"` in its tokens. The models themselves do not change, and a reader's choice still wins. Test: `tests/test_models.py`.
+
+
+---
+
 ## v0.39.0 — 2026-12-31
 
 ### Fixed
