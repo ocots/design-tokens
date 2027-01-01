@@ -134,7 +134,7 @@ legible-url = "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:it
 box-form = "bracket"
 # the model of the site, one of [models]: the default of the author; the reader may choose
 # another in the window Appearance
-model = "poly"
+model = "docs"
 
 # The models of the site: each a set of choices for the text of the pages (the bar, the
 # menu, the colours and the code do not change):
