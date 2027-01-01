@@ -4,6 +4,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## v0.40.1 — 2027-01-01
+
+### Changed
+
+- The check of the shared rules in CI runs `ocots/agent-rules/actions/check@v0.11.1`. No change of interface.
+
+---
+
 ## v0.40.0 — 2027-01-01
 
 ### Changed
