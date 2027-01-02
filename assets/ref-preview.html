@@ -1,7 +1,8 @@
 <script>
 // Preview of a cross-reference: hovering "Theorem 1.4" shows the statement in a tooltip
 // (tippy, loaded by Quarto), with its mathematics. The target is taken from this page, or
-// fetched once from its page; drawers, proofs, actions and badges are left out.
+// fetched once from its page; drawers, proofs, actions and badges are left out. A reference into
+// a PDF has no preview.
 (function () {
   if (!window.tippy) return;
   var pages = {};
@@ -33,6 +34,8 @@
     var hash = href.indexOf("#");
     if (hash < 0) return;
     var url = href.slice(0, hash);
+    // a reference into a PDF: nothing to read a statement from, the link stays without preview
+    if (/\.pdf$/i.test(url)) return;
     var id = decodeURIComponent(href.slice(hash + 1));
     window.tippy(link, {
       theme: "ocots", interactive: true, maxWidth: 560, delay: [250, 0], allowHTML: true,

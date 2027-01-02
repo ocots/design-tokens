@@ -4,6 +4,13 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Fixed
+
+- A reference into a PDF (`assets/ref-preview.html`, `quarto/_figures.scss`) has no preview, which said "Introuvable.": the link stays, followed by an arrow. Test: `tests/test_previews.py`.
+- **Visible change**: the selector of the programming languages of a practical work (`quarto/_practical.scss`) stays at the top right; a long title wraps beside it instead of pushing it below. On a phone it stays under the title. Test: `tests/test_course_elements.py`.
+
 ## v0.40.1 — 2027-01-01
 
 ### Changed

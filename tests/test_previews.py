@@ -25,6 +25,10 @@ class TestPreview(unittest.TestCase):
         self.assertIn('"Introuvable."', SCRIPT)
         self.assertIn('"Not found."', SCRIPT)
 
+    def test_a_reference_into_a_pdf_has_no_preview(self):
+        # regression: its tooltip said "Introuvable.", the PDF being read as a page
+        self.assertLess(SCRIPT.index(r"/\.pdf$/i.test(url)) return;"), SCRIPT.index("window.tippy(link"))
+
 
 if __name__ == "__main__":
     unittest.main()
