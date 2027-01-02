@@ -49,6 +49,13 @@ class TestSite(unittest.TestCase):
         self.assertIn("grayscale(1)", rule(css, f".ocots-tp-langs a.ocots-proglang {logo}"))
         self.assertIn("filter: none", rule(css, f".ocots-tp-langs a.ocots-proglang-current {logo}"))
 
+    def test_the_selector_keeps_its_place_beside_a_long_title(self):
+        css = read("_practical.scss")
+        row = rule(css, ".ocots-title-row")
+        self.assertNotIn("flex-wrap", row)
+        self.assertIn("align-items: flex-start", row)
+        self.assertIn("flex: none", rule(css, ".ocots-tp-langs"))
+
     def test_the_tables_of_the_notations_have_the_same_columns(self):
         self.assertIn("width", rule(read("ocots-site.scss"), ".ocots-notations td:first-child"))
 
